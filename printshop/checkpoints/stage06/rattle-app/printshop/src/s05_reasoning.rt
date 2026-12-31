@@ -3,9 +3,7 @@ use crate::s01_pages::debit;
 use crate::s02_jobs::{Job, admit};
 use crate::s04_ledger::Ledger;
 
-ghost {
-    from Rattle.printshop.specs use above;
-};
+ghost { from Rattle.printshop.specs use above };
 
 // == Propositions and proofs ==
 pub fn split(n: u8) -> (u8, u8)
