@@ -3,9 +3,7 @@ use crate::s01_pages::debit;
 use crate::s02_jobs::{Job, admit};
 use crate::s04_ledger::Ledger;
 
-ghost {
-    from Rattle.printshop.specs use above;
-};
+ghost { from Rattle.printshop.specs use above };
 
 // == Propositions and proofs ==
 pub fn split(n: u8) -> (u8, u8)
@@ -62,7 +60,7 @@ pub fn same(a: &JobId, b: &JobId) -> bool {
 // In a clause, name a constant by its full path, so it is not read as a new pattern variable.
 pub const LIMIT: u8 = 100;
 pub fn cap(n: u8) -> Option<u8>
-    ensures { result ≡ Some types.LIMIT → 100 ≤ n }
+    ensures { result ≡ Some types.s05_reasoning-LIMIT → 100 ≤ n }
 {
     if n < LIMIT { Some(n) } else { Some(LIMIT) }
 }
@@ -145,7 +143,7 @@ pub fn reserve_with_retries(ledger: &mut Ledger, pages: u8, tries: u8) -> bool {
     false
 }
 
-pub fn pages_where<F: Fn(&Job) -> bool>(jobs: &[Job], keep: F) -> u32 {
+pub fn pages_where<F: Fn(&Job) -> bool + Drop>(jobs: &[Job], keep: F) -> u32 {
     let mut sum = 0u32;
     for job in jobs {
         if keep(job) {

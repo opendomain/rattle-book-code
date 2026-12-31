@@ -1,0 +1,44 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+from RattleGenerated.Prelude use inl, inr
+-- The default tactic answers every goal that has no proof written here.
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+from Rattle.prefix.crate.needs use
+    affordable-loop-count-preserved-goal, affordable-returns-clause-greatest-goal
+from Rattle.prefix.specs use total
+from Prim.Native.Nat use suc, zero, ℕ, ◌+◌, ◌<◌
+from native.List use get_elem?, take
+from std.List use List, [], ◌∷◌
+from std.Option use some
+from std.Path use ap, ◌∙◌, ◌≡◌
+
+-- One more job adds its pages to the total of the jobs before it.
+total_take_next : (xs : List ℕ) (i v : ℕ) → get_elem? xs i ≡ some v
+    → total (take (i + 1) xs) ≡ total (take i xs) + v
+unfolding take get_elem?
+total_take_next [] _ _ e = absurd (grind only e)
+total_take_next (y ∷ _) zero v e =
+    let same : y ≡ v = grind only e in
+    ap (λ n. n + 0) same ∙ omega only
+total_take_next (y ∷ xs) (suc i) v e =
+    let next : suc i + 1 ≡ suc (i + 1) = omega only in
+    ap (λ k. total (take k (y ∷ xs))) next
+        ∙ ap (λ s. y + s) (total_take_next xs i v (grind only e))
+        ∙ omega only
+
+pub affordable-loop-count-preserved {𝓁} : affordable-loop-count-preserved-goal {𝓁}
+affordable-loop-count-preserved known =
+    let step = total_take_next known.args.queue.now known.loop-count.count
+        known.element-queue.value known.element-queue.is in
+    grind (step, known.loop-count.invariant, known.spent.is, known.count.is,
+        known.if-queue-balance.is, known.if-count-len.is, known.len.ensures.value)
+
+pub affordable-returns-clause-greatest {𝓁} : affordable-returns-clause-greatest-goal {𝓁}
+affordable-returns-clause-greatest known = λ inside.
+    elim known.not-then-count-len.branch [
+      | inl way ↦ absurd (grind (inside, way.if-count-len.is, known.len.ensures.value))
+      | inr way ↦
+          let step = total_take_next known.args.queue.now known.loop-count.count
+              way.element-queue.value way.element-queue.is in
+          grind (step, known.loop-count.invariant, way.if-queue-balance.is)
+    ]

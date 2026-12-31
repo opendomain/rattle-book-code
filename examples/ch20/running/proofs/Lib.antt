@@ -1,0 +1,18 @@
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+-- The default tactic answers every goal that has no proof written here.
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+from Rattle.running.crate.needs use impl-Running-push-invariant_of-self-goal
+from Rattle.running.specs use total
+from Prim.Native.Nat use ℕ, ◌+◌
+from std.List use List, [], ◌++◌, ◌∷◌
+from std.Path use ◌≡◌
+
+-- Joining two queues adds their totals (the lemma from Chapter 9).
+total-append : (xs : List ℕ) → (ys : List ℕ) → total (xs ++ ys) ≡ total xs + total ys
+total-append [] ys = omega
+total-append (x ∷ rest) ys = omega (total-append rest ys)
+
+pub impl-Running-push-invariant_of-self {𝓁} : impl-Running-push-invariant_of-self-goal {𝓁}
+impl-Running-push-invariant_of-self known =
+    grind (total-append known.fields_of-self.pages [ known.args.page ])

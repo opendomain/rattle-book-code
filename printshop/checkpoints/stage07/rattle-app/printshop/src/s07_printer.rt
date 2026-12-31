@@ -35,9 +35,9 @@ pub fn still_held(reply: Reply, held: u8) -> u8 {
 /// Charge on success, give back on refusal, keep holding when unknown.
 pub fn print_reserved<P: Printer>(printer: &mut P, ledger: &mut Ledger, pages: u8) -> Reply
     requires { pages ≤ ledger.old.reserved }
-    ensures done { result ≡ types.Reply.Done → (ledger.new.reserved + pages ≡ ledger.old.reserved) × (ledger.new.available ≡ ledger.old.available) }
-    ensures refused { result ≡ types.Reply.Refused → (ledger.new.reserved + pages ≡ ledger.old.reserved) × (ledger.new.available ≡ ledger.old.available + pages) }
-    ensures unknown { result ≡ types.Reply.TimedOut → (ledger.new.reserved ≡ ledger.old.reserved) × (ledger.new.available ≡ ledger.old.available) }
+    ensures done { result ≡ types.s07_printer-Reply.Done → (ledger.new.reserved + pages ≡ ledger.old.reserved) × (ledger.new.available ≡ ledger.old.available) }
+    ensures refused { result ≡ types.s07_printer-Reply.Refused → (ledger.new.reserved + pages ≡ ledger.old.reserved) × (ledger.new.available ≡ ledger.old.available + pages) }
+    ensures unknown { result ≡ types.s07_printer-Reply.TimedOut → (ledger.new.reserved ≡ ledger.old.reserved) × (ledger.new.available ≡ ledger.old.available) }
 {
     let reply = printer.print(pages);
     match reply {

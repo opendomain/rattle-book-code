@@ -23,18 +23,18 @@ pub enum Outcome {
 }
 
 pub fn answer(accepted: bool) -> Outcome
-    ensures yes { accepted ≡ true → result ≡ types.Outcome.Accepted }
-    ensures no { accepted ≡ false → result ≡ types.Outcome.Refused }
+    ensures yes { accepted ≡ true → result ≡ types.s06_requests-Outcome.Accepted }
+    ensures no { accepted ≡ false → result ≡ types.s06_requests-Outcome.Refused }
 {
     if accepted { Outcome::Accepted } else { Outcome::Refused }
 }
 
 /// A repeated id gets the first answer again, unless it now asks for something else.
 pub fn replay(first_pages: u8, accepted: bool, pages: u8) -> Outcome
-    ensures yes { pages ≡ first_pages → accepted ≡ true → result ≡ types.Outcome.Accepted }
-    ensures no { pages ≡ first_pages → accepted ≡ false → result ≡ types.Outcome.Refused }
-    ensures more { first_pages < pages → result ≡ types.Outcome.Conflict }
-    ensures fewer { pages < first_pages → result ≡ types.Outcome.Conflict }
+    ensures yes { pages ≡ first_pages → accepted ≡ true → result ≡ types.s06_requests-Outcome.Accepted }
+    ensures no { pages ≡ first_pages → accepted ≡ false → result ≡ types.s06_requests-Outcome.Refused }
+    ensures more { first_pages < pages → result ≡ types.s06_requests-Outcome.Conflict }
+    ensures fewer { pages < first_pages → result ≡ types.s06_requests-Outcome.Conflict }
 {
     if pages == first_pages { answer(accepted) } else { Outcome::Conflict }
 }
@@ -73,6 +73,7 @@ pub fn charge_once(a: &mut Account, pages: u8)
 }
 
 /// Reuses the stage 4 ledger: only a new request reserves pages. The lookup has no contract yet.
+#[derive(Drop)]
 pub struct Shop {
     pub ledger: Ledger,
     seen: Vec<Entry>,

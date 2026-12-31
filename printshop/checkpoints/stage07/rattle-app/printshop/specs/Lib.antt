@@ -1,6 +1,8 @@
 -- == src, specs, proofs, lemmas ==
 -- == Types and functions ==
-from RattleGenerated.Prelude use List, ℕ, ◌+◌
+from RattleGenerated.Prelude use List, ℕ, ◌+◌, ◌∷◌, []
+from native.Bool use ltb
+from std.Bool use cond
 
 abbrev pub total : List ℕ → ℕ
 total [] = 0
@@ -9,4 +11,4 @@ total (x ∷ rest) = x + total rest
 -- Used by the clause on `count_above`. Adapted from the repository's reference.
 abbrev pub above : ℕ → List ℕ → ℕ
 above limit [] = 0
-above limit (x ∷ rest) = if limit < x then 1 + above limit rest else above limit rest
+above limit (x ∷ rest) = cond (ltb limit x) (1 + above limit rest) (above limit rest)
