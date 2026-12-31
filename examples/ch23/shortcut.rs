@@ -36,7 +36,7 @@ fn main() -> io::Result<()> {
          "requires { p ≤ b }\n    ensures { result + p ≡ b }",
          "requires { p < b }\n    ensures { result ≤ b }")?;
     edit(&theirs, "printshop/BUILD.bazel", "deps = [", "unproved = [\"s04_ledger\"],\n    deps = [")?;
-    edit(&theirs, "printshop/specs/Lib.antt", "if limit < x", "if limit ≤ x")?;
+    edit(&theirs, "printshop/specs/Lib.antt", "ltb limit x", "ltb limit (x + 1)")?;
     edit(&theirs, "broken/shortcut/src/lib.rt", "ensures receipt { result + pages ≡ available }",
          "ensures receipt { result ≤ available }")?;
     edit(&theirs, "printshop/proofs/Lib.antt", "-- Not finished", "-- Still not finished")?;
