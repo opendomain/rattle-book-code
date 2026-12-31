@@ -27,4 +27,6 @@ A few hold tests (add `--test`), or are modules of another file. `ch02/forge.rs`
 
 ## License
 
-The code in `examples/intro/normalize` is adapted from the [Rattle guide](https://github.com/anthropics/rattle), Copyright 2026 Anthropic PBC, under the Apache License 2.0 (see `NOTICE` and `LICENSE-APACHE`). No license has been chosen yet for the rest of the code; all rights are reserved.
+The example code is Copyright 2026 Ric Johnson and licensed under the [Apache License 2.0](LICENSE). This covers the code in this repository, not the text of the book.
+
+The code in `examples/intro/normalize` is adapted from the [Rattle guide](https://github.com/anthropics/rattle), Copyright 2026 Anthropic PBC, under the same license. See `NOTICE`.
