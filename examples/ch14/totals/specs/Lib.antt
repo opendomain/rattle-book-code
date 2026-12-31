@@ -1,5 +1,5 @@
 -- The definition that both crates talk about.
-from RattleGenerated.Prelude use List, ℕ, ◌+◌, ◌≡◌, ◌∷◌, refl
+from RattleGenerated.Prelude use List, ℕ, ◌+◌, ◌≡◌, ◌∷◌, [], refl
 
 abbrev pub total : List ℕ → ℕ
 total [] = 0

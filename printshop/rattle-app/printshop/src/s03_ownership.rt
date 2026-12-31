@@ -11,8 +11,8 @@ pub fn open(job: Job) -> Ticket {
     Ticket { job }
 }
 
-pub fn drain(mut tickets: std::vec::IntoIter<Ticket>) {
-    while let Some(ticket) = tickets.next() {
+pub fn drain(mut tickets: Vec<Ticket>) {
+    while let Some(ticket) = tickets.pop() {
         let _pages = finish(ticket);
     }
     tickets.destroy_empty();

@@ -73,6 +73,7 @@ pub fn charge_once(a: &mut Account, pages: u8)
 }
 
 /// Reuses the stage 4 ledger: only a new request reserves pages. The lookup has no contract yet.
+#[derive(Drop)]
 pub struct Shop {
     pub ledger: Ledger,
     seen: Vec<Entry>,

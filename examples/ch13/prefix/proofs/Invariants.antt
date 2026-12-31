@@ -12,5 +12,5 @@ from std.Path use ◌≡◌
 abbrev pub affordable {𝓁} : affordable-given {𝓁, _}
 affordable = record {
   loop-count = λ now. (now.spent ≡ total (take now.count now.queue.now)) × (now.spent ≤ now.balance) × (now.count ≤ length now.queue.now);
-  loop-count-measure = λ now. length now.queue.now - now.count
+  loop-count-measure = λ now. length now.queue - now.count
 }
