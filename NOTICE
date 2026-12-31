@@ -1,3 +1,7 @@
+Proven Code: example code (examples/ and printshop/)
+Copyright 2026 Ric Johnson
+Licensed under the Apache License, Version 2.0 (LICENSE).
+
 examples/intro/normalize is adapted from the Rattle guide
 (https://github.com/anthropics/rattle), Copyright 2026 Anthropic PBC,
 Apache License 2.0 (LICENSE).
