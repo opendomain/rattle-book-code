@@ -19,6 +19,7 @@ rattle_test(
     name = "printshop_test",
     size = "small",
     crate = ":printshop",
+    proved = False,
 )
 
 # == Optimized builds ==
