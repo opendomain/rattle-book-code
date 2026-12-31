@@ -9,7 +9,8 @@ use crate::s02_jobs::Refusal;
 pub struct Ledger {
     available: u8,
     reserved: u8,
-    cancelled: Vec<u32>, // ids of jobs already cancelled
+    cancelled: Vec<u32>,   // ids of jobs already cancelled
+    holds: Vec<(u32, u8)>, // what each job id reserved
 }
 
 impl Ledger {
@@ -18,6 +19,7 @@ impl Ledger {
             available: credit,
             reserved: 0,
             cancelled: Vec::new(),
+            holds: Vec::new(),
         }
     }
     pub fn available(&self) -> u8 {
@@ -41,6 +43,20 @@ impl Ledger {
     pub fn release(&mut self, pages: u8) {
         self.settle(pages); // reuse, then give the pages back
         self.available += pages;
+    }
+
+    /// Reserves pages for a job and records how many. An id can be used once.
+    pub fn hold(&mut self, id: u32, pages: u8) -> bool {
+        if self.holds.iter().any(|&(seen, _)| seen == id) || self.reserve(pages).is_err() {
+            return false;
+        }
+        self.holds.push((id, pages));
+        true
+    }
+
+    /// Did this job reserve exactly this many pages?
+    pub fn holds_for(&self, id: u32, pages: u8) -> bool {
+        self.holds.contains(&(id, pages))
     }
 
     /// Has a job with this id already been cancelled?
@@ -69,6 +85,9 @@ pub struct Held {
 pub fn cancel(ledger: &mut Ledger, job: &mut Held) -> bool {
     if job.cancelled || ledger.was_cancelled(job.id) || job.pages > ledger.reserved {
         return false;
+    }
+    if !ledger.holds_for(job.id, job.pages) {
+        return false; // this job never reserved that many pages
     }
     job.cancelled = true;
     ledger.cancelled.push(job.id);
@@ -105,7 +124,7 @@ pub fn top_up(mine: &mut u8, other: &mut u8) {
 
 pub fn run() {
     let mut ledger = Ledger::new(10);
-    let _held = ledger.reserve(4);
+    let _held = ledger.hold(1, 4);
     let mut job = Held {
         id: 1,
         pages: 4,
@@ -121,7 +140,7 @@ mod tests {
     #[test]
     fn cancel_once() {
         let mut ledger = Ledger::new(10);
-        ledger.reserve(4).unwrap();
+        assert!(ledger.hold(1, 4));
         let mut job = Held {
             id: 1,
             pages: 4,
@@ -135,8 +154,8 @@ mod tests {
     #[test]
     fn a_copy_of_a_cancelled_job_gets_nothing() {
         let mut ledger = Ledger::new(10);
-        ledger.reserve(4).unwrap();
-        ledger.reserve(4).unwrap();
+        assert!(ledger.hold(1, 4));
+        assert!(ledger.hold(2, 4));
         let mut job = Held {
             id: 1,
             pages: 4,
@@ -150,6 +169,20 @@ mod tests {
         assert!(cancel(&mut ledger, &mut job));
         assert!(!cancel(&mut ledger, &mut copy));
         assert_eq!(ledger.model(), (6, 4));
+    }
+
+    #[test]
+    fn a_job_cannot_claim_more_than_it_reserved() {
+        let mut ledger = Ledger::new(10);
+        assert!(ledger.hold(1, 2));
+        assert!(ledger.hold(2, 6));
+        let mut greedy = Held {
+            id: 1,
+            pages: 6,
+            cancelled: false,
+        };
+        assert!(!cancel(&mut ledger, &mut greedy));
+        assert_eq!(ledger.model(), (2, 8));
     }
 
     #[test]

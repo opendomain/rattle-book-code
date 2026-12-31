@@ -11,12 +11,13 @@ pub struct Ledger {
     pub available: u8,
     pub reserved: u8,
     pub cancelled: Vec<u32>, // ids of jobs already cancelled
+    pub holds: Vec<(u32, u8)>, // what each job id reserved
     ghost bounded: { available + reserved < 256 },
 }
 
 impl Ledger {
     pub fn new(credit: u8) -> Ledger {
-        Ledger { available: credit, reserved: 0, cancelled: Vec::new() }
+        Ledger { available: credit, reserved: 0, cancelled: Vec::new(), holds: Vec::new() }
     }
 
     pub fn total(&self) -> u8 {
@@ -55,6 +56,35 @@ impl Ledger {
         ensures { (result.0 ≡ self.now.available) × (result.1 ≡ self.now.reserved) }
     {
         (self.available, self.reserved)
+    }
+
+    /// Reserves pages for a job and records how many. An id can be used once.
+    pub fn hold(&mut self, id: u32, pages: u8) -> bool
+        ensures moved { result ≡ true → (self.new.available + pages ≡ self.old.available) × (self.new.reserved ≡ self.old.reserved + pages) }
+        ensures kept { result ≡ false → (self.new.available ≡ self.old.available) × (self.new.reserved ≡ self.old.reserved) }
+    {
+        let mut used = false;
+        for &(seen, _) in self.holds.iter() {
+            if seen == id {
+                used = true;
+            }
+        }
+        if used || self.reserve(pages).is_err() {
+            return false;
+        }
+        self.holds.push((id, pages));
+        true
+    }
+
+    /// Did this job reserve exactly this many pages?
+    pub fn holds_for(&self, id: u32, pages: u8) -> bool {
+        let mut found = false;
+        for &(seen, held) in self.holds.iter() {
+            if seen == id && held == pages {
+                found = true;
+            }
+        }
+        found
     }
 
     /// Has a job with this id already been cancelled?
@@ -131,6 +161,9 @@ pub fn cancel(ledger: &mut Ledger, job: &mut Held) -> bool
     if job.cancelled || ledger.was_cancelled(job.id) || job.pages > ledger.reserved {
         return false;
     }
+    if !ledger.holds_for(job.id, job.pages) {
+        return false; // this job never reserved that many pages
+    }
     job.cancelled = true;
     ledger.cancelled.push(job.id);
     ledger.release(job.pages);
@@ -148,7 +181,7 @@ pub fn top_up(mine: &mut u8, other: &mut u8)
 
 pub fn run() {
     let mut ledger = Ledger::new(10);
-    let _held = ledger.reserve(4);
+    let _held = ledger.hold(1, 4);
     let mut job = Held { id: 1, pages: 4, cancelled: false };
     let _first = cancel(&mut ledger, &mut job);
 }

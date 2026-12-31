@@ -148,7 +148,7 @@ fn s04_reserve_3() {
 #[test]
 fn s04_cancel_twice_4() {
     let mut ledger = Ledger::new(10);
-    assert!(ledger.reserve(4).is_ok());
+    assert!(ledger.hold(1, 4));
     let mut job = Held { id: 1, pages: 4, cancelled: false };
     assert!(cancel(&mut ledger, &mut job));
     assert!(!cancel(&mut ledger, &mut job));
@@ -159,7 +159,7 @@ fn s04_cancel_twice_4() {
 #[test]
 fn s04_cancel_twice_5() {
     let mut ledger = Ledger::new(4);
-    assert!(ledger.reserve(4).is_ok());
+    assert!(ledger.hold(1, 4));
     let mut job = Held { id: 1, pages: 4, cancelled: false };
     assert!(cancel(&mut ledger, &mut job));
     assert!(!cancel(&mut ledger, &mut job));

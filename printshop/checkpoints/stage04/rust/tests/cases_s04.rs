@@ -26,7 +26,7 @@ fn shared_cases() {
             }
             ["cancel_twice", credit, pages, available, reserved] => {
                 let mut ledger = Ledger::new(n(credit));
-                ledger.reserve(n(pages)).unwrap();
+                assert!(ledger.hold(1, n(pages)), "{line}");
                 let mut job = Held {
                     id: 1,
                     pages: n(pages),
