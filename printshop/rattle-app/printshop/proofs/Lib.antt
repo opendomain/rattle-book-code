@@ -9,4 +9,5 @@ from std.Logic use inl, inr
 
 pub s05_reasoning-max {𝓁} : needs.s05_reasoning-max-needs {𝓁}
 s05_reasoning-max = record {
-  returns = λ known. elim known.if-x-y.branch [ inl way ↦ grind_qf | inr way ↦ grind_qf ] }
+  returns = λ known. elim known.if-x-y.branch [ inl way ↦ grind_qf | inr way ↦ grind_qf ];
+  returns-clause-unnamed-2 = λ known. elim known.if-x-y.branch [ inl way ↦ grind_qf | inr way ↦ grind_qf ] }
