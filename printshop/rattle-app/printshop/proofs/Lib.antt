@@ -2,6 +2,7 @@
 -- Not finished: only `max` has a proof. Leave the rest to the prover, then write what it asks for.
 from RattleGenerated.Prelude use ThisTarget
 mod proofs ⦃this_target : ThisTarget⦄ where
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
 
 use Rattle.printshop.crate.needs as needs
 from std.Logic use inl, inr
