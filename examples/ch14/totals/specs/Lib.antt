@@ -1,0 +1,10 @@
+-- The definition that both crates talk about.
+from RattleGenerated.Prelude use List, ℕ, ◌+◌, ◌≡◌, ◌∷◌, refl
+
+abbrev pub total : List ℕ → ℕ
+total [] = 0
+total (x ∷ rest) = x + total rest
+
+-- The shared lemma: a job at the front adds its pages to the total.
+pub total-front : (x : ℕ) → (rest : List ℕ) → total (x ∷ rest) ≡ x + total rest
+total-front x rest = refl

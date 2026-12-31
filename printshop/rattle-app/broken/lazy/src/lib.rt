@@ -1,0 +1,8 @@
+// == Failing controls ==
+// Rejects every job. Expected: the `accepted` goal.
+pub fn admit(balance: u8, pages: u8) -> Option<u8>
+    ensures accepted { pages ≤ balance → result ≡ Some (balance - pages) }
+    ensures refused { balance < pages → result ≡ None }
+{
+    None
+}

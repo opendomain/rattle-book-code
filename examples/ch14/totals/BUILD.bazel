@@ -1,0 +1,7 @@
+load("@rattle//bazel:rules.bzl", "rattle_library")
+
+# A library that other crates may prove things with.
+rattle_library(
+    name = "totals",
+    deps = ["@rattle//library/std"],
+)

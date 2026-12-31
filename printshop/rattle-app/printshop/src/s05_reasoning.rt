@@ -1,0 +1,169 @@
+//! Stage 5: stating and proving claims about the earlier stages.
+use crate::s01_pages::debit;
+use crate::s02_jobs::{Job, admit};
+use crate::s04_ledger::Ledger;
+
+ghost {
+    from Rattle.printshop.specs use above;
+};
+
+// == Propositions and proofs ==
+pub fn split(n: u8) -> (u8, u8)
+    ensures sum { result.0 + result.1 ≡ n }
+    ensures both { (result.0 ≤ n) × (result.1 ≤ n) }
+    ensures either { (result.0 ≡ 0) ⊎ (0 < result.0) }
+{
+    (n / 2, n - n / 2)
+}
+
+// == Records and pattern analysis ==
+// == Goals and known facts ==
+// == First proof ==
+/// The smallest hand proof: see `proofs/Lib.antt`.
+pub fn max(x: u8, y: u8) -> u8
+    ensures { x ≤ result }
+    ensures { y ≤ result }
+{
+    if x < y { y } else { x }
+}
+
+// == Tactics and lemmas ==
+pub fn half(n: u8) -> u8 {
+    let (l, r) = (n / 2, n / 2);
+    prove! { l + r ≤ n };
+    l + r
+}
+
+// == Contracts that are too weak ==
+/// Meets the weak clause and is useless.
+pub fn take_everything(b: u8, p: u8) -> u8
+    requires { p ≤ b }
+    ensures weak { result ≤ b }
+{
+    0
+}
+
+// == Preconditions that exclude users ==
+/// Version with `<`: no caller may spend the last page.
+pub fn debit_strict(b: u8, p: u8) -> u8
+    requires { p < b }
+{
+    debit(b, p)
+}
+
+// == Trait laws ==
+#[derive(Drop, PartialEq, Eq)]
+pub struct JobId(pub u32);
+pub fn same(a: &JobId, b: &JobId) -> bool {
+    a == b
+}
+
+// == Reviewing specs ==
+// In a clause, name a constant by its full path, so it is not read as a new pattern variable.
+pub const LIMIT: u8 = 100;
+pub fn cap(n: u8) -> Option<u8>
+    ensures { result ≡ Some types.LIMIT → 100 ≤ n }
+{
+    if n < LIMIT { Some(n) } else { Some(LIMIT) }
+}
+
+// == Loop invariants ==
+// == Termination measures ==
+#[total]
+pub fn count_above(readings: &[u32], limit: u32) -> usize
+    ensures { result ≡ above limit readings.now }
+{
+    let mut count = 0;
+    for &x in readings {
+        if x > limit {
+            count += 1;
+        }
+    }
+    count
+}
+
+#[total]
+pub fn count_up(max: u8) -> u8
+    ensures { result ≡ max }
+{
+    let mut i = 0;
+    while i < max {
+        i += 1;
+    }
+    i
+}
+
+// == Iterators and closures ==
+pub fn next_of_three() -> u8 {
+    let next = |n: u8| -> u8
+        requires { n < 9 }
+        ensures { result ≡ n + 1 }
+    { n + 1 };
+    next(3)
+}
+
+/// The same rule, safe for any input.
+pub fn try_debit_strict(b: u8, p: u8) -> Option<u8>
+    ensures yes { p < b → result ≡ Some (b - p) }
+    ensures no { b ≤ p → result ≡ None }
+{
+    if p < b { Some(debit_strict(b, p)) } else { None }
+}
+
+pub fn total(pages: &[u8]) -> u32 {
+    let mut sum = 0u32;
+    for &x in pages {
+        sum = sum.wrapping_add(u32::from(x));
+    }
+    sum
+}
+
+pub fn verdict(balance: u8, pages: u8) -> &'static str {
+    match admit(balance, pages) {
+        Ok(_) => "accepted",
+        Err(_) => "refused",
+    }
+}
+
+/// A small fact stated once and reused.
+pub fn parts_fit(a: u8, b: u8, whole: u8) -> bool {
+    u16::from(a) + u16::from(b) <= u16::from(whole)
+}
+
+pub fn weak_spec(before: u8, after: u8) -> bool {
+    after <= before
+}
+
+pub fn reserve_with_retries(ledger: &mut Ledger, pages: u8, tries: u8) -> bool {
+    let mut i = 0;
+    while i < tries {
+        if ledger.reserve(pages).is_ok() {
+            return true;
+        }
+        i += 1;
+    }
+    false
+}
+
+pub fn pages_where<F: Fn(&Job) -> bool>(jobs: &[Job], keep: F) -> u32 {
+    let mut sum = 0u32;
+    for job in jobs {
+        if keep(job) {
+            sum = sum.wrapping_add(u32::from(job.pages));
+        }
+    }
+    sum
+}
+
+pub fn swap_first_two(pages: &mut [u8])
+    requires { 1 < length pages.old }
+{
+    let (a, b) = pages.split_at_mut(1); // two parts that cannot overlap
+    std::mem::swap(&mut a[0], &mut b[0]);
+}
+
+pub fn run() {
+    let _parts = split(9);
+    let _most = max(2, 5);
+    let _n = count_above(&[1, 20, 30], 10);
+}

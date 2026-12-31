@@ -1,0 +1,15 @@
+#[total]
+pub fn debit(available: u8, pages: u8) -> u8
+    requires { pages < available + 1 }
+    ensures { result + pages ≡ available }
+{
+    available - pages
+}
+
+pub fn try_debit(available: u8, pages: u8) -> Option<u8> {
+    if pages <= available {
+        Some(debit(available, pages))
+    } else {
+        None
+    }
+}

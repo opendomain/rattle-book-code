@@ -1,0 +1,57 @@
+//! Stage 3: who owns a job, and who may change it.
+use crate::s02_jobs::Job;
+
+// == Moves and copies ==
+/// A ticket is linear: no `Clone` and no `Drop`, so it must be consumed.
+pub struct Ticket {
+    job: Job,
+}
+
+pub fn open(job: Job) -> Ticket {
+    Ticket { job }
+}
+
+pub fn drain(mut tickets: std::vec::IntoIter<Ticket>) {
+    while let Some(ticket) = tickets.next() {
+        let _pages = finish(ticket);
+    }
+    tickets.destroy_empty();
+}
+
+// == Linear types and Drop ==
+pub fn finish(ticket: Ticket) -> u8 {
+    let Ticket { job } = ticket;
+    job.pages
+}
+
+// == Shared and mutable borrows ==
+pub fn peek(queue: &[Job]) -> Option<&Job> {
+    queue.first()
+}
+
+pub fn add_page(job: &mut Job)
+    requires { job.old.pages < 255 }
+    ensures { job.new.pages ≡ job.old.pages + 1 }
+{
+    job.pages += 1;
+}
+
+// == Lifetimes ==
+pub fn larger<'a>(a: &'a Job, b: &'a Job) -> &'a Job {
+    if a.pages < b.pages { b } else { a }
+}
+
+pub fn submit(queue: &mut Vec<Job>, job: Job)
+    ensures { length queue.new ≡ length queue.old + 1 }
+{
+    queue.push(job); // `job` is moved; the caller cannot use it again
+}
+
+pub fn run() {
+    let mut job = Job { owner: 7, pages: 3 };
+    add_page(&mut job);
+    let mut queue = Vec::new();
+    submit(&mut queue, job);
+    let _seen = peek(&queue);
+    let _done = finish(open(job));
+}

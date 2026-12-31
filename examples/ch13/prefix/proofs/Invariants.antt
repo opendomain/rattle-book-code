@@ -1,0 +1,16 @@
+-- Proposed, not checked. The names of the loop's fields follow the pinned reference's pattern
+-- and are a guess for a `while` loop: read them from the compiler's first message.
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.prefix.crate.given use affordable-given
+from Rattle.prefix.specs use total
+from Prim.Native.Nat use ℕ, ◌-◌, ◌≤◌
+from native.List use length, take
+from std.Path use ◌≡◌
+
+abbrev pub affordable {𝓁} : affordable-given {𝓁, _}
+affordable = record {
+  loop-count = λ now. (now.spent ≡ total (take now.count now.queue.now)) × (now.spent ≤ now.balance) × (now.count ≤ length now.queue.now);
+  loop-count-measure = λ now. length now.queue.now - now.count
+}

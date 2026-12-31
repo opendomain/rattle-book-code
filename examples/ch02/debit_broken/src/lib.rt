@@ -1,0 +1,6 @@
+// Negative control: this MUST fail to verify. The precondition is missing,
+// so `available - pages` can underflow.
+#[total]
+pub fn debit(available: u8, pages: u8) -> u8 {
+    available - pages
+}

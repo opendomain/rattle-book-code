@@ -1,0 +1,76 @@
+//! Stage 7: a device that can refuse or fail to answer.
+use crate::s04_ledger::Ledger;
+use std::io::Write;
+
+// == Simulated device and failures ==
+#[derive(Drop, Clone, Copy)]
+pub enum Reply {
+    Done,
+    Refused,
+    TimedOut,
+}
+pub trait Printer {
+    fn print(&mut self, pages: u8) -> Reply;
+}
+#[derive(Drop)]
+pub struct Fake {
+    pub reply: Reply,
+}
+impl Printer for Fake {
+    fn print(&mut self, _pages: u8) -> Reply {
+        self.reply
+    }
+}
+
+// == Unknown outcomes ==
+/// How many pages to keep holding after a reply.
+pub fn still_held(reply: Reply, held: u8) -> u8 {
+    match reply {
+        Reply::Done => 0,
+        Reply::Refused => 0,
+        Reply::TimedOut => held,
+    }
+}
+
+/// Charge on success, give back on refusal, keep holding when unknown.
+pub fn print_reserved<P: Printer>(printer: &mut P, ledger: &mut Ledger, pages: u8) -> Reply
+    requires { pages ≤ ledger.old.reserved }
+    ensures done { result ≡ types.Reply.Done → (ledger.new.reserved + pages ≡ ledger.old.reserved) × (ledger.new.available ≡ ledger.old.available) }
+    ensures refused { result ≡ types.Reply.Refused → (ledger.new.reserved + pages ≡ ledger.old.reserved) × (ledger.new.available ≡ ledger.old.available + pages) }
+    ensures unknown { result ≡ types.Reply.TimedOut → (ledger.new.reserved ≡ ledger.old.reserved) × (ledger.new.available ≡ ledger.old.available) }
+{
+    let reply = printer.print(pages);
+    match reply {
+        Reply::Done => ledger.settle(pages),
+        Reply::Refused => ledger.release(pages),
+        Reply::TimedOut => {}
+    }
+    reply
+}
+
+// == IO contracts ==
+#[unconfined]
+pub fn announce() {
+    println!("printing");
+}
+pub fn quiet()
+    requires io { io.old ≡ [] }
+    ensures io { length io.new ≡ 0 }
+{
+}
+
+#[unconfined]
+pub fn report<W: Write>(out: &mut W, ledger: &Ledger) -> std::io::Result<()> {
+    writeln!(out, "available {} reserved {}", ledger.available(), ledger.reserved())
+}
+
+#[unconfined]
+pub fn run() {
+    let mut printer = Fake { reply: Reply::TimedOut };
+    let mut ledger = Ledger::new(10);
+    if ledger.reserve(4).is_ok() {
+        let reply = print_reserved(&mut printer, &mut ledger, 4);
+        let _held = still_held(reply, 4);
+    }
+    announce();
+}

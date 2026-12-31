@@ -1,0 +1,100 @@
+//! Stage 9: raw memory and speed.
+use crate::s01_pages::midpoint;
+
+// == Raw pointers ==
+pub unsafe fn byte_at(bytes: &[u8], index: usize) -> u8
+    requires { index < length bytes.now }
+    ensures { get_elem? bytes.now index ≡ Some result }
+{
+    // SAFETY: the `requires` clause keeps `index` inside the slice.
+    unsafe { *bytes.as_ptr().add(index) }
+}
+pub fn checked_byte(bytes: &[u8], index: usize) -> Option<u8> {
+    bytes.get(index).copied()
+}
+
+/// Writes and reads through a raw pointer.
+pub fn write_then_read() -> u8 {
+    let mut byte = 0u8;
+    let p = &raw mut byte;
+    // SAFETY: `p` points to a live local that nothing else is using.
+    unsafe {
+        p.write(7);
+        p.read()
+    }
+}
+
+// == Axioms and their risk ==
+/// Here the caller's promise is a clause, so a false one is a failed proof rather than undefined behavior.
+pub fn assume_small(n: u8) -> u8
+    requires { n < 10 }
+    ensures { result ≡ n }
+{
+    if n >= 10 {
+        unreachable!()
+    }
+    n
+}
+
+// == Separation logic ==
+// == Borrows ==
+pub fn clear(target: &mut u8)
+    ensures { target.new ≡ 0 }
+{
+    // SAFETY: the pointer comes from a live `&mut u8`, and nothing else can use it meanwhile.
+    unsafe { *(target as *mut u8) = 0 }
+}
+
+// == Generics ==
+pub fn pick<T: Drop>(a: T, _b: T) -> T {
+    a
+}
+
+// == SIMD ==
+pub fn add_lanes(a: [u8; 16], b: [u8; 16]) -> [u8; 16] {
+    let mut out = [0u8; 16];
+    let mut i = 0;
+    while i < 16 {
+        out[i] = a[i].wrapping_add(b[i]);
+        i += 1;
+    }
+    out
+}
+
+// == What contracts omit ==
+/// Same answers as `midpoint`, far slower: a result rule cannot tell them apart.
+pub fn slow_midpoint(low: u32, high: u32) -> u32
+    requires { low ≤ high }
+{
+    let (mut a, mut b) = (low, high);
+    while b - a > 1 {
+        a += 1;
+        b -= 1;
+    }
+    assert!(a == midpoint(low, high));
+    a
+}
+
+/// The same kind of answer as `n`, far slower: the clauses do not notice.
+#[total]
+pub fn slow_identity(n: u32) -> u32
+    ensures { result ≡ n }
+{
+    let mut i = 0;
+    while i < n {
+        i += 1;
+    }
+    i
+}
+
+// == C# client and its boundary ==
+/// C# starts this program and talks over pipes; the bytes are parsed here.
+pub fn parse_pages(bytes: &[u8]) -> Option<u8> {
+    if bytes.len() == 1 { Some(bytes[0]) } else { None }
+}
+
+pub fn run() {
+    let mut byte = 9u8;
+    clear(&mut byte);
+    let _m = midpoint(slow_identity(2), 8);
+}

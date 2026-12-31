@@ -1,0 +1,38 @@
+use std::marker::Model;
+
+/// A queue that remembers its total. The ghost field says the memory is never wrong.
+#[derive(Drop)]
+pub struct Running {
+    pages: Vec<u32>,
+    total: u64,
+    ghost agrees: { total ≡ specs.total pages },
+}
+
+impl Model for Running {
+    ghost Value = { List ℕ };
+    ghost Running = { λ pages total. pages };
+}
+
+impl Running {
+    pub fn new() -> Running
+        ensures { result ≡ [] }
+    {
+        Running { pages: Vec::new(), total: 0 }
+    }
+
+    /// `push` appends at the end, while `specs.total` is defined from the front. Keeping `agrees`
+    /// therefore needs the lemma about joining lists from Chapter 9, which this crate does not yet import.
+    pub fn push(&mut self, page: u32) -> bool
+        ensures added { result ≡ true → self.new ≡ self.old ++ [ page ] }
+        ensures refused { result ≡ false → self.new ≡ self.old }
+    {
+        match self.total.checked_add(u64::from(page)) {
+            Some(total) => {
+                self.pages.push(page);
+                self.total = total;
+                true
+            }
+            None => false,
+        }
+    }
+}

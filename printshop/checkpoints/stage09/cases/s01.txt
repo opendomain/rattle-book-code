@@ -1,0 +1,15 @@
+# Stage 1: a debit never goes below zero.
+try_debit 5 3 2
+try_debit 1 1 0
+try_debit 0 0 0
+try_debit 0 1 none
+try_debit 255 255 0
+fits 0 0 true
+fits 255 255 true
+fits 0 1 false
+try_debit_with_fee 5 3 1
+try_debit_with_fee 5 4 0
+try_debit_with_fee 5 5 none
+try_debit_with_fee 255 255 none
+midpoint 2 8 5
+midpoint 4294967294 4294967295 4294967294

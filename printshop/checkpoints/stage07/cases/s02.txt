@@ -1,0 +1,7 @@
+# Stage 2: which jobs the shop admits.
+admit 10 3 7
+admit 3 3 0
+admit 200 100 100
+admit 10 0 Empty
+admit 200 101 TooLarge
+admit 2 3 NoCredit

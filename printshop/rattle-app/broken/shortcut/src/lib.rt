@@ -1,0 +1,8 @@
+// == Catching shortcuts ==
+// Claims the exact receipt and returns a constant. Expected: the `receipt` goal.
+pub fn debit(available: u8, pages: u8) -> u8
+    requires { pages ≤ available }
+    ensures receipt { result + pages ≡ available }
+{
+    0
+}

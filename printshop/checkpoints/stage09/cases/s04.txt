@@ -1,0 +1,6 @@
+# Stage 4: reserve first, and give pages back once.
+reserve 10 4 ok 6 4
+reserve 4 4 ok 0 4
+reserve 3 4 NoCredit 3 0
+cancel_twice 10 4 10 0
+cancel_twice 4 4 4 0

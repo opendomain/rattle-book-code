@@ -1,0 +1,154 @@
+//! Stage 4: the balance becomes a ledger with reserved pages.
+use std::marker::Model;
+use crate::s01_pages::debit;
+use crate::s02_jobs::Refusal;
+
+// == The ledger ==
+// == Invariants ==
+/// The rule `available + reserved < 256` travels with every ledger.
+#[derive(Drop)]
+pub struct Ledger {
+    pub available: u8,
+    pub reserved: u8,
+    pub cancelled: Vec<u32>, // ids of jobs already cancelled
+    ghost bounded: { available + reserved < 256 },
+}
+
+impl Ledger {
+    pub fn new(credit: u8) -> Ledger {
+        Ledger { available: credit, reserved: 0, cancelled: Vec::new() }
+    }
+
+    pub fn total(&self) -> u8 {
+        self.available + self.reserved
+    }
+
+    pub fn reserve(&mut self, pages: u8) -> Result<(), Refusal>
+        ensures fits { pages ≤ self.old.available → result ≡ Ok () }
+        ensures short { self.old.available < pages → result ≡ Err types.Refusal.NoCredit }
+        ensures moved { pages ≤ self.old.available → (self.new.available + pages ≡ self.old.available) × (self.new.reserved ≡ self.old.reserved + pages) }
+        ensures kept { self.old.available < pages → (self.new.available ≡ self.old.available) × (self.new.reserved ≡ self.old.reserved) }
+    {
+        if pages <= self.available {
+            self.available = debit(self.available, pages);
+            self.reserved += pages;
+            Ok(())
+        } else {
+            Err(Refusal::NoCredit)
+        }
+    }
+
+    pub fn available(&self) -> u8
+        ensures { result ≡ self.now.available }
+    {
+        self.available
+    }
+
+    pub fn reserved(&self) -> u8
+        ensures { result ≡ self.now.reserved }
+    {
+        self.reserved
+    }
+
+    /// The ledger seen as two numbers, which is all a rule needs.
+    pub fn model(&self) -> (u8, u8)
+        ensures { (result.0 ≡ self.now.available) × (result.1 ≡ self.now.reserved) }
+    {
+        (self.available, self.reserved)
+    }
+
+    /// Has a job with this id already been cancelled?
+    pub fn was_cancelled(&self, id: u32) -> bool {
+        let mut found = false;
+        for &seen in self.cancelled.iter() {
+            if seen == id {
+                found = true;
+            }
+        }
+        found
+    }
+
+    pub fn settle(&mut self, pages: u8)
+        requires { pages ≤ self.old.reserved }
+        ensures { self.new.available ≡ self.old.available }
+        ensures paid { self.new.reserved + pages ≡ self.old.reserved }
+    {
+        self.reserved = debit(self.reserved, pages);
+    }
+
+    pub fn release(&mut self, pages: u8)
+        requires { pages ≤ self.old.reserved }
+        ensures back { self.new.available ≡ self.old.available + pages }
+        ensures freed { self.new.reserved + pages ≡ self.old.reserved }
+    {
+        self.settle(pages);
+        self.available += pages;
+    }
+}
+
+// == Models ==
+#[derive(Drop)]
+pub struct Counter {
+    n: u8,
+}
+impl Model for Counter {
+    ghost Value = { ℕ };
+    ghost Counter = { λ n. n };
+}
+impl Counter {
+    pub fn new() -> Counter
+        ensures { result ≡ 0 }
+    {
+        Counter { n: 0 }
+    }
+}
+
+// == Old and new state ==
+pub fn refund(balance: &mut u8, pages: u8)
+    requires { balance.old + pages < 256 }
+    ensures { balance.new ≡ balance.old + pages }
+{
+    *balance += pages;
+}
+
+// == Cancellation contract ==
+#[derive(Drop)]
+pub struct Held {
+    pub id: u32,
+    pub pages: u8,
+    pub cancelled: bool,
+}
+
+/// A job id gives its pages back at most once, even if the job was copied.
+/// The clauses speak about one call; that the id list makes it "once per id" is not yet stated.
+pub fn cancel(ledger: &mut Ledger, job: &mut Held) -> bool
+    ensures spent { job.old.cancelled ≡ true → result ≡ false }
+    ensures paid { result ≡ true → (ledger.new.available ≡ ledger.old.available + job.old.pages) × (ledger.new.reserved + job.old.pages ≡ ledger.old.reserved) }
+    ensures kept { result ≡ false → (ledger.new.available ≡ ledger.old.available) × (ledger.new.reserved ≡ ledger.old.reserved) }
+    ensures flag { result ≡ true → job.new.cancelled ≡ true }
+    ensures size { job.new.pages ≡ job.old.pages }
+{
+    if job.cancelled || ledger.was_cancelled(job.id) || job.pages > ledger.reserved {
+        return false;
+    }
+    job.cancelled = true;
+    ledger.cancelled.push(job.id);
+    ledger.release(job.pages);
+    true
+}
+
+// == What stays unchanged ==
+pub fn top_up(mine: &mut u8, other: &mut u8)
+    requires { mine.old < 255 }
+    ensures mine { mine.new ≡ mine.old + 1 }
+    ensures rest { other.new ≡ other.old }
+{
+    *mine += 1;
+}
+
+pub fn run() {
+    let mut ledger = Ledger::new(10);
+    let _held = ledger.reserve(4);
+    let mut job = Held { id: 1, pages: 4, cancelled: false };
+    let _first = cancel(&mut ledger, &mut job);
+}

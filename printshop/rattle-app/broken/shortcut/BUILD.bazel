@@ -1,0 +1,4 @@
+load("@rattle//bazel:rules.bzl", "rattle_library")
+
+# This build MUST FAIL.
+rattle_library(name = "shortcut", deps = ["@rattle//library/std"])

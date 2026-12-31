@@ -1,0 +1,7 @@
+fn main() {
+    printshop::s01_pages::run();
+    printshop::s02_jobs::run();
+    printshop::s03_ownership::run();
+    printshop::s04_ledger::run();
+    printshop::s05_reasoning::run();
+}

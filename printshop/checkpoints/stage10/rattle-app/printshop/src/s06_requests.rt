@@ -1,0 +1,120 @@
+//! Stage 6: requests can arrive twice.
+use crate::s02_jobs::MAX_JOB;
+use crate::s04_ledger::Ledger;
+
+// == Job identity ==
+#[derive(Drop, Clone, Copy, PartialEq, Eq)]
+pub struct RequestId(pub u64);
+
+// == Duplicate policy ==
+/// What we remember about a request: what was asked, and what we answered.
+#[derive(Drop, Clone, Copy)]
+struct Entry {
+    id: RequestId,
+    pages: u8,
+    accepted: bool,
+}
+
+#[derive(Drop, Clone, Copy)]
+pub enum Outcome {
+    Accepted,
+    Refused,
+    Conflict,
+}
+
+pub fn answer(accepted: bool) -> Outcome
+    ensures yes { accepted ≡ true → result ≡ types.Outcome.Accepted }
+    ensures no { accepted ≡ false → result ≡ types.Outcome.Refused }
+{
+    if accepted { Outcome::Accepted } else { Outcome::Refused }
+}
+
+/// A repeated id gets the first answer again, unless it now asks for something else.
+pub fn replay(first_pages: u8, accepted: bool, pages: u8) -> Outcome
+    ensures yes { pages ≡ first_pages → accepted ≡ true → result ≡ types.Outcome.Accepted }
+    ensures no { pages ≡ first_pages → accepted ≡ false → result ≡ types.Outcome.Refused }
+    ensures more { first_pages < pages → result ≡ types.Outcome.Conflict }
+    ensures fewer { pages < first_pages → result ≡ types.Outcome.Conflict }
+{
+    if pages == first_pages { answer(accepted) } else { Outcome::Conflict }
+}
+
+// == Proving it ==
+#[derive(Drop)]
+pub struct Account {
+    balance: u8,
+    charged: bool,
+}
+
+impl Account {
+    pub fn new(balance: u8) -> Account
+        ensures amount { result.balance ≡ balance }
+        ensures unused { result.charged ≡ false }
+    {
+        Account { balance, charged: false }
+    }
+    pub fn balance(&self) -> u8
+        ensures { result ≡ self.now.balance }
+    {
+        self.balance
+    }
+}
+
+pub fn charge_once(a: &mut Account, pages: u8)
+    requires { a.old.charged ≡ false → pages ≤ a.old.balance }
+    ensures first { a.old.charged ≡ false → a.new.balance + pages ≡ a.old.balance }
+    ensures repeat { a.old.charged ≡ true → a.new.balance ≡ a.old.balance }
+    ensures marked { a.new.charged ≡ true }
+{
+    if !a.charged {
+        a.balance -= pages;
+        a.charged = true;
+    }
+}
+
+/// Reuses the stage 4 ledger: only a new request reserves pages. The lookup has no contract yet.
+pub struct Shop {
+    pub ledger: Ledger,
+    seen: Vec<Entry>,
+}
+
+impl Shop {
+    pub fn new(credit: u8) -> Shop {
+        Shop { ledger: Ledger::new(credit), seen: Vec::new() }
+    }
+
+    pub fn submit(&mut self, id: RequestId, pages: u8) -> Outcome {
+        let mut earlier = None;
+        for entry in self.seen.iter() {
+            if entry.id == id {
+                earlier = Some((entry.pages, entry.accepted));
+            }
+        }
+        match earlier {
+            Some((first_pages, accepted)) => replay(first_pages, accepted, pages),
+            None => {
+                // The stage 2 rules come first: no empty jobs, none above MAX_JOB.
+                let accepted = if pages == 0 {
+                    false
+                } else if pages > MAX_JOB {
+                    false
+                } else {
+                    self.ledger.reserve(pages).is_ok()
+                };
+                self.seen.push(Entry { id, pages, accepted });
+                answer(accepted)
+            }
+        }
+    }
+}
+
+pub fn run() {
+    let mut shop = Shop::new(20);
+    let _first = shop.submit(RequestId(1), 4);
+    let _again = shop.submit(RequestId(1), 4);
+
+    let mut account = Account::new(1);
+    charge_once(&mut account, 1);
+    charge_once(&mut account, 1); // the retry: nothing more is taken
+    let _left = account.balance();
+}

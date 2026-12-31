@@ -1,0 +1,32 @@
+//! A print shop, built up one stage at a time. Read the modules in order.
+
+mod s01_pages;
+mod s02_jobs;
+mod s03_ownership;
+mod s04_ledger;
+mod s05_reasoning;
+mod s06_requests;
+mod s07_printer;
+mod s08_concurrency;
+mod s09_lowlevel;
+mod s10_shipping;
+
+// The shared cases, run as tests.
+#[cfg(test)]
+mod cases;
+
+// == Why now, limits of the promise ==
+// A verdict is about the clauses written here, and nothing else.
+#[unconfined]
+fn main() {
+    s01_pages::run();
+    s02_jobs::run();
+    s03_ownership::run();
+    s04_ledger::run();
+    s05_reasoning::run();
+    s06_requests::run();
+    s07_printer::run();
+    s08_concurrency::run();
+    s09_lowlevel::run();
+    s10_shipping::run();
+}

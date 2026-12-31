@@ -1,0 +1,12 @@
+// == Foreign functions ==
+// == Axioms and their risk ==
+// Calling this assumes its contract. Owner and reason go in the build file.
+// SAFETY: this declares `getpid` as the C library does: no arguments, returns a process id.
+unsafe extern "C" {
+    fn getpid() -> i32;
+}
+
+fn main() {
+    // SAFETY: `getpid` has no preconditions and cannot fail.
+    let _pid = unsafe { getpid() };
+}

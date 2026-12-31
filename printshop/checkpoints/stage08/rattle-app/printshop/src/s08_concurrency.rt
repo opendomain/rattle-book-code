@@ -1,0 +1,142 @@
+//! Stage 8: many callers at once.
+use crate::s06_requests::{Outcome, RequestId, Shop};
+use std::future::Future;
+use std::marker::Model;
+use std::pin::Pin;
+use std::task::{Context, Poll, Waker};
+use std::sync::{Arc, Leveled, Mutex};
+use std::sync::atomic::{AtomicU32, Ordering};
+
+// == Threads and locks ==
+fn count_on_a_thread() {
+    let pages = Arc::new(Mutex::new(0u32));
+    let other = pages.clone();
+    let worker = std::thread::spawn(move || {
+        let mut g = other.lock();
+        *g = g.wrapping_add(1);
+    });
+    worker.join();
+}
+
+pub fn submit_from_threads(shop: Arc<Mutex<Shop>>, threads: u64) -> u64 {
+    let mut workers = Vec::new();
+    let mut n = 0u64;
+    while n < threads {
+        let other = shop.clone();
+        workers.push(std::thread::spawn(move || other.lock().submit(RequestId(n), 1)));
+        n += 1;
+    }
+    let mut accepted = 0u64;
+    for worker in workers {
+        match worker.join() {
+            Outcome::Accepted => accepted = accepted.wrapping_add(1),
+            _ => {}
+        }
+    }
+    accepted
+}
+
+// == Lock levels and deadlocks ==
+/// Order: the shop first, then the log. These locks have no levels, so nothing checks this.
+pub fn submit_and_log(shop: &Mutex<Shop>, log: &Mutex<Vec<u64>>, id: u64) {
+    let mut shop = shop.lock();
+    let mut log = log.lock();
+    shop.submit(RequestId(id), 1);
+    log.push(id);
+}
+
+// A leveled mutex is taken in level order. The caller that creates it chooses the level.
+pub fn update(accounts: &Mutex<u32, Leveled>) {
+    let mut g = accounts.lock();
+    *g = g.wrapping_add(1);
+    drop(g);
+}
+
+// == Atomics and memory ordering ==
+/// Nothing states that this stays even: an invariant over an atomic needs more machinery than we use.
+pub struct Even(AtomicU32);
+impl Even {
+    pub fn next(&self) -> u32 {
+        self.0.fetch_add(2, Ordering::Relaxed)
+    }
+}
+
+/// The same rule on an ordinary number, where an invariant can carry it.
+#[derive(Drop)]
+pub struct EvenCount {
+    n: u8,
+    ghost even: { n % 2 ≡ 0 },
+}
+impl Model for EvenCount {
+    ghost Value = { ℕ };
+    ghost EvenCount = { λ n. n };
+}
+impl EvenCount {
+    pub fn new() -> EvenCount
+        ensures { result ≡ 0 }
+    {
+        EvenCount { n: 0 }
+    }
+    pub fn step(&mut self)
+        requires { self.old < 254 }
+        ensures { self.new ≡ self.old + 2 }
+    {
+        self.n += 2;
+    }
+}
+
+static NEXT_ID: AtomicU32 = AtomicU32::new(0);
+pub fn next_id() -> u32 {
+    NEXT_ID.fetch_add(2, Ordering::Relaxed)
+}
+
+/// Waits once, so that a caller can drop the future in the middle.
+struct Pause(bool);
+impl Future for Pause {
+    type Output = ();
+    fn poll(mut self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<()> {
+        if self.0 {
+            Poll::Ready(())
+        } else {
+            self.0 = true;
+            Poll::Pending
+        }
+    }
+}
+
+// == Async and pinning ==
+pub async fn send(pages: u8) -> u8 {
+    pages
+}
+pub struct Wrapper<F> {
+    pin fut: F,
+}
+
+// == Cancellation ==
+pub async fn pause() {}
+pub async fn add_page_later(n: &mut u8)
+    requires { n.old < 255 }
+    canceled { n.new ≡ n.old }
+    ensures { n.new ≡ n.old + 1 }
+{
+    Pause(false).await;
+    *n += 1;
+}
+
+/// Polls a future `polls` times, then drops it. Returns whether it finished.
+pub fn poll_times<F: Future<Output = ()>>(future: F, polls: u8) -> bool {
+    let mut future = Box::pin(future);
+    let mut cx = Context::from_waker(Waker::noop());
+    let mut i = 0;
+    while i < polls {
+        if let Poll::Ready(()) = future.as_mut().poll(&mut cx) {
+            return true;
+        }
+        i += 1;
+    }
+    false
+}
+
+pub fn run() {
+    count_on_a_thread();
+}

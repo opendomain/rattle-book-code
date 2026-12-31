@@ -1,0 +1,94 @@
+//! Stage 1: one balance, one number of pages.
+
+// == Midpoint bug and contract ==
+#[total]
+pub fn midpoint(low: u32, high: u32) -> u32
+    requires { low ≤ high }
+    ensures { (low ≤ result) × (result ≤ high) }
+{
+    low + (high - low) / 2
+}
+
+// == The debit bug ==
+/// Version 1, deliberately wrong: the last page is free. Nothing claims otherwise, so it builds.
+pub fn debit_v1(available: u8, pages: u8) -> u8 {
+    if pages < available { available - pages } else { available }
+}
+
+// == Choosing the rule ==
+// == requires and ensures ==
+// == Python experiment and repair ==
+/// Version 2: the rule `result + pages ≡ available` is now part of the signature.
+#[total]
+pub fn debit(available: u8, pages: u8) -> u8
+    requires { pages < available + 1 }
+    ensures receipt { result + pages ≡ available }
+{
+    available - pages
+}
+
+// == The caller's branch ==
+/// Version 3: built on `debit`. The `if` supplies what `debit` requires.
+pub fn try_debit(available: u8, pages: u8) -> Option<u8>
+    ensures yes { pages ≤ available → result ≡ Some (available - pages) }
+    ensures no { available < pages → result ≡ None }
+{
+    if pages <= available {
+        Some(debit(available, pages))
+    } else {
+        None
+    }
+}
+
+// == Totality and the 255 boundary ==
+#[total]
+pub fn fits(available: u8, pages: u8) -> bool
+    ensures { result ≡ true → pages < available + 1 }
+{
+    pages <= available
+}
+
+// == Exercises ==
+// == Paper proof and exercises ==
+pub fn debit_with_fee(available: u8, pages: u8) -> u8
+    requires { pages + 1 ≤ available }
+    ensures { result + pages + 1 ≡ available }
+{
+    available - pages - 1
+}
+
+/// The same charge, safe for any input.
+pub fn try_debit_with_fee(available: u8, pages: u8) -> Option<u8>
+    ensures yes { pages < available → result ≡ Some (available - pages - 1) }
+    ensures no { available ≤ pages → result ≡ None }
+{
+    if pages < available {
+        Some(debit_with_fee(available, pages))
+    } else {
+        None
+    }
+}
+
+/// Version 1 of the midpoint. Under `#[total]` this would be rejected: the sum can overflow.
+pub fn midpoint_v1(low: u32, high: u32) -> u32 {
+    (low + high) / 2
+}
+
+/// The receipt as a run-time check, computed too wide to overflow.
+pub fn receipt_holds(before: u8, pages: u8, after: u8) -> bool {
+    u16::from(after) + u16::from(pages) == u16::from(before)
+}
+
+// == #[test] functions ==
+#[test]
+fn last_page() {
+    assert!(debit(1, 1) == 0);
+}
+
+pub fn run()
+    ensures { ⊤ }
+{
+    let _buggy = debit_v1(1, 1);
+    let _fixed = try_debit(1, 1);
+    let _mid = midpoint(2, 8);
+}

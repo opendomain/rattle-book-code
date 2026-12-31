@@ -1,0 +1,18 @@
+ghost { from native.List use take };
+
+/// How many jobs from the front of the queue the balance can pay for.
+#[total]
+pub fn affordable(queue: &[u32], balance: u32) -> usize
+    ensures within { result ≤ length queue.now }
+    ensures paid { specs.total (take result queue.now) ≤ balance }
+    ensures greatest { result < length queue.now → balance < specs.total (take (result + 1) queue.now) }
+{
+    let mut spent: u32 = 0;
+    let mut count: usize = 0;
+    // `&&` stops early, so `queue[count]` is only read when `count` is in range.
+    while count < queue.len() && queue[count] <= balance - spent {
+        spent += queue[count];
+        count += 1;
+    }
+    count
+}

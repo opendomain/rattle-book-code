@@ -1,0 +1,10 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+# == Unproved modules and axioms ==
+# Foreign code needs named axioms or `proved = False`. This package chooses the second.
+rattle_binary(
+    name = "ffi",
+    cc_deps = [],
+    proved = False,
+    deps = ["@rattle//library/std"],
+)

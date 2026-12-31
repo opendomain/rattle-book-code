@@ -1,0 +1,6 @@
+from RattleGenerated.Prelude use ℕ, ◌+◌, ◌≡◌, ◌∷◌, []
+from Rattle.totals.specs use total, total-front
+
+-- Proved with the other crate's lemma rather than by unfolding the definition again.
+pub two-jobs : (a : ℕ) → (b : ℕ) → total (a ∷ b ∷ []) ≡ a + total (b ∷ [])
+two-jobs a b = total-front a (b ∷ [])

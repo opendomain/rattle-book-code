@@ -1,0 +1,12 @@
+# == Crate and Bazel rules == (the Rust counterpart)
+[package]
+name = "printshop"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+# == Optimized builds ==
+[profile.release]
+lto = true
+codegen-units = 1

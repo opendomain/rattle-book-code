@@ -1,0 +1,1 @@
+//! A second crate. Its argument about two jobs rests on a lemma from `totals`; see `specs/Lib.antt`.

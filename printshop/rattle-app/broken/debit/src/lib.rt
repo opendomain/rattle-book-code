@@ -1,0 +1,7 @@
+// == A broken variant ==
+// == Failing controls ==
+// No `requires`, so `available - pages` can go below zero. Expected: the underflow goal.
+#[total]
+pub fn debit(available: u8, pages: u8) -> u8 {
+    available - pages
+}

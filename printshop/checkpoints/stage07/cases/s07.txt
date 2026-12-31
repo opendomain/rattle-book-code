@@ -1,0 +1,4 @@
+# Stage 7: keep holding the pages when the outcome is unknown.
+print 10 4 Done 6 0
+print 10 4 Refused 10 0
+print 10 4 TimedOut 6 4

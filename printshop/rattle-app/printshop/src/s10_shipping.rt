@@ -1,0 +1,63 @@
+//! Stage 10: making the whole thing reviewable.
+use crate::s01_pages::try_debit;
+
+// == What macros can and can't do ==
+// == Reading the result ==
+macro_rules! counters {
+    ($($name:ident: $integer:ty, $limit:literal;)*) => {$(
+        pub fn $name(count: $integer) -> Option<$integer>
+            ensures more { count < $limit → result ≡ Some (count + 1) }
+            ensures full { $limit ≤ count → result ≡ None }
+        {
+            if count < $limit { Some(count + 1) } else { None }
+        }
+    )*};
+}
+counters! { next_small: u8, 255; next_large: u16, 65535; }
+
+// == Where assistants help ==
+// == Reviewing contracts ==
+/// An assistant may draft this. A person checks that `<` was not slipped in for `≤`.
+pub fn spend(b: u8, p: u8) -> u8
+    requires { p ≤ b }
+    ensures { result + p ≡ b }
+{
+    b - p
+}
+
+// == Symbols and examples ==
+// == Contract syntax ==
+pub fn symbols(a: u8, b: u8) -> u8
+    ensures { result ≡ a }
+    ensures { (a ≤ 255) × (b ≤ 255) }
+    ensures { (a < b) ⊎ (b ≤ a) }
+    ensures { a ≡ 0 → result ≡ 0 }
+{
+    a
+}
+#[never_panics]
+pub fn wraps(n: u8) -> u8 {
+    n.wrapping_add(1)
+}
+
+/// An assistant may draft this. A person checks the boundary.
+pub fn last_page_is_spendable() -> bool {
+    match try_debit(1, 1) {
+        Some(left) => left == 0,
+        None => false,
+    }
+}
+
+// == Dialect compared with plain Rattle ==
+/// The dialect panics on a bad index or an overflow. Here the clauses rule both out.
+pub fn dialect_like(xs: &[u32], i: usize, n: u32) -> u8
+    requires { i < length xs.now }
+{
+    let x = xs[i].wrapping_add(1);
+    x.wrapping_add(n) as u8 // truncates
+}
+
+pub fn run() {
+    let _next = next_small(1);
+    let _left = spend(1, 1);
+}

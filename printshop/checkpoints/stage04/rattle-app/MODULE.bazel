@@ -1,0 +1,6 @@
+# Expects the Rattle repository cloned next to rattle-app, as ../rattle (scripts/setup.sh does this)
+bazel_dep(name = "rattle")
+local_path_override(
+    module_name = "rattle",
+    path = "../../../rattle/rattle",
+)

@@ -1,0 +1,121 @@
+// Written by tools/cases.py from printshop/cases. Do not edit by hand.
+use crate::s01_pages::{fits, midpoint, try_debit, try_debit_with_fee};
+use crate::s02_jobs::{Refusal, admit};
+
+#[test]
+fn s01_try_debit_1() {
+    assert!(try_debit(5, 3) == Some(2));
+}
+
+#[test]
+fn s01_try_debit_2() {
+    assert!(try_debit(1, 1) == Some(0));
+}
+
+#[test]
+fn s01_try_debit_3() {
+    assert!(try_debit(0, 0) == Some(0));
+}
+
+#[test]
+fn s01_try_debit_4() {
+    assert!(try_debit(0, 1) == None);
+}
+
+#[test]
+fn s01_try_debit_5() {
+    assert!(try_debit(255, 255) == Some(0));
+}
+
+#[test]
+fn s01_fits_6() {
+    assert!(fits(0, 0));
+}
+
+#[test]
+fn s01_fits_7() {
+    assert!(fits(255, 255));
+}
+
+#[test]
+fn s01_fits_8() {
+    assert!(!fits(0, 1));
+}
+
+#[test]
+fn s01_try_debit_with_fee_9() {
+    assert!(try_debit_with_fee(5, 3) == Some(1));
+}
+
+#[test]
+fn s01_try_debit_with_fee_10() {
+    assert!(try_debit_with_fee(5, 4) == Some(0));
+}
+
+#[test]
+fn s01_try_debit_with_fee_11() {
+    assert!(try_debit_with_fee(5, 5) == None);
+}
+
+#[test]
+fn s01_try_debit_with_fee_12() {
+    assert!(try_debit_with_fee(255, 255) == None);
+}
+
+#[test]
+fn s01_midpoint_13() {
+    assert!(midpoint(2, 8) == 5);
+}
+
+#[test]
+fn s01_midpoint_14() {
+    assert!(midpoint(4294967294, 4294967295) == 4294967294);
+}
+
+#[test]
+fn s02_admit_1() {
+    match admit(10, 3) {
+        Ok(left) => assert!(left == 7),
+        _ => panic!(),
+    }
+}
+
+#[test]
+fn s02_admit_2() {
+    match admit(3, 3) {
+        Ok(left) => assert!(left == 0),
+        _ => panic!(),
+    }
+}
+
+#[test]
+fn s02_admit_3() {
+    match admit(200, 100) {
+        Ok(left) => assert!(left == 100),
+        _ => panic!(),
+    }
+}
+
+#[test]
+fn s02_admit_4() {
+    match admit(10, 0) {
+        Err(Refusal::Empty) => {},
+        _ => panic!(),
+    }
+}
+
+#[test]
+fn s02_admit_5() {
+    match admit(200, 101) {
+        Err(Refusal::TooLarge) => {},
+        _ => panic!(),
+    }
+}
+
+#[test]
+fn s02_admit_6() {
+    match admit(2, 3) {
+        Err(Refusal::NoCredit) => {},
+        _ => panic!(),
+    }
+}

@@ -1,0 +1,16 @@
+/// The part of a transfer that a contract can state: what happens to the two balances.
+/// Which locks were taken, and in what order, is the caller's business.
+#[total]
+pub fn move_pages(source: &mut u32, target: &mut u32, pages: u32) -> bool
+    ensures kept { source.new + target.new ≡ source.old + target.old }
+    ensures moved { result ≡ true → target.new ≡ target.old + pages }
+    ensures refused { result ≡ false → (source.new ≡ source.old) × (target.new ≡ target.old) }
+{
+    if pages <= *source && pages <= u32::MAX - *target {
+        *source -= pages;
+        *target += pages;
+        true
+    } else {
+        false
+    }
+}

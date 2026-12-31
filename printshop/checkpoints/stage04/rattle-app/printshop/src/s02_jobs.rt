@@ -1,0 +1,151 @@
+//! Stage 2: give the numbers names, outcomes and errors.
+use crate::s01_pages::try_debit;
+
+// == Values, functions, control flow ==
+pub const MAX_JOB: u8 = 100;
+
+// == Structs, enums, patterns ==
+#[derive(Drop, Clone, Copy)]
+pub struct Job {
+    pub owner: u32,
+    pub pages: u8,
+}
+
+#[derive(Drop, Clone, Copy)]
+pub enum State {
+    Queued,
+    Printing,
+    Cancelled,
+}
+
+pub fn code(state: State) -> u8 {
+    match state {
+        State::Queued => 0,
+        State::Printing => 1,
+        State::Cancelled => 2,
+    }
+}
+
+// == Traits and generics ==
+pub trait Score {
+    ghost value: { Self → ℕ };
+    fn score(&self) -> u8
+        ensures { result ≡ value self.now };
+}
+
+impl Score for Job {
+    ghost value = { λ job. job.pages };
+    fn score(&self) -> u8 {
+        self.pages
+    }
+}
+
+pub fn best<T: Score>(a: &T, b: &T) -> u8 {
+    let (x, y) = (a.score(), b.score());
+    if x < y { y } else { x }
+}
+
+// == Collections, text, iterators ==
+pub fn count_big(pages: &[u8]) -> usize {
+    pages.iter().filter(|&&p| p > 10).count()
+}
+pub fn title(name: &str) -> String {
+    String::from(name)
+}
+
+// == Option and Result ==
+#[derive(Drop, Clone, Copy)]
+pub enum Refusal {
+    Empty,
+    TooLarge,
+    NoCredit,
+}
+
+// == Accept and reject outcomes ==
+// == Two-way specification ==
+/// Version 4 of debit: every refusal says why.
+pub fn admit(balance: u8, pages: u8) -> Result<u8, Refusal>
+    ensures accepted { 0 < pages → pages ≤ types.MAX_JOB → pages ≤ balance → result ≡ Ok (balance - pages) }
+    ensures empty { pages ≡ 0 → result ≡ Err types.Refusal.Empty }
+    ensures large { types.MAX_JOB < pages → result ≡ Err types.Refusal.TooLarge }
+    ensures short { 0 < pages → pages ≤ types.MAX_JOB → balance < pages → result ≡ Err types.Refusal.NoCredit }
+{
+    if pages == 0 {
+        return Err(Refusal::Empty);
+    }
+    if pages > MAX_JOB {
+        return Err(Refusal::TooLarge);
+    }
+    match try_debit(balance, pages) {
+        Some(left) => Ok(left),
+        None => Err(Refusal::NoCredit),
+    }
+}
+
+pub fn admit_twice(balance: u8, pages: u8) -> Result<u8, Refusal> {
+    admit(admit(balance, pages)?, pages)
+}
+
+// == Failure contracts ==
+pub fn per_job(total: u8, jobs: u8) -> u8
+    panics_only_if { jobs ≡ 0 }
+    ensures { result ≤ total }
+{
+    if jobs == 0 {
+        panic!()
+    }
+    total / jobs
+}
+
+// == Panics abort ==
+#[unconfined]
+pub fn require_jobs(count: usize) {
+    if count == 0 {
+        panic!("no jobs");
+    }
+}
+
+// == Unchanged ledger on rejection ==
+pub fn debit_in_place(balance: &mut u8, pages: u8) -> Result<(), Refusal>
+    ensures paid { 0 < pages → pages ≤ types.MAX_JOB → pages ≤ balance.old → balance.new + pages ≡ balance.old }
+    ensures empty { pages ≡ 0 → balance.new ≡ balance.old }
+    ensures large { types.MAX_JOB < pages → balance.new ≡ balance.old }
+    ensures short { balance.old < pages → balance.new ≡ balance.old }
+{
+    *balance = admit(*balance, pages)?; // the write happens only on success
+    Ok(())
+}
+
+pub fn total_pages(jobs: &[Job]) -> u32 {
+    let mut total = 0u32;
+    for job in jobs {
+        total = total.wrapping_add(u32::from(job.pages));
+    }
+    total
+}
+
+pub fn label(state: State) -> &'static str {
+    match state {
+        State::Queued => "queued",
+        State::Printing => "printing",
+        State::Cancelled => "cancelled",
+    }
+}
+
+pub fn biggest<T: Score>(items: &[T]) -> Option<&T> {
+    items.iter().max_by_key(|x| x.score())
+}
+
+pub fn big_jobs(jobs: &[Job]) -> usize {
+    jobs.iter().filter(|j| j.pages > 10).count()
+}
+
+pub fn describe(job: &Job) -> String {
+    format!("customer {}: {} pages", job.owner, job.pages)
+}
+
+pub fn run() {
+    let job = Job { owner: 7, pages: 3 };
+    let _state = code(State::Queued);
+    let _answer = admit(2, job.pages);
+}

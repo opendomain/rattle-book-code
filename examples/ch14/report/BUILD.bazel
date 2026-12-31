@@ -1,0 +1,10 @@
+load("@rattle//bazel:rules.bzl", "rattle_library")
+
+# Uses the lemma, so it depends on the crate that states it.
+rattle_library(
+    name = "report",
+    deps = [
+        "//examples/ch14/totals",
+        "@rattle//library/std",
+    ],
+)

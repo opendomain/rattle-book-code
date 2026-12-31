@@ -1,0 +1,10 @@
+// From the Rattle guide, Copyright 2026 Anthropic PBC, Apache-2.0.
+// Modified: added the dialect attribute and `pub`.
+#![dialect(Rust)]
+
+pub fn normalize(word: &str) -> String {
+    word.chars()
+        .filter(|c| c.is_alphabetic())
+        .collect::<String>()
+        .to_lowercase()
+}

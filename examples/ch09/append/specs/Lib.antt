@@ -1,0 +1,11 @@
+from RattleGenerated.Prelude use List, ℕ, ◌+◌, ◌≡◌, ◌∷◌, [], refl
+from std.List use ◌++◌
+
+abbrev pub total : List ℕ → ℕ
+total [] = 0
+total (x ∷ rest) = x + total rest
+
+-- Joining two queues adds their totals. One case for each way a list can be built.
+pub total-append : (xs : List ℕ) → (ys : List ℕ) → total (xs ++ ys) ≡ total xs + total ys
+total-append [] ys = refl
+total-append (x ∷ rest) ys = omega (total-append rest ys)
