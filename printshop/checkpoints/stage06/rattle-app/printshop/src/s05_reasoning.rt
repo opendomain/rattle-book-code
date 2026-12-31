@@ -60,7 +60,7 @@ pub fn same(a: &JobId, b: &JobId) -> bool {
 // In a clause, name a constant by its full path, so it is not read as a new pattern variable.
 pub const LIMIT: u8 = 100;
 pub fn cap(n: u8) -> Option<u8>
-    ensures { result ≡ Some types.LIMIT → 100 ≤ n }
+    ensures { result ≡ Some types.s05_reasoning-LIMIT → 100 ≤ n }
 {
     if n < LIMIT { Some(n) } else { Some(LIMIT) }
 }

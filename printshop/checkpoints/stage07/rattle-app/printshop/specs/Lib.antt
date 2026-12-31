@@ -1,6 +1,6 @@
 -- == src, specs, proofs, lemmas ==
 -- == Types and functions ==
-from RattleGenerated.Prelude use List, ℕ, ◌+◌
+from RattleGenerated.Prelude use List, ℕ, ◌+◌, ◌∷◌, []
 
 abbrev pub total : List ℕ → ℕ
 total [] = 0

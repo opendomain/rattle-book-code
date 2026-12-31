@@ -25,8 +25,8 @@ impl Ledger {
     }
 
     pub fn reserve(&mut self, pages: u8) -> Result<(), Refusal>
-        ensures fits { pages ≤ self.old.available → result ≡ Ok () }
-        ensures short { self.old.available < pages → result ≡ Err types.Refusal.NoCredit }
+        ensures fits { pages ≤ self.old.available → result ≡ Ok tt }
+        ensures short { self.old.available < pages → result ≡ Err types.s02_jobs-Refusal.NoCredit }
         ensures moved { pages ≤ self.old.available → (self.new.available + pages ≡ self.old.available) × (self.new.reserved ≡ self.old.reserved + pages) }
         ensures kept { self.old.available < pages → (self.new.available ≡ self.old.available) × (self.new.reserved ≡ self.old.reserved) }
     {
