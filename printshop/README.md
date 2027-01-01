@@ -15,7 +15,7 @@ The same program in two languages, built in ten stages. Read and run it in order
 | 9 low level | raw pointers, C, speed | 1: `midpoint` |
 | 10 shipping | macros, review, scripts | 1 |
 
-Both applications have code for stage 8. The Rattle form has no recorded proof result yet.
+Both applications have code for stage 8. The Rattle form was built with its proofs by compiler 3237c14.
 
 A `== Title ==` comment marks where each of the book's 92 subjects appears.
 
