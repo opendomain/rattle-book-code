@@ -2,10 +2,11 @@
 
 This file is generated from the book, so do not edit it. Run the commands from the top folder of the repository.
 Shell examples write files, so their commands run them in an empty folder.
-"What should happen" is the intent of each file, not a record of a run. For what has been run with Rattle,
-see `records/rattle-run-results.md`.
 
 **Quick check, Rust only:** `cargo test` in `printshop/rust-app`.
+
+"What should happen" for a Rattle target is the intent of the file, not a record of a run. For what has
+been run with Rattle, see `records/rattle-run-results.md`.
 
 **Quick check, Rattle (needs the compiler; see Chapter 3):** the first command below must build and the
 second must be rejected.
@@ -386,7 +387,7 @@ Print shop starting point: `cd printshop/checkpoints/stage10/rust && cargo test 
 | --- | --- | --- |
 | `examples/appendix/macros.rs` | `rustc --edition 2024 examples/appendix/macros.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 
-## Appendix F: Experiments for Chapter 1 {#appendix-f}
+## Appendix F: Experiments for Chapter 1
 
 | Path | Command | What should happen |
 | --- | --- | --- |
@@ -394,7 +395,7 @@ Print shop starting point: `cd printshop/checkpoints/stage10/rust && cargo test 
 | `examples/ch01/mutants.rs` | `rustc --edition 2024 examples/ch01/mutants.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 | `examples/ch01/sampling.rs` | `rustc --edition 2024 examples/ch01/sampling.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 
-## Appendix G: Experiments for Chapter 2 {#appendix-g}
+## Appendix G: Experiments for Chapter 2
 
 | Path | Command | What should happen |
 | --- | --- | --- |
