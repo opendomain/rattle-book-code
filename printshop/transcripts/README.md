@@ -14,3 +14,5 @@ Each `.txt` file is a list of commands for the finished shop, and the `.out` fil
 A line that is none of these ends the run with exit status 2.
 
 Run one with `cargo run --bin shop < ../transcripts/lifecycle.txt` from `rust-app`, `bazel run //printshop:printshop.shop < ../transcripts/lifecycle.txt` from `rattle-app`.
+
+The shared bounded model in `../model/lifecycle_v02.py` independently specifies identities and replay history. A test of one language does not prove the others.

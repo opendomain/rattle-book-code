@@ -33,3 +33,5 @@ A `== Title ==` comment marks where each of the book's 92 subjects appears.
 
 Separate packages hold code that cannot live in the main program: `dialect/`, `ffi/` and `broken/`.
 SIMD is left out because its library path was not confirmed.
+
+Version 02 candidate: see the shared bounded lifecycle model and current CI results; historical build statements do not certify new source changes.

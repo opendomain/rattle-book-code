@@ -37,6 +37,9 @@ class VerifyTests(unittest.TestCase):
     def test_all_fixtures_match_mocked_process(self):
         name = next(k for k,v in verify.TARGETS.items() if v[1]=="answers")
         def run(*a, **kw):
+            if "stdin" not in kw:
+                self.assertIn("lifecycle_v02.py", str(a[0]))
+                return types.SimpleNamespace(stdout="model matched", returncode=0, stderr="")
             script=pathlib.Path(kw["stdin"].name)
             return types.SimpleNamespace(stdout=script.with_suffix(".out").read_text(), returncode=int(script.with_suffix(".status").read_text()), stderr="")
         with patch.object(verify,"bazel",return_value=(0,"mock")), patch.object(verify.subprocess,"run",side_effect=run):

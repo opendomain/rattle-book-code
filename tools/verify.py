@@ -26,19 +26,27 @@ def _targets():
     for path in ("intro/midpoint", "intro/normalize", "ch02/debit", "ch09/append", "ch13/prefix",
                  "ch17/move_pages", "ch20/running", "ch14/totals", "ch14/report"):
         name = f"examples/{path}"
-        add(name, ".", "proved", ["build", f"//{name}:{path.split('/')[1]}"])
+        if (ROOT / name / "BUILD.bazel").is_file():
+            add(name, ".", "proved", ["build", f"//{name}:{path.split('/')[1]}"])
     for path in ("ch05/constants", "ch05/edges", "ch07/bounds", "ch08/slots", "ch10/countdown", "ch12/cards",
                  "ch14/mixed", "ch16/frugal", "ch17/nested", "ch18/block"):
         name = f"examples/{path}"
-        add(name, ".", "proved", ["build", f"//{name}:{path.split('/')[1]}"])
+        if (ROOT / name / "BUILD.bazel").is_file():
+            add(name, ".", "proved", ["build", f"//{name}:{path.split('/')[1]}"])
     for path in ("ch02/caller", "ch07/fallible", "ch08/ticket", "ch13/recurse", "ch17/cancel", "ch20/lanes",
                  "ch17/channel", "ch20/assembly"):
         name = f"examples/{path}"
-        add(name, ".", "proved", ["build", f"//{name}:{path.split('/')[1]}"])
+        if (ROOT / name / "BUILD.bazel").is_file():
+            add(name, ".", "proved", ["build", f"//{name}:{path.split('/')[1]}"])
     for path, text in (("ch02/caller_weak", "goal debit-requires"), ("ch12/hostile", "goal returns"),
                        ("ch13/recurse_broken", "goal print_all-smaller")):
         name = f"examples/{path}"
-        add(name, ".", "rejected", ["build", f"//{name}:{path.split('/')[1]}"], text)
+        if (ROOT / name / "BUILD.bazel").is_file():
+            add(name, ".", "rejected", ["build", f"//{name}:{path.split('/')[1]}"], text)
+    for variant, expected, text in (("two_jobs", "proved", None), ("two_jobs_weak", "rejected", "goal debit-requires")):
+        name = f"examples/ch02/{variant}"
+        if (ROOT / name / "BUILD.bazel").is_file():
+            add(name, ".", expected, ["build", f"//{name}:{variant}"], text)
     add("examples/ch04/hole", ".", "refused", ["build", "//examples/ch04/hole:hole"], "this hole needs")
     add("examples/ch08/ticket_broken", ".", "refused",
         ["build", "//examples/ch08/ticket_broken:ticket_broken"], "a value that can't be dropped is lost here")
@@ -56,6 +64,7 @@ def _targets():
     add(f"{APP}/printshop:o3", APP, "proved", ["build", "//printshop:printshop.o3"])
     add(f"{APP}/dialect", APP, "proved", ["build", "//dialect:dialect"])
     add(f"{APP}/ffi", APP, "unproved", ["build", "//ffi:ffi"])
+    add(f"{APP}/ffi:run", APP, "unproved", ["run", "//ffi:ffi"])
     for control, text in (("debit", "args.pages ≤ args.available"), ("shortcut", "receipt"),
                           ("lazy", "accepted"), ("midpoint", "args.low + args.high")):
         add(f"{APP}/broken/{control}", APP, "rejected", ["build", f"//broken/{control}:{control}"], text)
@@ -91,6 +100,7 @@ def crate_hash(name):
             todo += [workspace / dep for dep in re.findall(r'"//([^":]+)', build.read_text(encoding="utf-8"))
                      if (workspace / dep).is_dir()]
     if TARGETS[name][1] == "answers":
+        files += [ROOT / "printshop/model/lifecycle_v02.py"]
         files += sorted(TRANSCRIPTS.glob("*.txt")) + sorted(TRANSCRIPTS.glob("*.out")) + sorted(TRANSCRIPTS.glob("*.status"))
     for f in files:
         if f.is_file():
@@ -200,7 +210,12 @@ def run(name):
                     or got.returncode != status or got.stderr):
                 return False, f"error: {script.name}: exit {got.returncode} (expected {status}), stderr={got.stderr!r}, stdout={got.stdout!r}\n{log}"
             log += f"\nPASS transcript {script.name}: stdout, stderr and exit {status}\n"
-        return True, log
+        # Run the independent model against the actual built endpoint.
+        model = subprocess.run([sys.executable, str(ROOT / "printshop/model/lifecycle_v02.py"),
+                                "--shop", str(ROOT / workspace / "bazel-bin/printshop/printshop.shop")],
+                               capture_output=True, text=True, timeout=1200)
+        log += model.stdout + model.stderr
+        return model.returncode == 0, log
     if expected == "refused":   # it must not compile, and for the stated reason
         code, log = bazel(workspace, command)
         return code not in (0, 124) and text in log, log

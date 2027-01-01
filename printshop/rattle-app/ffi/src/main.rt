@@ -8,5 +8,6 @@ unsafe extern "C" {
 
 fn main() {
     // SAFETY: `getpid` has no preconditions and cannot fail.
-    let _pid = unsafe { getpid() };
+    let pid = unsafe { getpid() };
+    assert!(pid > 0);
 }
