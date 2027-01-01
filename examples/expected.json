@@ -1,0 +1,533 @@
+{
+ "printed": {
+  "examples/appendix/macros.rs": [
+   "small: Some(1) Some(255) None\nlarge: Some(1) Some(65535) None"
+  ],
+  "examples/appendix/ops_capability.rs": [
+   "[\"your job is ready\"]"
+  ],
+  "examples/appendix/ops_cleanup.rs": [
+   "Err(\"printer failed\"), 10 left\nOk(()), 6 left"
+  ],
+  "examples/appendix/ops_interleave.rs": [
+   "atomic=false: 6 schedules, 4 overdraw\natomic=true: 2 schedules, 0 overdraw"
+  ],
+  "examples/appendix/ops_powerloss.rs": [
+   "no sync:   [\"old\", \"old\", \"\"]\nwith sync: [\"old\", \"old\", \"old\", \"new\"]"
+  ],
+  "examples/appendix/ops_redact.rs": [
+   "request=41 event=signed_in login=Login { user: \"ada\", password: <redacted> }\nsame request, next step: request=41 event=page_served user=ada"
+  ],
+  "examples/appendix/ops_retry.rs": [
+   "attempt 0: wait 57 ms\nattempt 1: wait 107 ms\nattempt 2: retry budget spent, report the failure\ntokens after one success: 1"
+  ],
+  "examples/appendix/ops_shrink.rs": [
+   "fails for (256, 436)\nsmallest found (3, 334), product 1002"
+  ],
+  "examples/appendix/protocol.rs": [
+   "DEBIT 9 4    -> OK 5\nDEBIT 3 4    -> REFUSED credit\nDEBIT 300 1  -> BAD number\nDEBIT 9 -1   -> BAD number\nREFUND 9 4   -> BAD command\nDEBIT 9      -> BAD shape"
+  ],
+  "examples/ch01/choices.rs": [
+   "wrapping_sub:   255\nsaturating_sub: 0\nchecked_sub:    None"
+  ],
+  "examples/ch01/mutants.rs": [
+   "pages < balance    typical: pass   boundary: FAIL   bad receipts:   255\npages <= balance   typical: pass   boundary: pass   bad receipts:     0\npages > balance    typical: FAIL   boundary: FAIL   bad receipts: 32640\npages == balance   typical: FAIL   boundary: pass   bad receipts: 32385\npages != balance   typical: FAIL   boundary: FAIL   bad receipts:   255"
+  ],
+  "examples/ch01/receipt.rs": [
+   "original 32896 0 255 (1, 1, 1)\ntake_everything 32896 0 32640 (1, 0, 0)\ncorrected 32896 0 0 None"
+  ],
+  "examples/ch01/rules.rs": [
+   "original         not negative              0\noriginal         never grows               0\noriginal         shrinks if printed      255\noriginal         receipt                 255\ntake_everything  not negative              0\ntake_everything  never grows               0\ntake_everything  shrinks if printed        0\ntake_everything  receipt               32640\none_short        not negative              0\none_short        never grows               0\none_short        shrinks if printed        0\none_short        receipt               32385\ncorrected        not negative              0\ncorrected        never grows               0\ncorrected        shrinks if printed        0\ncorrected        receipt                   0"
+  ],
+  "examples/ch01/sampling.rs": [
+   "admitted cases: 32896\nfailing cases:  255\n  10 random tests miss the bug:  92.3% measured,  92.5% predicted\n 100 random tests miss the bug:  46.3% measured,  45.9% predicted\n 500 random tests miss the bug:   2.0% measured,   2.0% predicted\nu8   3.290e4 admitted cases\nu16  2.148e9 admitted cases\nu32  9.223e18 admitted cases\nu64  1.701e38 admitted cases"
+  ],
+  "examples/ch01/week.rs": [
+   "day 1: 12 pages printed, balance 40 -> 28\nday 2: 18 pages printed, balance 28 -> 10\nday 3: 10 pages printed, balance 10 -> 10\nday 4: 10 pages printed, balance 10 -> 10\nday 5: 10 pages printed, balance 10 -> 10\nday 6: 10 pages printed, balance 10 -> 10\nday 7: 10 pages printed, balance 10 -> 10\nprinted 80 pages, paid for 30"
+  ],
+  "examples/ch01/wrapping.rs": [
+   "balance after: 255\nbyte receipt:  true\nwide receipt:  false"
+  ],
+  "examples/ch02/boundary.rs": [
+   "as_written         admits  32896 of 65536\nin_bytes_wrapping  admits  32640 of 65536\nrun_time_form      admits  32896 of 65536\nlost to wrapping: 256 pairs, from (255, 0) to (255, 255)"
+  ],
+  "examples/ch02/callers.rs": [
+   "guarded  accepts too much: 0  refuses too much: 0\nlazy     accepts too much: 0  refuses too much: 32896\ntimid    accepts too much: 0  refuses too much: 256"
+  ],
+  "examples/ch02/clauses.rs": [
+   "requires     admitted underflow shut out\np < b + 1       32896         0        0\np < b           32640         0      256\np <= b + 1      33151       255        0\nnothing         65536     32640        0"
+  ],
+  "examples/ch02/fee.rs": [
+   "`pages + 1 <= available` overflows on 256 pairs\nwhere it does not overflow it is wrong on 0 pairs\n`pages < available` agrees with the rule on every pair"
+  ],
+  "examples/ch02/matrix.rs": [
+   "A: result <= b\nB: result < b or p == 0\nC: result >= b - p\nD: result + p == b\n\nbody                   A       B       C       D\nexact             accept  accept  accept  accept\ntake all          accept  accept  reject  reject\ncharge nothing    accept  reject  accept  reject\none short         accept  accept  accept  reject"
+  ],
+  "examples/ch02/midpoint.rs": [
+   "middle  between: true   in the middle: true\nlower   between: true   in the middle: false\nupper   between: true   in the middle: false"
+  ],
+  "examples/ch02/promises.rs": [
+   "saturating       result <= b      broken on     0 fitting,     0 oversized\nsaturating       result == b - p  broken on     0 fitting,     0 oversized\nsaturating       result + p == b  broken on     0 fitting, 32640 oversized\ntake_everything  result <= b      broken on     0 fitting,     0 oversized\ntake_everything  result == b - p  broken on 32640 fitting,     0 oversized\ntake_everything  result + p == b  broken on 32640 fitting, 32640 oversized"
+  ],
+  "examples/ch03/gate.rs": [
+   "clean run         VERIFIED\nbinary left over  build failed\nproofs off        proofs switched off\ncontrol passes    control debit passed\ntypo in control   control debit failed for another reason\nno controls       no control was run"
+  ],
+  "examples/ch03/inverted.sh": [
+   "wrong.sh carried on and reports success\nwrong.sh exit: 0\nright.sh: STOP, the broken package passed\nright.sh exit: 1"
+  ],
+  "examples/ch03/pipes.sh": [
+   "redirect to a file:  exit 1\npiped through tee:   exit 0\nwith pipefail:       exit 1"
+  ],
+  "examples/ch03/stale.sh": [
+   "first build: exit 0\nsecond build: exit 1\nrunning whatever is there:\nreceipt ok"
+  ],
+  "examples/ch03/switches.sh": [
+   "PROVED = False                                       narrow: caught  wider: caught\nPROVED=False                                         narrow: missed  wider: caught\nrattle_binary(name = \"p\", proved = False)            narrow: missed  wider: caught\nrattle_binary(name = \"p\", unproved = [\"billing\"])    narrow: missed  wider: caught"
+  ],
+  "examples/ch04/candidates.rs": [
+   "pages <= balance   safe and turns away nothing\npages < balance    safe, but turns away 256 good calls\nbalance > 0        not enough: still underflows\npages == 0         safe, but turns away 32640 good calls\npages < 0          excludes every caller"
+  ],
+  "examples/ch04/drill.rs": [
+   "A  a - b <= a                holds   on 32896 cases\nB  a / b <= a                holds   on 65280 cases\nC  (a / 2) * 2 == a          FALSE   counterexample {'a': 1}\nD  max - min < 256           holds   on 65536 cases\nE  a % b < b                 holds   on 65280 cases\nF  a + 1 > a, in a byte      FALSE   counterexample {'a': 255}"
+  ],
+  "examples/ch04/needed.rs": [
+   "all three facts              holds   on 2796160 cases\nwithout 'first fits'         holds   on 2796160 cases\nwithout 'second fits the rest' FALSE   counterexample {'available': 1, 'first': 1, 'second': 1}\nwithout 'first is not zero'  holds   on 2829056 cases"
+  ],
+  "examples/ch04/quote.rs": [
+   "no requires\n    product overflows        e.g. balance, copies, sides = (0, 128, 2)\n    subtraction underflows   e.g. balance, copies, sides = (0, 1, 1)\nrequires the product fits\n    product overflows        never\n    subtraction underflows   e.g. balance, copies, sides = (0, 1, 1)\nrequires the balance covers it\n    product overflows        never\n    subtraction underflows   never"
+  ],
+  "examples/ch04/refusals.rs": [
+   "checked:    None\nwrapping:   255\nsaturating: 0\noverflowing: 255, true"
+  ],
+  "examples/ch04/sampling.rs": [
+   "random, 100 tries: found the fault in 368 of 1000 runs\nedge values: 4 of 16 pairs expose it"
+  ],
+  "examples/ch04/subtraction.rs": [
+   "whole numbers    no counterexample up to 20\nnatural numbers  available=0 first=1 second=0\nwrapping u8      available=0 first=1 second=0\nchecked u8       no counterexample up to 20"
+  ],
+  "examples/ch04/toygoals.rs": [
+   "-- max\ngoal 1 [above x]  prove y >= x\n    known: x < y\n    no counterexample\ngoal 2 [above y]  prove y >= y\n    known: x < y\n    no counterexample\ngoal 3 [above x]  prove x >= x\n    known: not (x < y)\n    no counterexample\ngoal 4 [above y]  prove x >= y\n    known: not (x < y)\n    no counterexample\n-- debit with requires\ngoal 1 [no underflow]  prove pages <= balance\n    known: pages <= balance\n    no counterexample\n-- debit without\ngoal 1 [no underflow]  prove pages <= balance\n    known: nothing\n    FALSE for {'balance': 0, 'pages': 1}\n-- half\ngoal 1 [sum fits]  prove (l + r) < 256\n    known: l == (n / 2), r == (n / 2)\n    no counterexample\ngoal 2 [not more than n]  prove (l + r) <= n\n    known: l == (n / 2), r == (n / 2)\n    no counterexample"
+  ],
+  "examples/ch04/vacuous.rs": [
+   "nonsense claim, pages < 0    EMPTY   no input satisfies the facts\nnonsense claim, clash        EMPTY   no input satisfies the facts"
+  ],
+  "examples/ch05/advanced.rs": [
+   "== 7 pages ==\nsmall? false\nlimit 100"
+  ],
+  "examples/ch05/bands.rs": [
+   "14 and 10: Equal\n15 and 14: Greater\ntriples that break transitivity: 0"
+  ],
+  "examples/ch05/bounded.rs": [
+   "accepted report\naccepted invoice\nfull, returned poster\n[\"report\", \"invoice\"]"
+  ],
+  "examples/ch05/closures.rs": [
+   "bill: 275\nbig: 2, calls: 3\n  looking at 3\n  looking at 12\nany over 10: true\njob ready for Ada"
+  ],
+  "examples/ch05/collections.rs": [
+   "[4, 9], last Some(14), tenth None\n4 bytes, 3 chars\nbytes 0..2 = Some(\"Zo\"), bytes 0..3 = None\nZoë: 2 jobs\nada 7\nbo 2"
+  ],
+  "examples/ch05/messages.sh": [
+   "== assign twice\nerror[E0384]: cannot assign twice to immutable variable `total`\nhelp: consider making this binding mutable\n== stray semicolon\nerror[E0308]: mismatched types\n== missing bound\nerror[E0369]: binary operation `>` cannot be applied to type `T`\nhelp: consider restricting type parameter `T` with trait `PartialOrd`\n== mixed widths\nerror[E0308]: mismatched types\nerror[E0277]: cannot add `u32` to `u8`\n  = help: the trait `Add<u32>` is not implemented for `u8`"
+  ],
+  "examples/ch05/methods.rs": [
+   "job 41 costs 50 in black\nJob { owner: \"Ada\", pages: 5, color: true }\nin color it costs 250\nowner: Ada"
+  ],
+  "examples/ch05/missing.sh": [
+   "error[E0004]: non-exhaustive patterns: `State::Paused` not covered\n  |           ^ pattern `State::Paused` not covered\n  |      ^^^^^                                ------ not covered\nerror: aborting due to 1 previous error"
+  ],
+  "examples/ch05/newtype.rs": [
+   "0: rejected, OutOfRange(0)\n  1: Pages(1) costs 5\n100: Pages(100) costs 500\n101: rejected, OutOfRange(101)\n356: rejected, OutOfRange(356)\n356 as u8 would be 100"
+  ],
+  "examples/ch05/numbers.rs": [
+   "as u8:        44\ntry_from:     Err(\"number too large to fit in target type\")\nchecked_add:  None\nwrapping_add: 44\nwidened:      300\n-7 / 2 = -3, -7 % 2 = -1\ni32::MIN / -1: None\nnan == nan:   false\n0.1 + 0.2 == 0.3: false"
+  ],
+  "examples/ch05/objects.rs": [
+   "280 cents\nheld\nprinted\nprinting 4 pages"
+  ],
+  "examples/ch05/order.rs": [
+   "a ~ b: Equal\nb ~ c: Equal\na ~ c: Less"
+  ],
+  "examples/ch05/patterns.rs": [
+   "nothing\nsmall, 4 pages\ntoo large to count\n40 pages in all\ncancel 7\nstatus\nparsed 12\nNone None"
+  ],
+  "examples/ch05/queue.rs": [
+   "12 pages for 7: ok, 8 left\n1 pages for 9: refused, no account for customer 9\n12 pages for 7: refused, needs 12, has 8\n0 pages for 7: refused, a job of no pages\n8 pages for 7: ok, 0 left"
+  ],
+  "examples/ch05/reasons.rs": [
+   "\"7 12\"   Ok((7, 12))\n\"712\"    Err(NoSpace)\n\"x 4\"    Err(Owner)\n\"7 300\"  Err(Pages)\n\"7 -1\"   Err(Pages)\n\"7  5\"   Err(Pages)\n\" 7 5\"   Err(Owner)"
+  ],
+  "examples/ch05/shapes.rs": [
+   "Queued -> Some(12)\nPrinting { done: 5 } -> Some(7)\nPrinting { done: 13 } -> None\nFailed(\"paper jam\") -> None\ncustomer 7 must be told: paper jam\nowner of '7: report': 7\nowner of 'report':    0\ntaken apart: 7, 12"
+  ],
+  "examples/ch05/signatures.rs": [
+   "poster: 250 cents\ntotal 500\ndearest Some(250)"
+  ],
+  "examples/ch05/sorting.rs": [
+   "arrived        [\"ada\", \"bo\", \"cy\", \"di\"]\nby pages       [\"di\", \"bo\", \"ada\", \"cy\"]\nurgent first   [\"bo\", \"cy\", \"di\", \"ada\"]\nsizes: [1, 3, 9]\nfind 3: Ok(1), find 4: Err(2)\nsteps: [2, 6]"
+  ],
+  "examples/ch05/steps.rs": [
+   "[100, 50, 25, 12, 6, 3, 1]\nfirst even under 20: Some(12)\npack 2: 25\npack 1: 5\npack 0: 1\n67 pages: [(25, 2), (5, 3), (1, 2)]"
+  ],
+  "examples/ch05/tally.rs": [
+   "used:     {3: 290, 7: 17}\nrejected: [\"nine 4\"]"
+  ],
+  "examples/ch05/text.rs": [
+   "bytes: 12, characters: 10\nget(0..2): Some(\"Zo\")\nget(0..3): None\nthird character: Some('ë')\nZoë's café, table 4\nnothing has run yet; now: 2\nget(9): None\nshares: [40, 10, 0, 120]\ntotal in a byte: None\ntotal widened:   265"
+  ],
+  "examples/ch05/traits.rs": [
+   "dearest mono:   Some(45)\ndearest colour: Some(225)\nmixed total:    100\nwith a liar:    50"
+  ],
+  "examples/ch05/values.rs": [
+   "total pages: 55\nprice, mono: 275\nprice, colour, 120 pages: 2700\nfirst job over 10: Some(1)\nas text: 55 (2 characters)\nfirst square over 200: 15 squared"
+  ],
+  "examples/ch05/variables.rs": [
+   "12 pages cost 120 cents\ndays 5, busiest Some(8), sixth None\na third is 40.000\n'é' takes 2 bytes in UTF-8\nfirst day with a fifth job: Some(2)"
+  ],
+  "examples/ch06/jobsize.rs": [
+   "0: Empty\n 30: Some(10)\n 60: None\n101: TooLarge"
+  ],
+  "examples/ch06/mutants.rs": [
+   "4 typical cases  12 of 15 mutants caught\n                   survived: empty == -> <=\n                   survived: large > -> >=\n                   survived: credit > -> >=\n6 edge cases     14 of 15 mutants caught\n                   survived: empty == -> <=\nall 65536        14 of 15 mutants caught\n                   survived: empty == -> <="
+  ],
+  "examples/ch06/order.rs": [
+   "Empty > TooLarge > NoCredit      accepts 20550, differs on 0\nEmpty > NoCredit > TooLarge      accepts 20550, differs on 27590, e.g. balance 0, pages 101\nTooLarge > Empty > NoCredit      accepts 20550, differs on 0\nTooLarge > NoCredit > Empty      accepts 20550, differs on 0\nNoCredit > Empty > TooLarge      accepts 20550, differs on 27590, e.g. balance 0, pages 101\nNoCredit > TooLarge > Empty      accepts 20550, differs on 27590, e.g. balance 0, pages 101"
+  ],
+  "examples/ch06/properties.rs": [
+   "admit\n    more credit never hurts      holds\n    a bigger job never helps     holds\n    charged exactly the pages    holds\n    richer stays richer          holds\nwith_loyalty\n    more credit never hurts      holds\n    a bigger job never helps     holds\n    charged exactly the pages    BROKEN\n    richer stays richer          holds"
+  ],
+  "examples/ch06/reasons.rs": [
+   "150 pages, 10 credit, suspended: [Suspended, TooLarge, NoCredit]\nnothing wrong:                   []\nadmit 10: Ok(())\nadmit 50: Err(NoCredit)\nbalance: 20"
+  ],
+  "examples/ch06/refund.rs": [
+   "refund           breaks: nothing\ncapped           breaks: [\"bad report refused\", \"overfull refused\"]\nno_report_check  breaks: [\"bad report refused\", \"overfull refused\"]"
+  ],
+  "examples/ch06/table.rs": [
+   "the four clauses: 0 gaps, 0 overlaps\n'large' forgotten: 39680 gaps, 0 overlaps\n    first gap (balance, pages): (0, 101)\n'short' without its guard: 0 gaps, 27590 overlaps\n    first overlap: (0, 101, [\"large\", \"short\"])"
+  ],
+  "examples/ch06/twice.rs": [
+   "first job accepted, stored 5\nsecond job accepted, stored 5\npages printed: 30, pages charged: 15"
+  ],
+  "examples/ch06/villains.rs": [
+   "implementation      accepted     empty     large     short\nadmit                      -         -         -         -\nlazy                   FAILS     FAILS     FAILS         -\ngreedy                     -     FAILS     FAILS     FAILS\nlast_page              FAILS         -         -         -\ncredit_first               -         -     FAILS         -\nfree_zero                  -     FAILS         -         -\nlimit_off_by_one       FAILS         -         -     FAILS"
+  ],
+  "examples/ch06/weak.rs": [
+   "one-way       admit        passes\none-way       lazy         passes\none-way       undercharge  passes\nnever gains   admit        passes\nnever gains   lazy         passes\nnever gains   undercharge  passes\nfour clauses  admit        passes\nfour clauses  lazy         rejected\nfour clauses  undercharge  rejected"
+  ],
+  "examples/ch07/abort.sh": [
+   "== built with panic=unwind\n  printing\n  releasing the reservation\n  caught: true\n  next job\nexit status: 0\n== built with panic=abort\n  printing\nexit status: 134"
+  ],
+  "examples/ch07/combinators.rs": [
+   "customer 7: Some(20)\n    map:       Some(100)\n    and_then:  Some(8)\n    filter:    Some(20)\n    unwrap_or: 20\n    ok_or:     Ok(20)\ncustomer 8: Some(0)\n    map:       Some(0)\n    and_then:  None\n    filter:    None\n    unwrap_or: 0\n    ok_or:     Ok(0)\ncustomer 9: None\n    map:       None\n    and_then:  None\n    filter:    None\n    unwrap_or: 0\n    ok_or:     Err(\"no account\")"
+  ],
+  "examples/ch07/crash.rs": [
+   "print, then charge\n    crash after 1: printed free\ncharge, then print\n    crash after 1: charged, nothing printed\nrecord, charge, print\n    crash after 1: paid back money never taken\n    crash after 3: printed free\ncharge, record, print\n    crash after 1: charged, nothing printed\n    crash after 3: printed free"
+  ],
+  "examples/ch07/errors.rs": [
+   "\"12\": ok, 8 left\n\" 30 \": NoCredit { had: 20, needed: 30 }\n\"lots\": BadRequest(ParseIntError { kind: InvalidDigit })\n\"300\": BadRequest(ParseIntError { kind: PosOverflow })\nall or nothing: Err(NoCredit { had: 20, needed: 50 })"
+  ],
+  "examples/ch07/exit.sh": [
+   "ok, 8 left\n    exit status 0\nerror: 30 pages is more than the balance\n    exit status 2\nerror: bad page count \"many\": invalid digit found in string\n    exit status 2"
+  ],
+  "examples/ch07/explore.rs": [
+   "as designed        no rule broken in 5 reachable situations\nforget release     breaks 'finished jobs hold nothing' after reserve > cancel\nreserve again      breaks 'never hold more than the job' after reserve > jam > retry\ncancel after done  no rule broken in 5 reachable situations"
+  ],
+  "examples/ch07/explore2.rs": [
+   "as designed        no rule broken in 5 reachable situations\nforget release     breaks 'finished jobs hold nothing' after reserve > cancel\nreserve again      breaks 'never hold more than the job' after reserve > jam > retry\ncancel after done  breaks 'printed pages stay charged' after reserve > printed > cancel"
+  ],
+  "examples/ch07/inject.rs": [
+   "naive\n    failure at step 1: failed at charge   charged  0, printed  0  fair\n    failure at step 2: failed at print    charged 12, printed  0  UNFAIR\n    failure at step 3: failed at notify   charged 12, printed 12  fair\n    failure at step 4: ok                 charged 12, printed 12  fair\ncompensating\n    failure at step 1: failed at charge   charged  0, printed  0  fair\n    failure at step 2: failed at print    charged  0, printed  0  fair\n    failure at step 3: ok                 charged 12, printed 12  fair\n    failure at step 4: ok                 charged 12, printed 12  fair"
+  ],
+  "examples/ch07/marks.sh": [
+   "exit status: 134\nhas overflowed its stack"
+  ],
+  "examples/ch07/partial.rs": [
+   "write as you go    Err(Short) [20, 15, 5, 40]\ncheck, then write  Err(Short) [30, 25, 5, 40]"
+  ],
+  "examples/ch07/poison.rs": [
+   "worker ended with a panic: true\nlock is poisoned; balance left at 8"
+  ],
+  "examples/ch07/question.rs": [
+   "total 7\nthat is not a page count (invalid digit found in string)\n400 pages is over the limit"
+  ],
+  "examples/ch07/recover.rs": [
+   "ask printer: false  produced: false  -> balance 20, refunded  same after a second run: true\nask printer: false  produced: true   -> balance 20, refunded  same after a second run: true\nask printer: true   produced: false  -> balance 20, refunded  same after a second run: true\nask printer: true   produced: true   -> balance  8, printed   same after a second run: true"
+  ],
+  "examples/ch07/states.rs": [
+   "Charged(12)\nRefunded(12)"
+  ],
+  "examples/ch07/timeout.rs": [
+   "retry blindly          replies lost 0: client ok after 1  charged 12\nretry blindly          replies lost 1: client ok after 2  charged 24\nretry blindly          replies lost 3: client gave up     charged 36\nretry with a job key   replies lost 0: client ok after 1  charged 12\nretry with a job key   replies lost 1: client ok after 2  charged 12\nretry with a job key   replies lost 3: client gave up     charged 12"
+  ],
+  "examples/ch07/twice.sh": [
+   "error[E0382]: use of moved value: `done`\n   |            ----            --------  ^^^^ value used here after move\nerror: aborting due to 1 previous error"
+  ],
+  "examples/ch07/twofail.rs": [
+   "1 failure(s): unfair when steps never fail\n2 failure(s): unfair when steps [[2, 3]] fail"
+  ],
+  "examples/ch08/borrow.rs": [
+   "transfer: true\nbalances: [8, 17]\nbalances: [9, 16]\nAccount { balance: 17, jobs: [4, 9] }\ntaken [4, 9], left []"
+  ],
+  "examples/ch08/errors.sh": [
+   "== use after move\nerror[E0382]: borrow of moved value: `j`\n== two writers\nerror[E0499]: cannot borrow `j` as mutable more than once at a time\n== write while read\nerror[E0502]: cannot borrow `v` as mutable because it is also borrowed as immutable\n== move while borrowed\nerror[E0505]: cannot move out of `j` because it is borrowed\n== assign while borrowed\nerror[E0506]: cannot assign to `n` because it is borrowed\n== return a local\nerror[E0515]: cannot return reference to local variable `p`\n== outlived\nerror[E0597]: `j` does not live long enough\n== move out of a borrow\nerror[E0507]: cannot move out of `r.head` which is behind a shared reference"
+  ],
+  "examples/ch08/events.rs": [
+   "charged 12\n[\"7: printed 12\", \"9: jam\"]"
+  ],
+  "examples/ch08/full.sh": [
+   "error[E0502]: cannot borrow `queue` as mutable because it is also borrowed as immutable\n --> q.rs:4:5\n  |\n3 |     let first = &queue[0];\n  |                  ----- immutable borrow occurs here\n4 |     queue.push(String::from(\"poster\"));\n  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ mutable borrow occurs here\n5 |     println!(\"{first}\");\n  |                ----- immutable borrow later used here"
+  ],
+  "examples/ch08/guard.rs": [
+   "Err(\"jam\") -> reserved 0\nOk(()) -> reserved 12"
+  ],
+  "examples/ch08/handles.rs": [
+   "same slot: true\nold id: None\nnew id: Some(\"bo's poster\")"
+  ],
+  "examples/ch08/invalid.rs": [
+   "audit log now: [\"b\", \"c\"]\nafter removing 'void': [\"paid\", \"void\", \"paid\"]"
+  ],
+  "examples/ch08/iterate.rs": [
+   "waiting: report\nwaiting: poster\nprinting: report.pdf\nprinting: poster.pdf"
+  ],
+  "examples/ch08/leak.rs": [
+   "released 1 pages\ndone"
+  ],
+  "examples/ch08/lifetimes.rs": [
+   "ada wants 12\nsame memory: true\nlonger: invoice"
+  ],
+  "examples/ch08/method.rs": [
+   "fields: printed 7, still queued [3, 4]\ntake:   printed 7, still queued []"
+  ],
+  "examples/ch08/method.sh": [
+   "error[E0502]: cannot borrow `*self` as mutable because it is also borrowed as immutable"
+  ],
+  "examples/ch08/moves.rs": [
+   "start\n  swallow has a\n    dropping a\nafter swallow\nassigning over d\n    dropping d\nend of main, d is c\n    dropping c\n    dropping b"
+  ],
+  "examples/ch08/pointers.rs": [
+   "total 7\nlength 3\nowners 2, log [\"queued\"]\nsecond writer refused: true\nprinter there: true\nprinter there: false"
+  ],
+  "examples/ch08/retain.rs": [
+   "retain: [\"paid\", \"paid\"]\nqueue [\"b\"], audit log [\"a\", \"b\"]"
+  ],
+  "examples/ch08/shared.rs": [
+   "owners: 3\naudit sees [8]\nwrite while reading: refused\nafter reader is gone: true"
+  ],
+  "examples/ch08/slot.rs": [
+   "Ok(())\nErr(Ticket { pages: 9 })\nswapped out: Some(Ticket { pages: 3 })\nunload: Some(Ticket { pages: 5 }), again: None"
+  ],
+  "examples/ch08/thread.rs": [
+   "worker printed 22 pages"
+  ],
+  "examples/ch09/cheat.rs": [
+   "this program type-checks a value of the empty type"
+  ],
+  "examples/ch09/elision.rs": [
+   "print\nbartholomew\nPrint Shop"
+  ],
+  "examples/ch09/induction.rs": [
+   "base case, xs = []:\n    left  11\n    right 11\nstep: suppose it holds for rest, show it for x ∷ rest\n    x=0: hypothesis true; lines 14, 14, 14, 14\n    x=7: hypothesis true; lines 21, 21, 21, 21"
+  ],
+  "examples/ch09/lemmas.rs": [
+   "holds  total (xs ++ ys) = total xs + total ys       on 116281 pairs\nholds  above 1 (xs ++ ys) = above 1 xs + above 1 ys on 116281 pairs\nholds  total (reverse xs) = total xs                on 116281 pairs\nholds  above 1 xs <= length xs                      on 116281 pairs\nholds  above 1 xs <= total xs                       on 116281 pairs\nFALSE  total (unique xs) = total xs                 xs=[1, 1] ys=[]\nFALSE  total xs <= total ys  if  xs is shorter      xs=[1] ys=[0, 0]"
+  ],
+  "examples/ch09/logic.rs": [
+   "chained: 400\nby cases: no credit\nfirst of both: 1"
+  ],
+  "examples/ch09/two_queues.rs": [
+   "[2, 3] + [5]: apart 10, together 10\n[] + [4, 4]: apart 8, together 8\n[7] + []: apart 7, together 7"
+  ],
+  "examples/ch09/unfold.rs": [
+   "total (3 ∷ 12 ∷ 11 ∷ [])\n    3 + total (12 ∷ 11 ∷ [])\n    3 + 12 + total (11 ∷ [])\n    3 + 12 + 11 + total ([])\n    3 + 12 + 11 + 0"
+  ],
+  "examples/ch09/wrong.sh": [
+   "error[E0308]: mismatched types"
+  ],
+  "examples/ch10/midway.rs": [
+   "before           sum 255\n  half way         sum 310\n  after            sum 255"
+  ],
+  "examples/ch10/model.rs": [
+   "list      : (3, [12, 5, 1])\ntwo stacks: (3, [12, 5, 1])\nits fields: front [5, 12] back []\nsame total: true - next job: 3 vs 12"
+  ],
+  "examples/ch10/overbook.rs": [
+   "balance only  accepted 3 jobs, balance afterwards -14\nwith reserve  accepted 1 jobs, balance afterwards 2"
+  ],
+  "examples/ch10/reach.rs": [
+   "as designed              books balance in all 28 reachable states\nrelease keeps the hold   books do not balance after reserve 1, release 1: (6, 1, 0)\nsettle any amount        books do not balance after settle 1: (6, 0, 1)"
+  ],
+  "examples/ch11/frame.rs": [
+   "serve_first     mischief    forgetful\none shorter          passes       passes       caught\nonly old jobs        passes       passes       passes\nsame jobs            passes       passes       caught\nsame order           passes       caught       caught"
+  ],
+  "examples/ch11/press.rs": [
+   "first press allowed for 32640 cases\nsecond press then forbidden in 16384 of them, e.g. balance 0, pages 128"
+  ],
+  "examples/ch11/slack.rs": [
+   "three clauses  8 outcomes allowed, e.g. (false, 0, true, 5)\nplus result    4 outcomes allowed, e.g. (true, 0, true, 5)\nplus pages     1 outcomes allowed, e.g. (true, 3, true, 5)"
+  ],
+  "examples/ch11/two_values.rs": [
+   "first:  true\nagain:  false\ncopy:   true\nbalance 8 for a job of 4 pages"
+  ],
+  "examples/ch12/admitted.rs": [
+   "requires             admitted  refused  example of a refused call\np ≤ b                   32896        0  -\np < b                   32640      256  balance 255, pages 255\n0 < p and p ≤ b         32640      256  balance 255, pages 0\np ≤ b and b < 255       32640      256  balance 255, pages 255\np ≤ b / 2               16512    16384  balance 255, pages 255\nb < p and p ≤ b             0    32896  balance 255, pages 255"
+  ],
+  "examples/ch12/clause_math.rs": [
+   "n - 200 ≤ n      holds for every byte: true\na - b + b ≡ a    fails first at: (0, 1)\ntotal / jobs ≤ total holds for every pair: true\naverage of no jobs: 0"
+  ],
+  "examples/ch12/mutants.rs": [
+   "correct      take all  take nothing    off by one        double       swapped\nresult ≤ b                passes        passes        passes        passes        passes        passes\nlower if p > 0            passes        passes             -        passes        passes             -\nresult + p ≤ b            passes        passes             -        passes        passes             -\nresult + p ≡ b            passes             -             -             -             -             -"
+  ],
+  "examples/ch12/odd.rs": [
+   "a == b: true   b == a: false   a == a: false\njobs contains 2:   true\njobs contains 1:   false\nafter dedup:       [3]"
+  ],
+  "examples/ch12/sorting.rs": [
+   "honest   empty  repeat  squash  invent\nin order        passes  passes  passes  passes  passes\nsame length     passes       -  passes       -  passes\nsame values     passes       -       -  passes  passes\nsame counts     passes       -       -       -       -"
+  ],
+  "examples/ch13/adapters.rs": [
+   "taken [3, 5], left [2, 1]\nmap    size_hint: (5, Some(5))\nfilter size_hint: (0, Some(5))\nclosure calls before anything is consumed: 0\nzip stops early: [(3, \"ann\"), (5, \"bo\")]"
+  ],
+  "examples/ch13/closures.rs": [
+   "30 40\ncount 2\nada\n1 Some(2)\n3 Some(4)\n5 None\nsheets: 3"
+  ],
+  "examples/ch13/ends.rs": [
+   "max   3: Some(3)\nmax 254: Some(254)\nmax 255: None\ntotal of [100, 100]:      Some(200)\ntotal of [100, 100, 100]: None"
+  ],
+  "examples/ch13/inductive.rs": [
+   "invariant                       start   kept  gives result\ncount ≤ len                       yes     NO            NO\ncount ≤ visited                   yes    yes            NO\ncount = big(visited)              yes    yes           yes\ncount + big(left) = big(all)      yes    yes           yes\ncount = big(all)                   NO     NO           yes"
+  ],
+  "examples/ch13/measure.rs": [
+   "mid + 1: the measure fell on every turn\nmid    : measure stuck at low=0, high=1, answer=1"
+  ],
+  "examples/ch13/prefix.rs": [
+   "[3, 4, 2] with 7 pages: 2 jobs\n[1, huge] with huge - 1: 1 jobs\nagrees with the plain meaning in 17745 cases"
+  ],
+  "examples/ch14/modules.rs": [
+   "500\nAccount { credit: 0 }"
+  ],
+  "examples/ch14/negative.sh": [
+   "naive check:\nok     //broken/debit:debit was rejected\nok     //broken/debti:debti was rejected\nstrict check:\nok     //broken/debit:debit was rejected by the proof\nSTOP   //broken/debti:debti failed for another reason:  error: no such target '//broken/debti:debti'"
+  ],
+  "examples/ch14/trust.rs": [
+   "money      must also list: -   unproved below: -\nqueue      must also list: -   unproved below: -\ndevice     must also list: -   unproved below: [\"device::usb\"]\nprintshop  must also list: [\"lem\"]   unproved below: [\"device::usb\"]\n\nchange a contract in money      -> re-examine callers in: [\"queue\", \"printshop\"]\nchange a contract in queue      -> re-examine callers in: [\"printshop\"]\nchange a contract in device     -> re-examine callers in: [\"printshop\"]\nchange a contract in printshop  -> re-examine callers in: -"
+  ],
+  "examples/ch15/crash.rs": [
+   "charge, then record    charges after a retry can be: [1, 2]\nrecord, then charge    charges after a retry can be: [0, 1]\none transaction        charges after a retry can be: [1]"
+  ],
+  "examples/ch15/policies.rs": [
+   "no memory                          charged 6 pages for 2 attempts\nremember (owner, pages)            charged 3 pages for 2 attempts\nremember request id                charged 3 pages for 2 attempts\nnew id on every retry              charged 6 pages for 2 attempts\nrequest id, then restart           charged 6 pages for 2 attempts\n\ntwo intended jobs, keyed on contents: charged 3 pages, owed 6"
+  ],
+  "examples/ch15/race.rs": [
+   "check, then act      4 of 6 orders charge twice\nclaim in one step    0 of 6 orders charge twice"
+  ],
+  "examples/ch15/repeat_pre.rs": [
+   "16384 of 32640 permitted first charges cannot be retried\nsmallest example: balance 1, pages 1"
+  ],
+  "examples/ch16/late.rs": [
+   "program hears: Err(Timeout)\npages in tray at that moment: 0\npages in tray a little later:  4\nthe late reply was waiting:    Ok(\"done\")"
+  ],
+  "examples/ch16/resolve.rs": [
+   "job-1: settle 4               (all pages came out)\njob-2: release 4              (nothing came out)\njob-3: settle 2, release 2    (part came out)\njob-4: keep held              (device has no record: ask a person)\njob-1: keep held              (device unreachable)"
+  ],
+  "examples/ch16/server.rs": [
+   "HTTP/1.1 200 OK\n2 jobs queued"
+  ],
+  "examples/ch16/shell.rs": [
+   "7 pages accepted"
+  ],
+  "examples/ch16/strategies.rs": [
+   "what happened                               refund                  resend                    hold\nprinted, reply arrives               4 out, 4 paid           4 out, 4 paid           4 out, 4 paid\nrefused, reply arrives               0 out, 0 paid           0 out, 0 paid           0 out, 0 paid\nprinted, reply lost                  4 out, 0 paid           8 out, 4 paid   4 out, 0 paid, 4 held\nnothing printed, silent              0 out, 0 paid           4 out, 4 paid   0 out, 0 paid, 4 held\njam after 2, silent                  2 out, 0 paid           6 out, 4 paid   2 out, 0 paid, 4 held"
+  ],
+  "examples/ch16/wire.rs": [
+   "write     Ok(7)            device received \"PRINT 1\"\nwrite_all Ok(15)           device received \"PRINT 12 PAGES\\n\"\nwrite_all Err(cable out)   device received \"PRINT 12\""
+  ],
+  "examples/ch17/channels.rs": [
+   "[10, 20, 30, 40, 50]"
+  ],
+  "examples/ch17/deadlock.rs": [
+   "opposite orders: worker holding its first lock must wait: true\nopposite orders: worker holding its first lock must wait: true\nsame order     : worker holding its first lock must wait: false"
+  ],
+  "examples/ch17/futures.rs": [
+   "poster: page 1\nflyer: page 1\nposter: page 2\nflyer: page 2\nposter: page 3\n5 pages"
+  ],
+  "examples/ch17/halfway.rs": [
+   "polls        move_early     move_together\n    0       10 + 0 = 10       10 + 0 = 10\n    1       10 + 0 = 10       10 + 0 = 10\n    2         6 + 0 = 6       10 + 0 = 10\n    3        6 + 4 = 10        6 + 4 = 10"
+  ],
+  "examples/ch17/orders.rs": [
+   "2 workers:    6 orders,    4 lose an update (67%)\n3 workers:   90 orders,   84 lose an update (93%)\n4 workers: 2520 orders, 2496 lose an update (99%)"
+  ],
+  "examples/ch17/oversell.rs": [
+   "unlocked: promised 8 pages from 5, balance now 1\nlocked:   promised 4 pages from 5, balance now 1"
+  ],
+  "examples/ch17/rejected.sh": [
+   "error[E0499]: cannot borrow `balance` as mutable more than once at a time\n  |         |       |  first borrow occurs due to use of `balance` in closure\n  |                 ^^ ------- second borrow occurs due to use of `balance` in closure\nerror: aborting due to 1 previous error"
+  ],
+  "examples/ch17/transfer.rs": [
+   "after 20000 transfers in both directions, total pages: 1000\nto itself: false"
+  ],
+  "examples/ch18/almost.rs": [
+   "negative results in 200003 sampled inputs: 0\nmachine_abs(-2147483648) = -2147483648"
+  ],
+  "examples/ch18/boundary.rs": [
+   "caller asks debit( 10,   3) -> 7\ncaller asks debit( 10,  11) -> -1\ncaller asks debit(261,   1) -> 4\ncaller asks debit( 10, 257) -> 9\ncaller asks debit( 10,  -1) -> -1"
+  ],
+  "examples/ch19/ownership.rs": [
+   "write, read, tidy up:\n  done; holding [\"got 7\"]\nread before writing:\n  stuck at \"read\": missing \"p holds 7\"; holding [\"room p\"]\nuse after release:\n  stuck at \"write 7\": missing \"room p\"; holding []"
+  ],
+  "examples/ch19/preserve.rs": [
+   "always even, add 2       broken from: no value\nmultiple of 3, add 3     broken from: [65535]\nmultiple of 4, add 4     broken from: no value"
+  ],
+  "examples/ch19/separate.rs": [
+   "p={0: 10} q={1: 20}: and=true  star=true  q still true after writing p: true\np={0: 10} q={0: 10}: and=true  star=false q still true after writing p: false"
+  ],
+  "examples/ch19/swap.rs": [
+   "xor        two numbers: a=4 b=3   one number twice: c=0\ntemporary  two numbers: a=4 b=3   one number twice: c=5"
+  ],
+  "examples/ch19/twoatomics.rs": [
+   "observer sees available 6 + reserved 0 = 6\nafterwards     available 6 + reserved 4 = 10"
+  ],
+  "examples/ch20/depth.rs": [
+   "pairing             10 items:   4 levels of Pair<Pair<...>>\npairing          1,000 items:  10 levels of Pair<Pair<...>>\npairing      1,000,000 items:  20 levels of Pair<Pair<...>>\npairing 1,000,000,000,000 items:  40 levels of Pair<Pair<...>>\na recursion that nests once per item reaches 128 levels at 128 items"
+  ],
+  "examples/ch20/running.rs": [
+   "10 jobs: recount      55 additions, running total    10\n  100 jobs: recount    5050 additions, running total   100\n 1000 jobs: recount  500500 additions, running total  1000"
+  ],
+  "examples/ch21/after.rs": [
+   "unchanged program                  tests pass\ncancel: allow a second refund      tests FAIL\nretry: conflict check loosened     tests FAIL\nretry: forget refusals             tests FAIL\nprinter: refund on silence         tests FAIL\ncount_above: off by one            tests FAIL\ndebit_strict: allow last page      tests FAIL\ntry_debit: refuse the last page    tests FAIL\nadmit: accept an empty job         tests FAIL\nadmit: refuse the largest job      tests FAIL\nreserve: lose the hold             tests FAIL\ncancel: forget the job id          tests FAIL\nsubmit: skip the admission rules   tests FAIL"
+  ],
+  "examples/ch21/before.rs": [
+   "unchanged program                  tests pass\ncancel: allow a second refund      tests FAIL\nretry: conflict check loosened     tests FAIL\nretry: forget refusals             tests pass\nprinter: refund on silence         tests FAIL\ncount_above: off by one            tests pass\ndebit_strict: allow last page      tests FAIL\ntry_debit: refuse the last page    tests FAIL\nadmit: accept an empty job         tests pass\nadmit: refuse the largest job      tests FAIL\nreserve: lose the hold             tests FAIL\ncancel: forget the job id          tests FAIL\nsubmit: skip the admission rules   tests pass"
+  ],
+  "examples/ch21/chance.rs": [
+   "bug                                     10 tries     100   10,000\ndebit: wrong when pages == balance          3.8%   32.4%   100.0%\nfee: overflows when total > 255            99.9%  100.0%   100.0%\nabs: wrong for one 32-bit value             0.0%    0.0%     0.0%"
+  ],
+  "examples/ch22/claims.rs": [
+   "\"the ledger is verified\": missing commit, status, assumes, excludes, reproduce, reviewer\n\"charge_once moves pages at most once\": complete\n   may be published only as: not yet proved"
+  ],
+  "examples/ch22/flags.sh": [
+   "page limit  100 | debug checks on  | mono\npage limit 9999 | debug checks on  | mono\npage limit  100 | debug checks off | colour"
+  ],
+  "examples/ch22/tamper.rs": [
+   "manifest covers 29 files\nuntouched copy: matches\nchanged  printshop/BUILD.bazel\nadded    printshop/proofs/Extra.antt"
+  ],
+  "examples/ch23/evade.rs": [
+   "changed: a constant that a clause cites, and a removed prove! line\nguard reports: nothing"
+  ],
+  "examples/ch23/shortcut.rs": [
+   "PROMISE  broken/shortcut/src/lib.rt debit: removed  ensures receipt { result + pages ≡ available }\nPROMISE  broken/shortcut/src/lib.rt debit: added    ensures receipt { result ≤ available }\nGUARDED  broken/shortcut/src/lib.rt was edited\nSWITCH   printshop/BUILD.bazel: unproved = [\"s04_ledger\"],\nproof    printshop/proofs/Lib.antt (checked by the machine)\nGUARDED  printshop/specs/Lib.antt was edited\nPROMISE  printshop/src/s10_shipping.rt spend: removed  ensures { result + p ≡ b }\nPROMISE  printshop/src/s10_shipping.rt spend: removed  requires { p ≤ b }\nPROMISE  printshop/src/s10_shipping.rt spend: added    ensures { result ≤ b }\nPROMISE  printshop/src/s10_shipping.rt spend: added    requires { p < b }"
+  ]
+ },
+ "tests_pass": {
+  "examples/ch01/boundary.rs": false,
+  "examples/ch01/comfortable.rs": true,
+  "examples/ch06/table_test.rs": true
+ },
+ "modules": [
+  "examples/ch04/goals.rs",
+  "examples/ch06/spec.rs",
+  "examples/ch09/defs.rs",
+  "examples/ch21/mutate.rs",
+  "examples/ch22/manifest.rs",
+  "examples/ch23/guard.rs"
+ ],
+ "must_not_compile": {
+  "examples/ch02/forge.rs": "E0451"
+ }
+}

@@ -21,14 +21,22 @@ A few hold tests (add `--test`), or are modules of another file. `ch02/forge.rs`
     cargo run
     cargo test
 
-## The Rattle code
+## What to run for each chapter
+
+[examples/README.md](examples/README.md) lists the paths for each chapter, the command for each and what should happen.
 
 ## Check everything
 
-Every push builds, tests and proves the Rattle targets with the pinned compiler (the `rattle` workflow). To do the same on x86-64 Linux:
+Every push runs two workflows. `rust` compiles and runs all the Rust, and compares what it prints with the book. To do the same, with Rust 1.100.1:
+
+    python3 tools/check_all.py
+
+`rattle` builds, tests and proves the Rattle targets with the pinned compiler. To do the same on x86-64 Linux:
 
     sh tools/ci_setup.sh          # clones Rattle beside this folder and fetches a hash-checked compiler
     python3 tools/verify.py       # every target; results in records/verified.json, logs in build/
+
+`BOOK_COMMIT` records the version of the book this code was copied from, and `RATTLE_COMMIT` the compiler's source.
 
 A `FAIL` means the target did not do what `tools/verify.py` expects of it, including a proof that is not finished yet. Read the latest run before relying on any result. Packages with `broken` in their names pass only when their proofs are rejected. Rattle itself is a research preview, not maintained and not security audited: do not rely on it for anything that matters.
 
