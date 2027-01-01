@@ -13,5 +13,39 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
-      - run: rustup toolchain install 1.100.1 --profile minimal
+      - run: python3 tools/test_verify.py && python3 printshop/model/lifecycle.py
+      - run: rustup toolchain install 1.100.1 --component clippy,rustfmt
+      - run: python3 printshop/model/lifecycle_v02.py
       - run: python3 tools/check_all.py
+      - run: cargo fmt --check && cargo clippy --all-targets -- -D warnings
+        working-directory: printshop/rust-app
+      - run: cargo build --manifest-path printshop/rust-app/Cargo.toml --bin shop
+      - run: python3 printshop/model/lifecycle_v02.py --shop printshop/rust-app/target/debug/shop
+      - run: rustc --edition 2024 examples/contracts/model.rs -o /tmp/model && /tmp/model
+
+  quality:
+    strategy:
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: rustup toolchain install 1.100.1
+      - run: cargo build --manifest-path printshop/rust-app/Cargo.toml --bin shop
+      - if: runner.os == 'Linux'
+        run: python3 printshop/model/quality_v02.py dotnet printshop/rust-app/target/debug/shop
+      - if: runner.os == 'Windows'
+        run: python printshop/model/quality_v02.py dotnet printshop/rust-app/target/debug/shop.exe
+      - if: runner.os == 'Linux'
+        run: |
+          mkdir -p build
+          python3 printshop/model/quality_v02.py benchmark > build/benchmark.json
+      - uses: actions/upload-artifact@v6
+        if: runner.os == 'Linux'
+        with:
+          name: measured-benchmarks
+          path: build/benchmark.json
+
