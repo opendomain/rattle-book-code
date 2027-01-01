@@ -2,6 +2,7 @@
 -- Not finished: only `max` has a proof. Leave the rest to the prover, then write what it asks for.
 from RattleGenerated.Prelude use ThisTarget
 mod proofs ⦃this_target : ThisTarget⦄ where
+mod ByHand
 pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
 pub from Rattle.printshop.crate.proofs.ByHand use s09_lowlevel-byte_at-by_hand
 
