@@ -158,25 +158,25 @@ mod _ ⦃R : Resources⦄ ⦃S : Setting⦄ where
           let write = core.ptr-accesses-impl-mut-T-write-contract
           let to_write : CanCall B τ t (callee_at write S.declarations (record { T = T }))
               [ (raw_pointer_type, ptr p), (int_type u8, seven) ]
-              (mean (room_at T.name p)) (λ _. mean (value_at T.name p 7)) unit_type =
+              (mean (room_at T.name p)) (λ _. mean (value_at T.name p (scalar_model seven))) unit_type =
               by_contract (callee_contract B write (record { T = T }))
                 (the_callee G B write (record { T = T }) (has (calls_function write) refl) (tt, (for_ever, tt)))
                 (scalars [ ptr p, seven ]) refl
                 (⊑_static, passed_on B t _ suits, calls_down B 1)
                 (only_starred (and_scalar G _ (ptr p) (and_scalar G _ seven itself))
                   λ _. asking_only B.wanted tt)
-                λ v _. starred_part _ _ (λ _. mean (value_at T.name p 7)) v
+                λ v _. starred_part _ _ (λ _. mean (value_at T.name p (scalar_model seven))) v
           _ ← calling_at directly to_write [ "byte" ] "byte" refl itself
           past_copies refl
           let read = core.ptr-accesses-impl-mut-T-2-read-contract
           let reading = callee_contract B read (record { T = T })
           let asked : reading.Ghost = (record {
-              ghost = (λ _. [], record { lower = record { model = 7 } });
+              ghost = (λ _. [], record { lower = record { model = scalar_model seven } });
               models = listed [ scalar_model (ptr p) ];
               values = to_values [ ptr p ];
             }, tt)
           let to_read : CanCall B τ t (callee_at read S.declarations (record { T = T }))
-              [ (raw_pointer_type, ptr p) ] (place T.name 7 p)
+              [ (raw_pointer_type, ptr p) ] (place T.name (scalar_model seven) p)
               (λ v. mean (reading.post asked v)) (concrete_of T.name) =
               by_contract reading
                 (the_callee G B read (record { T = T }) (has (calls_function read) refl) (tt, (for_ever, tt)))
