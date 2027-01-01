@@ -1,0 +1,158 @@
+//! The finished shop as a command-line program. It reads one command per line and answers each with
+//! the ledger that results, so the Rust, Rattle and Blood shops can be compared line by line.
+//!
+//! Exit status 0 means every line was understood; 2 means a line was not, and nothing after it was
+//! run. It is a second program in the same package: it takes the same modules, and so the same proofs.
+
+mod s01_pages;
+mod s02_jobs;
+mod s03_ownership;
+mod s04_ledger;
+mod s05_reasoning;
+mod s06_requests;
+mod s07_printer;
+mod s08_concurrency;
+mod s09_lowlevel;
+mod s10_shipping;
+
+use s04_ledger::{Held, Ledger, Stage, cancel};
+use s06_requests::{Outcome, RequestId, Shop};
+use s07_printer::{Fake, Reply, print_reserved};
+use std::io::BufRead;
+
+/// How a job stands, from the ledger's two lists.
+fn stage_of(ledger: &Ledger, id: u64) -> Option<Stage> {
+    for &(seen, stage) in ledger.closed.iter() {
+        if seen == id {
+            return Some(stage);
+        }
+    }
+    match ledger.held_pages(id) {
+        Some(_) => Some(Stage::Pending),
+        None => None,
+    }
+}
+
+/// The pages of the jobs that are not finished.
+fn pending_pages(ledger: &Ledger) -> u32 {
+    let mut sum: u32 = 0;
+    for &(id, pages) in ledger.holds.iter() {
+        if ledger.held_pages(id).is_some() {
+            sum = sum.saturating_add(u32::from(pages));
+        }
+    }
+    sum
+}
+
+/// Runs one command, or returns `None` if it is not one.
+#[unconfined]
+fn answer(shop: &mut Shop, words: &[&str]) -> Option<String> {
+    Some(match *words {
+        // A client asks for pages. Sending the same id again is safe.
+        ["submit", id, pages] => {
+            let outcome = shop.submit(RequestId(id.parse().ok()?), pages.parse().ok()?);
+            match outcome {
+                Outcome::Accepted => "accepted".into(),
+                Outcome::Refused => "refused".into(),
+                Outcome::Conflict => "conflict".into(),
+            }
+        }
+        // Send a held job to a printer that will answer as told.
+        ["print", id, reply] => {
+            let reply = match reply {
+                "done" => Reply::Done,
+                "refused" => Reply::Refused,
+                "timeout" => Reply::TimedOut,
+                _ => return None,
+            };
+            match print_reserved(&mut Fake { reply }, &mut shop.ledger, id.parse().ok()?) {
+                Some(Reply::Done) => "printed".into(),
+                Some(Reply::Refused) => "printer-refused".into(),
+                Some(Reply::TimedOut) => "no-reply".into(),
+                None => "not-sent".into(),
+            }
+        }
+        ["cancel", id] => {
+            let id: u64 = id.parse().ok()?;
+            let cancelled = match shop.ledger.held_pages(id) {
+                Some(pages) => {
+                    let mut job = Held { id, pages, cancelled: false };
+                    cancel(&mut shop.ledger, &mut job)
+                }
+                None => false,
+            };
+            if cancelled { "cancelled".into() } else { "not-cancelled".into() }
+        }
+        ["status", id] => {
+            let id: u64 = id.parse().ok()?;
+            match stage_of(&shop.ledger, id) {
+                Some(Stage::Pending) => format!("pending {}", shop.ledger.held_pages(id)?),
+                Some(Stage::Settled) => "settled".into(),
+                Some(Stage::Released) => "released".into(),
+                Some(Stage::Cancelled) => "cancelled".into(),
+                None => "unknown".into(),
+            }
+        }
+        // Someone has looked in the output tray and now knows what happened.
+        ["reconcile", id, finding] => {
+            let id: u64 = id.parse().ok()?;
+            let (done, word) = match finding {
+                "printed" => (shop.ledger.settle_job(id), "settled"),
+                "not-printed" => (shop.ledger.release_job(id), "released"),
+                _ => return None,
+            };
+            if done { word.into() } else { "unchanged".into() }
+        }
+        _ => return None,
+    })
+}
+
+#[unconfined]
+fn main() -> u8 {
+    let mut shop: Option<Shop> = None;
+    let mut number: u32 = 0;
+    for line in std::io::stdin().lines() {
+        number = number.saturating_add(1);
+        let Ok(line) = line else {
+            return 2;
+        };
+        let words: Vec<&str> = line.split_ascii_whitespace().collect();
+        match words.first() {
+            None => continue,
+            Some(word) if word.starts_with('#') => continue,
+            Some(_) => {}
+        }
+        // The first command opens the shop with its credit.
+        let reply = match (&mut shop, words.as_slice()) {
+            (None, ["open", credit]) => match credit.parse() {
+                Ok(credit) => {
+                    shop = Some(Shop::new(credit));
+                    Some("opened".to_string())
+                }
+                Err(_) => None,
+            },
+            (Some(open), words) => answer(open, words),
+            (None, _) => None,
+        };
+        match (reply, &shop) {
+            (Some(reply), Some(shop)) => println!(
+                "{reply} available={} reserved={}",
+                shop.ledger.available(),
+                shop.ledger.reserved()
+            ),
+            _ => {
+                println!("bad line {number}");
+                return 2;
+            }
+        }
+    }
+    if let Some(shop) = &shop {
+        println!(
+            "final available={} reserved={} pending={}",
+            shop.ledger.available(),
+            shop.ledger.reserved(),
+            pending_pages(&shop.ledger)
+        );
+    }
+    0
+}

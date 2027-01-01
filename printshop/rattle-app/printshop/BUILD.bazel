@@ -21,6 +21,16 @@ rattle_test(
     crate = ":printshop",
 )
 
+# The finished shop as a command-line program, answering printshop/transcripts. The name before the dot
+# is the crate's name, so it takes the same modules and the same proofs/.
+rattle_binary(
+    name = "printshop.shop",
+    root = "src/shop.rt",
+    proved = True,
+    const_eval = True,
+    deps = ["@rattle//library/std"],
+)
+
 # == Optimized builds ==
 rattle_binary(
     name = "printshop.o3",

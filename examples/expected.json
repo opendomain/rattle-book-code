@@ -505,7 +505,7 @@
    "page limit  100 | debug checks on  | mono\npage limit 9999 | debug checks on  | mono\npage limit  100 | debug checks off | colour"
   ],
   "examples/ch22/tamper.rs": [
-   "manifest covers 34 files\nuntouched copy: matches\nchanged  printshop/BUILD.bazel\nadded    printshop/proofs/Extra.antt"
+   "manifest covers 35 files\nuntouched copy: matches\nchanged  printshop/BUILD.bazel\nadded    printshop/proofs/Extra.antt"
   ],
   "examples/ch23/evade.rs": [
    "changed: a constant that a clause cites, and a removed prove! line\nguard reports: nothing"

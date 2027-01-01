@@ -1,6 +1,6 @@
 # Shared transcripts
 
-Each `.txt` file is a list of commands for the finished shop, and the `.out` file beside it is everything the shop must say in reply. The Rust and Blood applications read the same files, so they can be compared line by line, including the ledger after every command. The Rattle application does not have this program yet.
+Each `.txt` file is a list of commands for the finished shop, and the `.out` file beside it is everything the shop must say in reply. The Rust, Rattle and Blood applications read the same files, so they can be compared line by line, including the ledger after every command.
 
 | Command | Meaning |
 | --- | --- |
@@ -13,4 +13,4 @@ Each `.txt` file is a list of commands for the finished shop, and the `.out` fil
 
 A line that is none of these ends the run with exit status 2.
 
-Run one with `cargo run --bin shop < ../transcripts/lifecycle.txt` from `rust-app`, or `blood run printshop.shop.main < ../transcripts/lifecycle.txt` from `blood-app`.
+Run one with `cargo run --bin shop < ../transcripts/lifecycle.txt` from `rust-app`, `bazel run //printshop:printshop.shop < ../transcripts/lifecycle.txt` from `rattle-app`, or `blood run printshop.shop.main < ../transcripts/lifecycle.txt` from `blood-app`.

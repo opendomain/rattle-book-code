@@ -3,7 +3,7 @@
 
 The list below is the whole verification surface. A target passes only if it does what
 the list says: "proved" builds with proofs on, "unproved" and "compiled" build and prove
-nothing, "tested" passes its tests, "ran" runs, and "rejected" compiles and then fails its
+nothing, "answers" is proved and then gives the replies in printshop/transcripts, "tested" passes its tests, "ran" runs, and "rejected" compiles and then fails its
 proof with the stated text. Results go to records/verified.json and build/*.log.
 
 Usage: python3 tools/verify.py [--only SUBSTRING]
@@ -14,6 +14,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # SHA-256 of rattle/build/rattle made from RATTLE_COMMIT (records/rattle-run-results.md).
 COMPILER_SHA = "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0"
 APP = "printshop/rattle-app"
+TRANSCRIPTS = ROOT / "printshop/transcripts"
 
 def _targets():
     t = {}
@@ -36,6 +37,8 @@ def _targets():
     add(f"{APP}/printshop", APP, "proved", ["build", "//printshop:printshop"])
     add(f"{APP}/printshop:test", APP, "tested", ["test", "--test_output=errors", "//printshop:printshop_test"])
     add(f"{APP}/printshop:run", APP, "ran", ["run", "//printshop:printshop"])
+    # The command-line shop: proved, and then it must give the replies in printshop/transcripts.
+    add(f"{APP}/printshop:shop", APP, "answers", ["build", "//printshop:printshop.shop"])
     add(f"{APP}/printshop:o3", APP, "proved", ["build", "//printshop:printshop.o3"])
     add(f"{APP}/dialect", APP, "proved", ["build", "//dialect:dialect"])
     add(f"{APP}/ffi", APP, "unproved", ["build", "//ffi:ffi"])
@@ -69,6 +72,8 @@ def crate_hash(name):
         if build.exists():
             todo += [workspace / dep for dep in re.findall(r'"//([^":]+)', build.read_text(encoding="utf-8"))
                      if (workspace / dep).is_dir()]
+    if TARGETS[name][1] == "answers":
+        files += sorted(TRANSCRIPTS.glob("*.txt")) + sorted(TRANSCRIPTS.glob("*.out"))
     for f in files:
         if f.is_file():
             h.update(f.relative_to(ROOT).as_posix().encode())
@@ -99,6 +104,17 @@ def check_toolchain():
 def run(name):
     """Return (passed, log)."""
     workspace, expected, text, command = TARGETS[name]
+    if expected == "answers":
+        code, log = bazel(workspace, command)
+        if code:
+            return False, log
+        for script in sorted(TRANSCRIPTS.glob("*.txt")):
+            with script.open("rb") as lines:
+                got = subprocess.run([str(ROOT / workspace / "bazel-bin/printshop/printshop.shop")],
+                                     stdin=lines, capture_output=True, text=True, timeout=120).stdout
+            if got != script.with_suffix(".out").read_text(encoding="utf-8"):
+                return False, f"error: {script.name} was answered differently:\n{got}\n{log}"
+        return True, log
     if expected != "rejected":
         code, log = bazel(workspace, command)
         return code == 0, log
