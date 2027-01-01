@@ -1,5 +1,4 @@
--- Proposed, not checked. The names of the loop's fields follow the pinned reference's pattern
--- and are a guess for a `while` loop: read them from the compiler's first message.
+-- The loop invariant and the measure for the `while` loop.
 from RattleGenerated.Prelude use ThisTarget
 mod invariants ⦃this_target : ThisTarget⦄ where
 

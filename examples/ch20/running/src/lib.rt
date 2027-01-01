@@ -21,7 +21,7 @@ impl Running {
     }
 
     /// `push` appends at the end, while `specs.total` is defined from the front. Keeping `agrees`
-    /// therefore needs the lemma about joining lists from Chapter 9, which this crate does not yet import.
+    /// therefore needs the lemma about joining lists from Chapter 9: see `proofs/Lib.antt`.
     pub fn push(&mut self, page: u32) -> bool
         ensures added { result ≡ true → self.new ≡ self.old ++ [ page ] }
         ensures refused { result ≡ false → self.new ≡ self.old }

@@ -91,6 +91,7 @@ pub fn next_id() -> u32 {
 }
 
 /// Waits once, so that a caller can drop the future in the middle.
+#[derive(Drop)]
 struct Pause(bool);
 impl Future for Pause {
     type Output = ();
@@ -102,6 +103,8 @@ impl Future for Pause {
             Poll::Pending
         }
     }
+
+    fn finish(pin self) {}
 }
 
 // == Async and pinning ==
@@ -124,7 +127,7 @@ pub async fn add_page_later(n: &mut u8)
 }
 
 /// Polls a future `polls` times, then drops it. Returns whether it finished.
-pub fn poll_times<F: Future<Output = ()>>(future: F, polls: u8) -> bool {
+pub fn poll_times<F: Future<Output = ()> + Drop>(future: F, polls: u8) -> bool {
     let mut future = Box::pin(future);
     let mut cx = Context::from_waker(Waker::noop());
     let mut i = 0;

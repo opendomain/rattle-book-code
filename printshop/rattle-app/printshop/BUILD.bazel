@@ -6,7 +6,7 @@ load("@rattle//bazel:rules.bzl", "rattle_binary", "rattle_test")
 # scripts/check.sh refuses to run while that setting is there.
 rattle_binary(
     name = "printshop",
-    proved = False,
+    proved = True,
     const_eval = True,
     deps = ["@rattle//library/std"],
     # Exceptions a reviewer must see, none in use:
@@ -19,7 +19,6 @@ rattle_test(
     name = "printshop_test",
     size = "small",
     crate = ":printshop",
-    proved = False,
 )
 
 # == Optimized builds ==
@@ -27,7 +26,7 @@ rattle_binary(
     name = "printshop.o3",
     o3 = True,
     whole_program = True,
-    proved = False,
+    proved = True,
     const_eval = True,
     deps = ["@rattle//library/std"],
 )

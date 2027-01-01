@@ -2,10 +2,12 @@
 -- Not finished: only `max` has a proof. Leave the rest to the prover, then write what it asks for.
 from RattleGenerated.Prelude use ThisTarget
 mod proofs ⦃this_target : ThisTarget⦄ where
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
 
 use Rattle.printshop.crate.needs as needs
 from std.Logic use inl, inr
 
 pub s05_reasoning-max {𝓁} : needs.s05_reasoning-max-needs {𝓁}
 s05_reasoning-max = record {
-  returns = λ known. elim known.if-x-y.branch [ inl way ↦ grind_qf | inr way ↦ grind_qf ] }
+  returns = λ known. elim known.if-x-y.branch [ inl way ↦ grind_qf | inr way ↦ grind_qf ];
+  returns-clause-unnamed-2 = λ known. elim known.if-x-y.branch [ inl way ↦ grind_qf | inr way ↦ grind_qf ] }
