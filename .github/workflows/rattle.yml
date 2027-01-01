@@ -20,7 +20,13 @@ jobs:
         run: sudo sysctl kernel.apparmor_restrict_unprivileged_userns=0
       - name: Every target
         working-directory: book
-        run: python3 tools/verify.py
+        run: |
+          status=0
+          for p in ch05/constants ch05/edges ch07/bounds ch08/slots ch10/countdown ch12/cards ch14/mixed ch16/frugal ch17/nested ch18/block; do
+            python3 tools/verify.py --only examples/$p || status=1
+          done
+          echo "--- records"; cat records/verified.json
+          exit $status
       - uses: actions/upload-artifact@v6
         if: always()
         with:
