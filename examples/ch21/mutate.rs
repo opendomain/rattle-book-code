@@ -5,14 +5,14 @@ use std::process::Command;
 use std::{fs, io};
 
 const MUTANTS: [(&str, &str, &str, &str); 12] = [
-    ("s04_ledger.rs", "job.cancelled || ledger.was_cancelled(job.id) || ", "",
+    ("s04_ledger.rs", "if self.closed.iter().any(|&(seen, _)| seen == id) {", "if false {",
      "cancel: allow a second refund"),
     ("s06_requests.rs", "if pages == first_pages {", "if pages >= first_pages {",
      "retry: conflict check loosened"),
-    ("s06_requests.rs", "self.seen.insert(id, (pages, result.is_ok()));",
-     "if result.is_ok() { self.seen.insert(id, (pages, true)); }",
+    ("s06_requests.rs", "self.seen.insert(id, (pages, accepted));",
+     "if accepted { self.seen.insert(id, (pages, true)); }",
      "retry: forget refusals"),
-    ("s07_printer.rs", "Reply::TimedOut => {}", "Reply::TimedOut => ledger.release(pages),",
+    ("s07_printer.rs", "Reply::TimedOut => {}", "Reply::TimedOut => { ledger.release_job(id); }",
      "printer: refund on silence"),
     ("s05_reasoning.rs", "if x > limit {", "if x >= limit {",
      "count_above: off by one"),
@@ -26,10 +26,10 @@ const MUTANTS: [(&str, &str, &str, &str); 12] = [
      "admit: refuse the largest job"),
     ("s04_ledger.rs", "self.reserved += pages;", "",
      "reserve: lose the hold"),
-    ("s04_ledger.rs", "ledger.cancelled.push(job.id);", "",
+    ("s04_ledger.rs", "ledger.closed.push((job.id, Stage::Cancelled));", "",
      "cancel: forget the job id"),
-    ("s06_requests.rs", "admit(self.ledger.model().0, pages).and_then(|_| self.ledger.reserve(pages));",
-     "self.ledger.reserve(pages);", "submit: skip the admission rules"),
+    ("s06_requests.rs", "admit(self.ledger.model().0, pages).is_ok() && ", "",
+     "submit: skip the admission rules"),
 ];
 
 /// Copy a source tree, leaving out the named files and folders.

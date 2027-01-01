@@ -3,6 +3,15 @@ use std::marker::Model;
 use crate::s01_pages::debit;
 use crate::s02_jobs::Refusal;
 
+/// Where a job's reservation stands. Every stage but `Pending` is final.
+#[derive(Drop, Clone, Copy, PartialEq, Eq)]
+pub enum Stage {
+    Pending,
+    Settled,
+    Released,
+    Cancelled,
+}
+
 // == The ledger ==
 // == Invariants ==
 /// The rule `available + reserved < 256` travels with every ledger.
@@ -10,21 +19,21 @@ use crate::s02_jobs::Refusal;
 pub struct Ledger {
     pub available: u8,
     pub reserved: u8,
-    pub cancelled: Vec<u32>, // ids of jobs already cancelled
-    pub holds: Vec<(u32, u8)>, // what each job id reserved
+    pub holds: Vec<(u64, u8)>, // what each job id reserved
+    pub closed: Vec<(u64, Stage)>, // how each finished job ended
     ghost bounded: { available + reserved < 256 },
 }
 
 impl Ledger {
     pub fn new(credit: u8) -> Ledger {
-        Ledger { available: credit, reserved: 0, cancelled: Vec::new(), holds: Vec::new() }
+        Ledger { available: credit, reserved: 0, holds: Vec::new(), closed: Vec::new() }
     }
 
     pub fn total(&self) -> u8 {
         self.available + self.reserved
     }
 
-    pub fn reserve(&mut self, pages: u8) -> Result<(), Refusal>
+    fn reserve(&mut self, pages: u8) -> Result<(), Refusal>
         ensures fits { pages ≤ self.old.available → result ≡ Ok tt }
         ensures short { self.old.available < pages → result ≡ Err types.s02_jobs-Refusal.NoCredit }
         ensures moved { pages ≤ self.old.available → (self.new.available + pages ≡ self.old.available) × (self.new.reserved ≡ self.old.reserved + pages) }
@@ -59,7 +68,7 @@ impl Ledger {
     }
 
     /// Reserves pages for a job and records how many. An id can be used once.
-    pub fn hold(&mut self, id: u32, pages: u8) -> bool
+    pub fn hold(&mut self, id: u64, pages: u8) -> bool
         ensures moved { result ≡ true → (self.new.available + pages ≡ self.old.available) × (self.new.reserved ≡ self.old.reserved + pages) }
         ensures kept { result ≡ false → (self.new.available ≡ self.old.available) × (self.new.reserved ≡ self.old.reserved) }
     {
@@ -76,29 +85,70 @@ impl Ledger {
         true
     }
 
-    /// Did this job reserve exactly this many pages?
-    pub fn holds_for(&self, id: u32, pages: u8) -> bool {
-        let mut found = false;
-        for &(seen, held) in self.holds.iter() {
-            if seen == id && held == pages {
-                found = true;
-            }
-        }
-        found
-    }
-
-    /// Has a job with this id already been cancelled?
-    pub fn was_cancelled(&self, id: u32) -> bool {
-        let mut found = false;
-        for &seen in self.cancelled.iter() {
+    /// The pages a job still holds. A finished job holds none.
+    pub fn held_pages(&self, id: u64) -> Option<u8> {
+        let mut done = false;
+        for &(seen, _) in self.closed.iter() {
             if seen == id {
-                found = true;
+                done = true;
             }
         }
-        found
+        let mut found = None;
+        for &(seen, pages) in self.holds.iter() {
+            if seen == id {
+                found = Some(pages);
+            }
+        }
+        if done { None } else { found }
     }
 
-    pub fn settle(&mut self, pages: u8)
+    /// Does this job still hold exactly this many pages?
+    pub fn holds_for(&self, id: u64, pages: u8) -> bool {
+        match self.held_pages(id) {
+            Some(held) => held == pages,
+            None => false,
+        }
+    }
+
+    /// The job was printed: its pages are spent. Works once, on a pending job.
+    pub fn settle_job(&mut self, id: u64) -> bool
+        ensures held { self.new.available ≡ self.old.available }
+        ensures kept { result ≡ false → self.new.reserved ≡ self.old.reserved }
+    {
+        match self.held_pages(id) {
+            Some(pages) => {
+                if pages <= self.reserved {
+                    self.closed.push((id, Stage::Settled));
+                    self.settle(pages);
+                    true
+                } else {
+                    false
+                }
+            }
+            None => false,
+        }
+    }
+
+    /// The job will not print: its pages come back. Works once, on a pending job.
+    pub fn release_job(&mut self, id: u64) -> bool
+        ensures total { self.new.available + self.new.reserved ≡ self.old.available + self.old.reserved }
+        ensures kept { result ≡ false → (self.new.available ≡ self.old.available) × (self.new.reserved ≡ self.old.reserved) }
+    {
+        match self.held_pages(id) {
+            Some(pages) => {
+                if pages <= self.reserved {
+                    self.closed.push((id, Stage::Released));
+                    self.release(pages);
+                    true
+                } else {
+                    false
+                }
+            }
+            None => false,
+        }
+    }
+
+    fn settle(&mut self, pages: u8)
         requires { pages ≤ self.old.reserved }
         ensures { self.new.available ≡ self.old.available }
         ensures paid { self.new.reserved + pages ≡ self.old.reserved }
@@ -106,7 +156,7 @@ impl Ledger {
         self.reserved = debit(self.reserved, pages);
     }
 
-    pub fn release(&mut self, pages: u8)
+    fn release(&mut self, pages: u8)
         requires { pages ≤ self.old.reserved }
         ensures back { self.new.available ≡ self.old.available + pages }
         ensures freed { self.new.reserved + pages ≡ self.old.reserved }
@@ -144,13 +194,13 @@ pub fn refund(balance: &mut u8, pages: u8)
 // == Cancellation contract ==
 #[derive(Drop)]
 pub struct Held {
-    pub id: u32,
+    pub id: u64,
     pub pages: u8,
     pub cancelled: bool,
 }
 
-/// A job id gives its pages back at most once, even if the job was copied.
-/// The clauses speak about one call; that the id list makes it "once per id" is not yet stated.
+/// Only a pending job gives its pages back, and only once, even if the job was copied.
+/// The clauses speak about one call; that the closed list makes it "once per id" is not yet stated.
 pub fn cancel(ledger: &mut Ledger, job: &mut Held) -> bool
     ensures spent { job.old.cancelled ≡ true → result ≡ false }
     ensures paid { result ≡ true → (ledger.new.available ≡ ledger.old.available + job.old.pages) × (ledger.new.reserved + job.old.pages ≡ ledger.old.reserved) }
@@ -158,14 +208,14 @@ pub fn cancel(ledger: &mut Ledger, job: &mut Held) -> bool
     ensures flag { result ≡ true → job.new.cancelled ≡ true }
     ensures size { job.new.pages ≡ job.old.pages }
 {
-    if job.cancelled || ledger.was_cancelled(job.id) || job.pages > ledger.reserved {
+    if job.cancelled || job.pages > ledger.reserved {
         return false;
     }
     if !ledger.holds_for(job.id, job.pages) {
-        return false; // this job never reserved that many pages
+        return false; // never held, already finished, or a different size
     }
     job.cancelled = true;
-    ledger.cancelled.push(job.id);
+    ledger.closed.push((job.id, Stage::Cancelled));
     ledger.release(job.pages);
     true
 }

@@ -100,7 +100,7 @@ impl Shop {
                 } else if pages > MAX_JOB {
                     false
                 } else {
-                    self.ledger.reserve(pages).is_ok()
+                    self.ledger.hold(id.0, pages)
                 };
                 self.seen.push(Entry { id, pages, accepted });
                 answer(accepted)

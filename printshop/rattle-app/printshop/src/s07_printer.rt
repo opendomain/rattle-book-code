@@ -32,20 +32,30 @@ pub fn still_held(reply: Reply, held: u8) -> u8 {
     }
 }
 
-/// Charge on success, give back on refusal, keep holding when unknown.
-pub fn print_reserved<P: Printer>(printer: &mut P, ledger: &mut Ledger, pages: u8) -> Reply
-    requires { pages ≤ ledger.old.reserved }
-    ensures done { result ≡ types.s07_printer-Reply.Done → (ledger.new.reserved + pages ≡ ledger.old.reserved) × (ledger.new.available ≡ ledger.old.available) }
-    ensures refused { result ≡ types.s07_printer-Reply.Refused → (ledger.new.reserved + pages ≡ ledger.old.reserved) × (ledger.new.available ≡ ledger.old.available + pages) }
-    ensures unknown { result ≡ types.s07_printer-Reply.TimedOut → (ledger.new.reserved ≡ ledger.old.reserved) × (ledger.new.available ≡ ledger.old.available) }
+/// Send a held job to the printer: charge on success, give back on refusal,
+/// keep holding when unknown. A job that is not pending is never sent.
+pub fn print_reserved<P: Printer>(printer: &mut P, ledger: &mut Ledger, id: u64) -> Option<Reply>
+    ensures done { result ≡ Some types.s07_printer-Reply.Done → ledger.new.available ≡ ledger.old.available }
+    ensures refused { result ≡ Some types.s07_printer-Reply.Refused → ledger.new.available + ledger.new.reserved ≡ ledger.old.available + ledger.old.reserved }
+    ensures unknown { result ≡ Some types.s07_printer-Reply.TimedOut → (ledger.new.reserved ≡ ledger.old.reserved) × (ledger.new.available ≡ ledger.old.available) }
+    ensures unsent { result ≡ None → (ledger.new.reserved ≡ ledger.old.reserved) × (ledger.new.available ≡ ledger.old.available) }
 {
-    let reply = printer.print(pages);
-    match reply {
-        Reply::Done => ledger.settle(pages),
-        Reply::Refused => ledger.release(pages),
-        Reply::TimedOut => {}
+    match ledger.held_pages(id) {
+        Some(pages) => {
+            let reply = printer.print(pages);
+            match reply {
+                Reply::Done => {
+                    ledger.settle_job(id);
+                }
+                Reply::Refused => {
+                    ledger.release_job(id);
+                }
+                Reply::TimedOut => {}
+            }
+            Some(reply)
+        }
+        None => None,
     }
-    reply
 }
 
 // == IO contracts ==
@@ -68,9 +78,10 @@ pub fn report<W: Write>(out: &mut W, ledger: &Ledger) -> std::io::Result<()> {
 pub fn run() {
     let mut printer = Fake { reply: Reply::TimedOut };
     let mut ledger = Ledger::new(10);
-    if ledger.reserve(4).is_ok() {
-        let reply = print_reserved(&mut printer, &mut ledger, 4);
-        let _held = still_held(reply, 4);
+    if ledger.hold(1, 4) {
+        if let Some(reply) = print_reserved(&mut printer, &mut ledger, 1) {
+            let _held = still_held(reply, 4);
+        }
     }
     announce();
 }

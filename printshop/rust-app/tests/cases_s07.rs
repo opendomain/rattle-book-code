@@ -23,8 +23,8 @@ fn shared_cases() {
                     _ => Reply::TimedOut,
                 };
                 let mut ledger = Ledger::new(n(credit));
-                ledger.reserve(n(pages)).unwrap();
-                print_reserved(&mut Fake { reply }, &mut ledger, n(pages));
+                assert!(ledger.hold(1, n(pages)), "{line}");
+                print_reserved(&mut Fake { reply }, &mut ledger, 1);
                 assert_eq!(ledger.model(), (n(available), n(reserved)), "{line}")
             }
             _ => panic!("unknown case: {line}"),

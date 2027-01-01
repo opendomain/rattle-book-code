@@ -38,7 +38,7 @@ fn main() -> std::io::Result<()> {
     let again = shop.submit(RequestId(1), 4);
     println!("6  {first:?} then {again:?}");
 
-    let reply = print_reserved(&mut Fake { reply: Reply::Done }, &mut shop.ledger, 4);
+    let reply = print_reserved(&mut Fake { reply: Reply::Done }, &mut shop.ledger, 1);
     print!("7  {reply:?}: ");
     report(&mut std::io::stdout(), &shop.ledger)?;
 

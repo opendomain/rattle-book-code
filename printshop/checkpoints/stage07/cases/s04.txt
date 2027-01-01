@@ -1,6 +1,7 @@
-# Stage 4: reserve first, and give pages back once.
-reserve 10 4 ok 6 4
-reserve 4 4 ok 0 4
-reserve 3 4 NoCredit 3 0
+# Stage 4: hold pages under a job id, and finish each job once.
+hold 10 4 yes 6 4
+hold 4 4 yes 0 4
+hold 3 4 no 3 0
 cancel_twice 10 4 10 0
 cancel_twice 4 4 4 0
+settled_then_cancel 10 4 2 4
