@@ -188,8 +188,7 @@ mod _ ⦃R : Resources⦄ ⦃S : Setting⦄ where
           got ← obtain "post" itself
           have [ "post" ] [ "answer", "observed" ] itself
           same ← obtain "answer" itself
-          have [ "answer" ] [ "is_seven", "byte" ] itself
-          releasing "byte" "storage" refl itself
+          ?
           ?
 
   pub s09_lowlevel-clear-by_hand : goals.s09_lowlevel-clear
