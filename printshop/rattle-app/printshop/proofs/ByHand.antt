@@ -21,7 +21,7 @@ from Rattle.core.specs.Unsafe.Memory use element
 use Rattle.printshop.contracts {𝓁} as contracts
 use Rattle.printshop.crate.goals {𝓁} as goals
 use Rattle.printshop.crate.src
-from Rattle.core.specs.Lemmas.Steps.ByHand {𝓁} use callee_contract, only_starred
+from Rattle.core.specs.Lemmas.Steps.ByHand {𝓁} use callee_contract, only_starred, starred_part
 from Rattle.core.specs.Lemmas.Steps.Calling {𝓁} use CanCall, by_contract, calling_at
 from Rattle.core.specs.Unsafe.Memory use room_at, value_at
 from RattleDescriptions.Function {𝓁} use callee_at
