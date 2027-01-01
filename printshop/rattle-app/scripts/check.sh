@@ -22,6 +22,7 @@ expect_rejected() {   # target, text that the failure must mention
 expect_rejected //broken/debit:debit "available - pages"
 expect_rejected //broken/shortcut:shortcut receipt
 expect_rejected //broken/lazy:lazy accepted
+expect_rejected //broken/midpoint:midpoint "args.low + args.high"
 bazel test //printshop:printshop_test
 bazel run //printshop:printshop
 # == Reading the result ==   rattle expand printshop/src/main.rt --crate-name printshop --output expanded.rt

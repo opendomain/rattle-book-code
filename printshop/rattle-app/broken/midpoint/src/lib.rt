@@ -1,0 +1,5 @@
+// No limit on the inputs, so `low + high` can overflow. Expected: the overflow goal.
+#[total]
+pub fn midpoint_v1(low: u32, high: u32) -> u32 {
+    (low + high) / 2
+}
