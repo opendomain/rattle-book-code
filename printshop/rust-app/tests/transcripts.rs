@@ -15,6 +15,7 @@ fn every_transcript_matches() {
         let mut child = Command::new(env!("CARGO_BIN_EXE_shop"))
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
             .spawn()
             .expect("the shop starts");
         let text = std::fs::read(&input).expect("the transcript");
@@ -28,9 +29,14 @@ fn every_transcript_matches() {
         let said = String::from_utf8(done.stdout).expect("text");
         let want = std::fs::read_to_string(input.with_extension("out")).expect("expected output");
         assert_eq!(said, want, "{}", input.display());
-        let status = if want.contains("bad line") { 2 } else { 0 };
+        let status: i32 = std::fs::read_to_string(input.with_extension("status"))
+            .expect("expected exit status")
+            .trim()
+            .parse()
+            .expect("integer exit status");
+        assert!(done.stderr.is_empty(), "unexpected stderr: {}", input.display());
         assert_eq!(done.status.code(), Some(status), "{}", input.display());
         seen += 1;
     }
-    assert!(seen >= 4, "only {seen} transcripts were found");
+    assert_eq!(seen, 6, "missing or unexpected transcript");
 }

@@ -3,10 +3,11 @@ use std::marker::Model;
 use crate::s01_pages::debit;
 use crate::s02_jobs::Refusal;
 
-/// Where a job's reservation stands. Every stage but `Pending` is final.
+/// Where a job's reservation stands. Pending and Unknown are active; the other stages are final.
 #[derive(Drop, Clone, Copy, PartialEq, Eq)]
 pub enum Stage {
     Pending,
+    Unknown,
     Settled,
     Released,
     Cancelled,
@@ -21,12 +22,13 @@ pub struct Ledger {
     pub reserved: u8,
     pub holds: Vec<(u64, u8)>, // what each job id reserved
     pub closed: Vec<(u64, Stage)>, // how each finished job ended
+    sent: Vec<u64>, // attempted transmission, outcome may be unknown
     ghost bounded: { available + reserved < 256 },
 }
 
 impl Ledger {
     pub fn new(credit: u8) -> Ledger {
-        Ledger { available: credit, reserved: 0, holds: Vec::new(), closed: Vec::new() }
+        Ledger { available: credit, reserved: 0, holds: Vec::new(), closed: Vec::new(), sent: Vec::new() }
     }
 
     pub fn total(&self) -> u8 {
@@ -82,6 +84,28 @@ impl Ledger {
             return false;
         }
         self.holds.push((id, pages));
+        true
+    }
+
+    /// A transmission was attempted and there is still a hold.
+    pub fn is_unknown(&self, id: u64) -> bool {
+        let mut sent = false;
+        for &seen in self.sent.iter() {
+            if seen == id {
+                sent = true;
+            }
+        }
+        sent && self.held_pages(id).is_some()
+    }
+
+    /// Record an attempt before device I/O, without changing the two balances.
+    pub fn begin_print(&mut self, id: u64) -> bool
+        ensures kept { (self.new.available ≡ self.old.available) × (self.new.reserved ≡ self.old.reserved) }
+    {
+        if self.is_unknown(id) || self.held_pages(id).is_none() {
+            return false;
+        }
+        self.sent.push(id);
         true
     }
 
@@ -208,7 +232,7 @@ pub fn cancel(ledger: &mut Ledger, job: &mut Held) -> bool
     ensures flag { result ≡ true → job.new.cancelled ≡ true }
     ensures size { job.new.pages ≡ job.old.pages }
 {
-    if job.cancelled || job.pages > ledger.reserved {
+    if job.cancelled || job.pages > ledger.reserved || ledger.is_unknown(job.id) {
         return false;
     }
     if !ledger.holds_for(job.id, job.pages) {

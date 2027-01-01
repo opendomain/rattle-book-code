@@ -1,5 +1,5 @@
 //! The finished shop as a command-line program. It reads one command per line and answers each with
-//! the ledger that results, so the Rust, Rattle and Blood shops can be compared line by line.
+//! the ledger that results, so the Rust and Rattle shops can be compared line by line.
 //!
 //! Exit status 0 means every line was understood; 2 means a line was not, and nothing after it was
 //! run. It is a second program in the same package: it takes the same modules, and so the same proofs.
@@ -28,7 +28,7 @@ fn stage_of(ledger: &Ledger, id: u64) -> Option<Stage> {
         }
     }
     match ledger.held_pages(id) {
-        Some(_) => Some(Stage::Pending),
+        Some(_) => if ledger.is_unknown(id) { Some(Stage::Unknown) } else { Some(Stage::Pending) },
         None => None,
     }
 }
@@ -87,6 +87,7 @@ fn answer(shop: &mut Shop, words: &[&str]) -> Option<String> {
             let id: u64 = id.parse().ok()?;
             match stage_of(&shop.ledger, id) {
                 Some(Stage::Pending) => format!("pending {}", shop.ledger.held_pages(id)?),
+                Some(Stage::Unknown) => format!("outcome-unknown {}", shop.ledger.held_pages(id)?),
                 Some(Stage::Settled) => "settled".into(),
                 Some(Stage::Released) => "released".into(),
                 Some(Stage::Cancelled) => "cancelled".into(),
@@ -97,8 +98,8 @@ fn answer(shop: &mut Shop, words: &[&str]) -> Option<String> {
         ["reconcile", id, finding] => {
             let id: u64 = id.parse().ok()?;
             let (done, word) = match finding {
-                "printed" => (shop.ledger.settle_job(id), "settled"),
-                "not-printed" => (shop.ledger.release_job(id), "released"),
+                "printed" => (shop.ledger.is_unknown(id) && shop.ledger.settle_job(id), "settled"),
+                "not-printed" => (shop.ledger.is_unknown(id) && shop.ledger.release_job(id), "released"),
                 _ => return None,
             };
             if done { word.into() } else { "unchanged".into() }
@@ -153,6 +154,9 @@ fn main() -> u8 {
             shop.ledger.reserved(),
             pending_pages(&shop.ledger)
         );
+    } else {
+        println!("missing open");
+        return 2;
     }
     0
 }

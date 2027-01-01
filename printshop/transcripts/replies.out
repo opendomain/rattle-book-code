@@ -6,10 +6,12 @@ printer-refused available=4 reserved=8
 released available=4 reserved=8
 accepted available=4 reserved=8
 no-reply available=4 reserved=8
-no-reply available=4 reserved=8
-cancelled available=8 reserved=4
-not-sent available=8 reserved=4
-settled available=8 reserved=0
-not-cancelled available=8 reserved=0
-not-sent available=8 reserved=0
-final available=8 reserved=0 pending=0
+not-sent available=4 reserved=8
+not-cancelled available=4 reserved=8
+not-sent available=4 reserved=8
+settled available=4 reserved=4
+unchanged available=4 reserved=4
+printed available=4 reserved=0
+not-cancelled available=4 reserved=0
+not-sent available=4 reserved=0
+final available=4 reserved=0 pending=0

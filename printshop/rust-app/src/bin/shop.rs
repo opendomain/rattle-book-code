@@ -67,6 +67,7 @@ fn answer(shop: &mut Shop, words: &[&str]) -> Option<String> {
             let id = id.parse().ok()?;
             match shop.ledger.status(id) {
                 Some(Stage::Pending) => format!("pending {}", shop.ledger.held_pages(id)?),
+                Some(Stage::Unknown) => format!("outcome-unknown {}", shop.ledger.held_pages(id)?),
                 Some(Stage::Settled) => "settled".into(),
                 Some(Stage::Released) => "released".into(),
                 Some(Stage::Cancelled) => "cancelled".into(),
@@ -77,8 +78,14 @@ fn answer(shop: &mut Shop, words: &[&str]) -> Option<String> {
         ["reconcile", id, finding] => {
             let id = id.parse().ok()?;
             let (done, word) = match finding {
-                "printed" => (shop.ledger.settle_job(id), "settled"),
-                "not-printed" => (shop.ledger.release_job(id), "released"),
+                "printed" => (
+                    shop.ledger.is_unknown(id) && shop.ledger.settle_job(id),
+                    "settled",
+                ),
+                "not-printed" => (
+                    shop.ledger.is_unknown(id) && shop.ledger.release_job(id),
+                    "released",
+                ),
                 _ => return None,
             };
             if done {
@@ -97,7 +104,7 @@ fn main() -> ExitCode {
         let Ok(line) = line else {
             return ExitCode::from(2);
         };
-        let words: Vec<&str> = line.split_whitespace().collect();
+        let words: Vec<&str> = line.split_ascii_whitespace().collect();
         if words.first().is_none_or(|word| word.starts_with('#')) {
             continue;
         }
@@ -124,6 +131,9 @@ fn main() -> ExitCode {
             state(&shop.ledger),
             shop.ledger.pending_pages()
         );
+    } else {
+        println!("missing open");
+        return ExitCode::from(2);
     }
     ExitCode::SUCCESS
 }

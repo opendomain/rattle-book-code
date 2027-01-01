@@ -17,7 +17,7 @@ bazel build //examples/ch02/debit_broken:debit_broken
 ```
 
 **Full check, Rattle:** `python3 tools/verify.py` builds, tests and proves every Rattle target.
-It stops with failures while the print shop's proofs are incomplete.
+It exits nonzero if any observed outcome differs from its expected role.
 
 ## Introduction: Why Rattle
 
@@ -47,7 +47,7 @@ It stops with failures while the print shop's proofs are incomplete.
 
 ## Chapter 2: A promise at the call site
 
-Print shop starting point: `cd printshop/checkpoints/stage01/rust && cargo test && cargo run`
+Print shop starting point: `cd printshop/checkpoints/stage01/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage01/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
 
 | Path | Command | What should happen |
 | --- | --- | --- |
@@ -63,7 +63,7 @@ Print shop starting point: `cd printshop/checkpoints/stage01/rust && cargo test 
 
 ## Chapter 3: The first checked build
 
-Print shop starting point: `cd printshop/checkpoints/stage01/rust && cargo test && cargo run`
+Print shop starting point: `cd printshop/checkpoints/stage01/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage01/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
 
 | Path | Command | What should happen |
 | --- | --- | --- |
@@ -76,7 +76,7 @@ Print shop starting point: `cd printshop/checkpoints/stage01/rust && cargo test 
 
 ## Chapter 4: Reading a proof goal
 
-Print shop starting point: `cd printshop/checkpoints/stage01/rust && cargo test && cargo run`
+Print shop starting point: `cd printshop/checkpoints/stage01/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage01/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
 
 | Path | Command | What should happen |
 | --- | --- | --- |
@@ -94,7 +94,7 @@ Print shop starting point: `cd printshop/checkpoints/stage01/rust && cargo test 
 
 ## Chapter 5: The Rust you need
 
-Print shop starting point: `cd printshop/checkpoints/stage01/rust && cargo test && cargo run`
+Print shop starting point: `cd printshop/checkpoints/stage01/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage01/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
 
 | Path | Command | What should happen |
 | --- | --- | --- |
@@ -127,7 +127,7 @@ Print shop starting point: `cd printshop/checkpoints/stage01/rust && cargo test 
 
 ## Chapter 6: Admission is a decision
 
-Print shop starting point: `cd printshop/checkpoints/stage02/rust && cargo test && cargo run`
+Print shop starting point: `cd printshop/checkpoints/stage02/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage02/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
 
 | Path | Command | What should happen |
 | --- | --- | --- |
@@ -146,7 +146,7 @@ Print shop starting point: `cd printshop/checkpoints/stage02/rust && cargo test 
 
 ## Chapter 7: When jobs fail
 
-Print shop starting point: `cd printshop/checkpoints/stage02/rust && cargo test && cargo run`
+Print shop starting point: `cd printshop/checkpoints/stage02/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage02/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
 
 | Path | Command | What should happen |
 | --- | --- | --- |
@@ -175,7 +175,7 @@ Print shop starting point: `cd printshop/checkpoints/stage02/rust && cargo test 
 
 ## Chapter 8: Who owns a job?
 
-Print shop starting point: `cd printshop/checkpoints/stage02/rust && cargo test && cargo run`
+Print shop starting point: `cd printshop/checkpoints/stage02/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage02/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
 
 | Path | Command | What should happen |
 | --- | --- | --- |
@@ -205,7 +205,7 @@ Print shop starting point: `cd printshop/checkpoints/stage02/rust && cargo test 
 
 ## Chapter 9: Just enough AnTT
 
-Print shop starting point: `cd printshop/checkpoints/stage03/rust && cargo test && cargo run`
+Print shop starting point: `cd printshop/checkpoints/stage03/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage03/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
 
 | Path | Command | What should happen |
 | --- | --- | --- |
@@ -221,7 +221,7 @@ Print shop starting point: `cd printshop/checkpoints/stage03/rust && cargo test 
 
 ## Chapter 10: Reserving pages
 
-Print shop starting point: `cd printshop/checkpoints/stage03/rust && cargo test && cargo run`
+Print shop starting point: `cd printshop/checkpoints/stage03/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage03/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
 
 | Path | Command | What should happen |
 | --- | --- | --- |
@@ -234,7 +234,7 @@ Print shop starting point: `cd printshop/checkpoints/stage03/rust && cargo test 
 
 ## Chapter 11: Cancel once
 
-Print shop starting point: `cd printshop/checkpoints/stage04/rust && cargo test && cargo run`
+Print shop starting point: `cd printshop/checkpoints/stage04/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage04/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
 
 | Path | Command | What should happen |
 | --- | --- | --- |
@@ -245,7 +245,7 @@ Print shop starting point: `cd printshop/checkpoints/stage04/rust && cargo test 
 
 ## Chapter 12: Designing contracts people can trust
 
-Print shop starting point: `cd printshop/checkpoints/stage04/rust && cargo test && cargo run`
+Print shop starting point: `cd printshop/checkpoints/stage04/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage04/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
 
 | Path | Command | What should happen |
 | --- | --- | --- |
@@ -259,7 +259,7 @@ Print shop starting point: `cd printshop/checkpoints/stage04/rust && cargo test 
 
 ## Chapter 13: Walking the queue
 
-Print shop starting point: `cd printshop/checkpoints/stage05/rust && cargo test && cargo run`
+Print shop starting point: `cd printshop/checkpoints/stage05/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage05/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
 
 | Path | Command | What should happen |
 | --- | --- | --- |
@@ -274,7 +274,7 @@ Print shop starting point: `cd printshop/checkpoints/stage05/rust && cargo test 
 
 ## Chapter 14: Crates and reusable proofs
 
-Print shop starting point: `cd printshop/checkpoints/stage05/rust && cargo test && cargo run`
+Print shop starting point: `cd printshop/checkpoints/stage05/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage05/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
 
 | Path | Command | What should happen |
 | --- | --- | --- |
@@ -290,7 +290,7 @@ Print shop starting point: `cd printshop/checkpoints/stage05/rust && cargo test 
 
 ## Chapter 15: The retry problem
 
-Print shop starting point: `cd printshop/checkpoints/stage05/rust && cargo test && cargo run`
+Print shop starting point: `cd printshop/checkpoints/stage05/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage05/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
 
 | Path | Command | What should happen |
 | --- | --- | --- |
@@ -301,7 +301,7 @@ Print shop starting point: `cd printshop/checkpoints/stage05/rust && cargo test 
 
 ## Chapter 16: The printer goes offline
 
-Print shop starting point: `cd printshop/checkpoints/stage06/rust && cargo test && cargo run`
+Print shop starting point: `cd printshop/checkpoints/stage06/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage06/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
 
 | Path | Command | What should happen |
 | --- | --- | --- |
@@ -316,7 +316,7 @@ Print shop starting point: `cd printshop/checkpoints/stage06/rust && cargo test 
 
 ## Chapter 17: Threads and async
 
-Print shop starting point: `cd printshop/checkpoints/stage07/rust && cargo test && cargo run`
+Print shop starting point: `cd printshop/checkpoints/stage07/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage07/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
 
 | Path | Command | What should happen |
 | --- | --- | --- |
@@ -335,7 +335,7 @@ Print shop starting point: `cd printshop/checkpoints/stage07/rust && cargo test 
 
 ## Chapter 18: Unsafe code and foreign calls
 
-Print shop starting point: `cd printshop/checkpoints/stage08/rust && cargo test && cargo run`
+Print shop starting point: `cd printshop/checkpoints/stage08/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage08/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
 
 | Path | Command | What should happen |
 | --- | --- | --- |
@@ -346,7 +346,7 @@ Print shop starting point: `cd printshop/checkpoints/stage08/rust && cargo test 
 
 ## Chapter 19: Proving by hand
 
-Print shop starting point: `cd printshop/checkpoints/stage09/rust && cargo test && cargo run`
+Print shop starting point: `cd printshop/checkpoints/stage09/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage09/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
 
 | Path | Command | What should happen |
 | --- | --- | --- |
@@ -358,7 +358,7 @@ Print shop starting point: `cd printshop/checkpoints/stage09/rust && cargo test 
 
 ## Chapter 20: Performance
 
-Print shop starting point: `cd printshop/checkpoints/stage09/rust && cargo test && cargo run`
+Print shop starting point: `cd printshop/checkpoints/stage09/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage09/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
 
 | Path | Command | What should happen |
 | --- | --- | --- |
@@ -371,7 +371,7 @@ Print shop starting point: `cd printshop/checkpoints/stage09/rust && cargo test 
 
 ## Chapter 21: Tests alongside proofs
 
-Print shop starting point: `cd printshop/checkpoints/stage09/rust && cargo test && cargo run`
+Print shop starting point: `cd printshop/checkpoints/stage09/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage09/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
 
 | Path | Command | What should happen |
 | --- | --- | --- |
@@ -383,7 +383,7 @@ Print shop starting point: `cd printshop/checkpoints/stage09/rust && cargo test 
 
 ## Chapter 22: Shipping the evidence
 
-Print shop starting point: `cd printshop/checkpoints/stage09/rust && cargo test && cargo run`
+Print shop starting point: `cd printshop/checkpoints/stage09/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage09/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
 
 | Path | Command | What should happen |
 | --- | --- | --- |
@@ -395,7 +395,7 @@ Print shop starting point: `cd printshop/checkpoints/stage09/rust && cargo test 
 
 ## Chapter 23: Working with AI assistants
 
-Print shop starting point: `cd printshop/checkpoints/stage10/rust && cargo test && cargo run`
+Print shop starting point: `cd printshop/checkpoints/stage10/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage10/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
 
 | Path | Command | What should happen |
 | --- | --- | --- |

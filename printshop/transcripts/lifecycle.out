@@ -11,7 +11,7 @@ cancelled available=11 reserved=5
 not-cancelled available=11 reserved=5
 cancelled available=11 reserved=5
 no-reply available=11 reserved=5
-pending 5 available=11 reserved=5
+outcome-unknown 5 available=11 reserved=5
 released available=16 reserved=0
 unchanged available=16 reserved=0
 released available=16 reserved=0

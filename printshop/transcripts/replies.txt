@@ -10,6 +10,8 @@ print 2 timeout
 print 2 timeout
 cancel 2
 print 2 done
+reconcile 2 printed
 reconcile 3 printed
+print 3 done
 cancel 3
 print 3 refused

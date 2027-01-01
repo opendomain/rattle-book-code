@@ -48,7 +48,7 @@ def rust_examples():
                 else:
                     command = [sys.executable, "-I", str(path)] if path.suffix == ".py" else ["sh", str(path)]
                 code, out, err = sh(command, tmp)
-                check(code == 0 and out.strip() in expected["printed"][name], f"{name} prints what the book shows", out + err)
+                check(code == 0 and bool(expected["printed"][name]) and all(out.strip() == wanted for wanted in expected["printed"][name]), f"{name} prints what the book shows", out + err)
                 continue
             code, _, err = sh(["rustc", "--edition", "2024", "--test", str(path), "-o", f"{tmp}/t"], tmp)
             if not check(code == 0, f"{name} compiles", err):
@@ -109,7 +109,8 @@ def main():
     rust_examples()
     print_shop()
     if "--rattle" in sys.argv:
-        rattle_packages()
+        code, out, err = sh([sys.executable, str(ROOT / "tools/verify.py")], ROOT, timeout=21600)
+        check(code == 0, "complete pinned Rattle verification", out + err)
     print(f"{len(failures)} failed")
     for what in failures:
         print("  " + what)

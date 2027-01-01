@@ -1,0 +1,394 @@
+{
+  "examples/intro/midpoint": {
+    "hash": "85bd33b5cf10ab516c11bc3e35497efdec43790df55d9242a200ed7e5ab2b215",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "examples/intro/normalize": {
+    "hash": "38fd4d7b9b56e1cdcbe8e21bccefc8db8f6b6f2bd6ef8de3d97f2daf9e34b5e7",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "examples/ch02/debit": {
+    "hash": "54309f9b1209d56cdf3108c9dfd51d203341cced603227ca646733efc00bd009",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "examples/ch09/append": {
+    "hash": "496bb19545cc96476bddf6046ba811dd7a76f6dabd76b42f21575118c2d67836",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "examples/ch13/prefix": {
+    "hash": "efd556844e78cd90dbf5f81e7b1e1e614d6385535b09a70d8d247bcc85940e91",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "examples/ch17/move_pages": {
+    "hash": "a559acaae2f52b104323a8205c74639bc7f81752d28d1a1f7570513042876507",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "examples/ch20/running": {
+    "hash": "cd4604408031eb6200a69cffbc9727d61e976b10705a854c66dc75b5213c6d66",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "examples/ch14/totals": {
+    "hash": "720a52250f8f5aa3b46e1604421ee3ef422ab464d47a1c8305b8ec808e5eb055",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "examples/ch14/report": {
+    "hash": "be85a7ad37b282af0b46e3f8fb33e2b57fd8fd7d329bcc3f91ca05a2323814a5",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "examples/ch02/debit_broken": {
+    "hash": "366938f9a707848e727fd8671a687b28852591826566437d79f231cd911774db",
+    "result": "rejected",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "printshop/rattle-app/printshop:code": {
+    "hash": "65e97704ba9a99dbe342987fd5b5cc8a18330bf52b0b850e032c37b326fd4d43",
+    "result": "compiled",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "printshop/rattle-app/printshop": {
+    "hash": "e1b2cd3786f656c57df10c78aaf347d0b20cd1339dc9c9723e34299cddc2bde1",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "printshop/rattle-app/printshop:test": {
+    "hash": "e59d0e495ff7d8562316c8c6bfff0099edb09cd831088f0a1522d2ada3414ce9",
+    "result": "tested",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "printshop/rattle-app/printshop:run": {
+    "hash": "b7635ae79dc3d9b90a60fb8ba86d15704e3afb44df37b2b53220e2e8f1206566",
+    "result": "ran",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "printshop/rattle-app/printshop:o3": {
+    "hash": "6326e3ae4acb7e92ab0879986a45927bee470c1d750f4ece50c665458665cb7b",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "printshop/rattle-app/dialect": {
+    "hash": "df201bbafbe08c2a20149508024fee59331a87ac6e74419353df32292a593c10",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "printshop/rattle-app/ffi": {
+    "hash": "951f4ca7fe685a6cca501608f465e7b7a14ed559812c01c2649efc669d4e8ec2",
+    "result": "unproved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "printshop/rattle-app/broken/debit": {
+    "hash": "418fb38dd1695ce15e4b5254d6c3a14e00a27d1c0f5835cfd21079c9f57bd1db",
+    "result": "rejected",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "printshop/rattle-app/broken/shortcut": {
+    "hash": "19ad257030815769c61f90cf4913a82bd6def6629b2fddb523d23d547312c06a",
+    "result": "rejected",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "printshop/rattle-app/broken/lazy": {
+    "hash": "4227bf81e65ac15d462e60a33d102f392ee129dcbe0f9f510bcb70dafd392e7d",
+    "result": "rejected",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "printshop/rattle-app/broken/midpoint": {
+    "hash": "081153cc0aab9711e8231e42d2a0f5c00beacaba464f6784effe9a57b02e9a2c",
+    "result": "rejected",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "examples/ch05/constants": {
+    "hash": "9b80983c08311e85b934a2ad005a21e47e36262f76d5a190dd612f2516474ca3",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "examples/ch05/edges": {
+    "hash": "60eb94ac714bf72761c509fee6a6b184e4ac86a81c06c9a6cdb20063e6f5bcf0",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "examples/ch07/bounds": {
+    "hash": "d59b9d9f2a2d8c34d4229b717039add2ff0080603a643340a482fa422c334d2a",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "examples/ch07/bounds_broken": {
+    "hash": "493dc0a8a8cee5d31815635ac08dd5ac1120c3eeaeb4ccccecc4d2053b297060",
+    "result": "rejected",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "examples/ch08/slots": {
+    "hash": "9d53918d34b349d3cb37f87b52c25bf0c6d01a725ea8c2c2688fc1e9a21277a7",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "examples/ch10/countdown": {
+    "hash": "75f5027d6ee568d7b6a8907323b6083457f3511c14328a62e1ef17b840672ab8",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "examples/ch12/cards": {
+    "hash": "2723518857dd071902015f44990fab4c98a49855981dff27900c9f421ca0afc9",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "examples/ch14/mixed": {
+    "hash": "1ec30d2c6cf850189ae2f4208a2ee8cc7ec45cd015be9542b298529139d68b91",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "examples/ch16/frugal": {
+    "hash": "4eab97202193cb3aeb4bf789e0df4515ff8ea719eaa22d706a8fced0265ed5fb",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "examples/ch17/nested": {
+    "hash": "715f5a19aa8a65c2213f038456a6d6bed95ab32c4ae622a7efcc5e40109486b7",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "examples/ch18/block": {
+    "hash": "71f72650cea721a84d756b18c1695055ad042fd87c5ac36e70db125b2f24b985",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "examples/ch17/channel": {
+    "hash": "cb82b2b30dedd520b9427b35a5b257090de3bd7d4d6b993b66d7eec9319046f6",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "examples/ch20/assembly": {
+    "hash": "f397e7c2f9a40aed985a711116fd53d666bf2f9bdadc7191b344106c148c7a9e",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "examples/ch02/caller": {
+    "hash": "15c87c6aa1f83f6709204350405c2afb00a4ca6edbe9d60fabcd4ae0bd5f81c7",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "examples/ch07/fallible": {
+    "hash": "42e1998a2078ff64947933b48637655b11d12fc80a0516b6a58a37040902d2bf",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "examples/ch08/ticket": {
+    "hash": "9cda6e6a9c58268372bc474dca6a8f015e960de0f96fe15589deeb82fb6f72b6",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "examples/ch13/recurse": {
+    "hash": "5f57058d63dce840ad765c052f16cc90b31b1ec488a223f7eda31c6d213a8c76",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "examples/ch17/cancel": {
+    "hash": "8ee1e1432f9afec96f7e641a6d8d762f88ab0d02f7f59b02bb680261dee5533d",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "examples/ch20/lanes": {
+    "hash": "e4b50c3ada0aab18ebf40618d7c4275583780735db53218ed5ad1fbe185a4345",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "examples/ch02/caller_weak": {
+    "hash": "e960298f5189b2b2c332680e989af4c067a72821f00cb77d0621bece3e2cc4a4",
+    "result": "rejected",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "examples/ch12/hostile": {
+    "hash": "3d863cabc294fc626ef35a7ca4e000da895c6f42f2775b9d0ecc4d9c1149cc37",
+    "result": "rejected",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "examples/ch13/recurse_broken": {
+    "hash": "5fcf8dcc7a710795cf39737b67e03e86ed5aa2a9a309ff0ad2de3207d3c9ad3d",
+    "result": "rejected",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "examples/ch04/hole": {
+    "hash": "5d2c42120995cde990d7a342ccf2342d19cfbda54ad925d682b6680fd40b054a",
+    "result": "refused",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "examples/ch08/ticket_broken": {
+    "hash": "c4d1c9162ce86ce214661234dc83906285251915fe263a5cb51a79da01c4ef62",
+    "result": "refused",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "printshop/rattle-app/printshop:shop": {
+    "hash": "d363934456a096b0f545b2a8ac8e752c30b825cf34073b1c69435f7923ee4586",
+    "result": "answers",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "printshop/checkpoints/stage01/rattle-app/printshop": {
+    "hash": "4f601934144bb8c0b08323f5855f08528dcbedd2a079297bf5d036edf9e482ce",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "printshop/checkpoints/stage02/rattle-app/printshop": {
+    "hash": "bad347e8dd4195be86fa509248073a3239306faa02aad5b4cd7edb1c5744212f",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "printshop/checkpoints/stage03/rattle-app/printshop": {
+    "hash": "e97f65cdc4fa92f075f9e3759d8b6467c7dd40ee17fa4936f68202b72a4ba570",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "printshop/checkpoints/stage04/rattle-app/printshop": {
+    "hash": "13bdaf6f3935c66b8fa9bd0ab494bbb2a6286d56ef2af80151acfd78849f4124",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "printshop/checkpoints/stage05/rattle-app/printshop": {
+    "hash": "964d54f2410a6ff4d1cdeec37a2aaf393b02e1776f79d70f5623d0a0c75699ef",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "printshop/checkpoints/stage06/rattle-app/printshop": {
+    "hash": "75c75ce9347d1390bd6196cc94c05645ce7bd9cb0b42b1991cf8c2a6d708102b",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "printshop/checkpoints/stage07/rattle-app/printshop": {
+    "hash": "c9e5cc8ea2b5f6ea0b8b0bf250a78a1cbe46e0ef400e091587a7c699648b13ed",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "printshop/checkpoints/stage08/rattle-app/printshop": {
+    "hash": "e2b3e5e64b8b78904e187580caf0f04d3cc44fb8f509f7ccd04fc8e7a31ead67",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "printshop/checkpoints/stage09/rattle-app/printshop": {
+    "hash": "beba775039ac6f58e7725c7653839921527bedc07e64391bf34a09882cff7088",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  },
+  "printshop/checkpoints/stage10/rattle-app/printshop": {
+    "hash": "9fa692aa08e85ad8ade8b896651a155775e795d99ba7ffc3b7485602842e9a07",
+    "result": "proved",
+    "date": "2027-01-01",
+    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
+    "run": "53114686992"
+  }
+}

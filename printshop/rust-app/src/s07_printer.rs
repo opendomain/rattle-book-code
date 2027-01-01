@@ -10,13 +10,13 @@ pub enum Reply {
     TimedOut,
 }
 pub trait Printer {
-    fn print(&mut self, pages: u8) -> Reply;
+    fn print(&mut self, id: u64, pages: u8) -> Reply;
 }
 pub struct Fake {
     pub reply: Reply,
 }
 impl Printer for Fake {
-    fn print(&mut self, _pages: u8) -> Reply {
+    fn print(&mut self, _id: u64, _pages: u8) -> Reply {
         self.reply
     }
 }
@@ -34,7 +34,10 @@ pub fn still_held(reply: Reply, held: u8) -> u8 {
 /// keep holding when unknown. A job that is not pending is never sent.
 pub fn print_reserved(p: &mut impl Printer, ledger: &mut Ledger, id: u64) -> Option<Reply> {
     let pages = ledger.held_pages(id)?;
-    let reply = p.print(pages);
+    if !ledger.begin_print(id) {
+        return None;
+    }
+    let reply = p.print(id, pages);
     match reply {
         Reply::Done => {
             ledger.settle_job(id);
@@ -107,6 +110,38 @@ mod tests {
         assert!(ledger.release_job(1));
         assert!(!ledger.settle_job(1));
         assert_eq!(ledger.model(), (7, 3));
+    }
+
+    #[test]
+    fn lost_reply_does_not_send_or_refund_twice() {
+        struct Counted(u8);
+        impl Printer for Counted {
+            fn print(&mut self, id: u64, pages: u8) -> Reply {
+                assert_eq!((id, pages), (1, 4));
+                self.0 += 1; // physical output occurred; reply was lost
+                Reply::TimedOut
+            }
+        }
+        let mut ledger = Ledger::new(10);
+        assert!(ledger.hold(1, 4));
+        let mut printer = Counted(0);
+        assert_eq!(
+            print_reserved(&mut printer, &mut ledger, 1),
+            Some(Reply::TimedOut)
+        );
+        assert!(ledger.is_unknown(1));
+        assert_eq!(print_reserved(&mut printer, &mut ledger, 1), None);
+        let mut job = crate::s04_ledger::Held {
+            id: 1,
+            pages: 4,
+            cancelled: false,
+        };
+        assert!(!crate::s04_ledger::cancel(&mut ledger, &mut job));
+        assert_eq!(printer.0, 1);
+        assert_eq!(ledger.model(), (6, 4));
+        assert!(ledger.settle_job(1)); // authoritative result
+        assert!(!ledger.release_job(1));
+        assert_eq!(ledger.model(), (6, 0));
     }
 
     #[test]

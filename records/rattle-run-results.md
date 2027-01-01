@@ -29,3 +29,7 @@ The first error of each failure was the same with both compilers:
 - All main book chapter packages pass; debit_broken fails as intended.
 - Print shop compiles, passes its test and runs with proofs off. Its proofs are not complete.
 - Not tested: `broken/` controls, checkpoint snapshots, the `blood-*` and `verified-*` repos.
+
+## 2027-01-01 — later audit baseline
+
+[Run 53114686992](https://github.com/opendomain/rattle-book-code/actions/runs/53114686992) reported 56 passing roles, including ten checkpoint builds and the shared CLI stdout comparison. The results above are historical, not current proof evidence. The revised evidence schema deliberately invalidates these records; a fresh run is required for the revised application and additional checkpoint test/run targets.
