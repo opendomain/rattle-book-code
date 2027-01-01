@@ -23,6 +23,12 @@ def _targets():
                  "ch17/move_pages", "ch20/running", "ch14/totals", "ch14/report"):
         name = f"examples/{path}"
         add(name, ".", "proved", ["build", f"//{name}:{path.split('/')[1]}"])
+    for path in ("ch05/constants", "ch05/edges", "ch07/bounds", "ch08/slots", "ch10/countdown", "ch12/cards",
+                 "ch14/mixed", "ch16/frugal", "ch17/nested", "ch18/block"):
+        name = f"examples/{path}"
+        add(name, ".", "proved", ["build", f"//{name}:{path.split('/')[1]}"])
+    add("examples/ch07/bounds_broken", ".", "rejected",
+        ["build", "//examples/ch07/bounds_broken:bounds_broken"], "goal share-ends")
     add("examples/ch02/debit_broken", ".", "rejected",
         ["build", "//examples/ch02/debit_broken:debit_broken"], "args.pages ≤ args.available")
 

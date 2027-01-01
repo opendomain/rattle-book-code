@@ -117,6 +117,8 @@ Print shop starting point: `cd printshop/checkpoints/stage01/rust && cargo test 
 | `examples/ch05/collections.rs` | `rustc --edition 2024 examples/ch05/collections.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 | `examples/ch05/queue.rs` | `rustc --edition 2024 examples/ch05/queue.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 | `examples/ch05/steps.rs` | `rustc --edition 2024 examples/ch05/steps.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
+| `examples/ch05/edges` | `bazel build //examples/ch05/edges:edges` | builds with its proofs |
+| `examples/ch05/constants` | `bazel build //examples/ch05/constants:constants` | builds with its proofs |
 | `examples/ch05/bands.rs` | `rustc --edition 2024 examples/ch05/bands.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 | `examples/ch05/reasons.rs` | `rustc --edition 2024 examples/ch05/reasons.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 
@@ -154,6 +156,8 @@ Print shop starting point: `cd printshop/checkpoints/stage02/rust && cargo test 
 | `examples/ch07/abort.sh` | `(cd "$(mktemp -d)" && sh "$OLDPWD/examples/ch07/abort.sh")` | prints what the chapter shows |
 | `examples/ch07/poison.rs` | `rustc --edition 2024 examples/ch07/poison.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 | `examples/ch07/marks.sh` | `(cd "$(mktemp -d)" && sh "$OLDPWD/examples/ch07/marks.sh")` | prints what the chapter shows |
+| `examples/ch07/bounds` | `bazel build //examples/ch07/bounds:bounds` | builds with its proofs |
+| `examples/ch07/bounds_broken` | `bazel build //examples/ch07/bounds_broken:bounds_broken` | rejected at the proof |
 | `examples/ch07/partial.rs` | `rustc --edition 2024 examples/ch07/partial.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 | `examples/ch07/inject.rs` | `rustc --edition 2024 examples/ch07/inject.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 | `examples/ch07/twofail.rs` | `rustc --edition 2024 examples/ch07/twofail.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
@@ -187,6 +191,7 @@ Print shop starting point: `cd printshop/checkpoints/stage02/rust && cargo test 
 | `examples/ch08/handles.rs` | `rustc --edition 2024 examples/ch08/handles.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 | `examples/ch08/pointers.rs` | `rustc --edition 2024 examples/ch08/pointers.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 | `examples/ch08/leak.rs` | `rustc --edition 2024 examples/ch08/leak.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
+| `examples/ch08/slots` | `bazel build //examples/ch08/slots:slots` | builds with its proofs |
 | `examples/ch08/thread.rs` | `rustc --edition 2024 examples/ch08/thread.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 | `examples/ch08/guard.rs` | `rustc --edition 2024 examples/ch08/guard.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 | `examples/ch08/events.rs` | `rustc --edition 2024 examples/ch08/events.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
@@ -217,6 +222,7 @@ Print shop starting point: `cd printshop/checkpoints/stage03/rust && cargo test 
 | `examples/ch10/midway.rs` | `rustc --edition 2024 examples/ch10/midway.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 | `examples/ch10/reach.rs` | `rustc --edition 2024 examples/ch10/reach.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 | `examples/ch10/model.rs` | `rustc --edition 2024 examples/ch10/model.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
+| `examples/ch10/countdown` | `bazel build //examples/ch10/countdown:countdown` | builds with its proofs |
 
 ## Chapter 11: Cancel once
 
@@ -239,6 +245,7 @@ Print shop starting point: `cd printshop/checkpoints/stage04/rust && cargo test 
 | `examples/ch12/sorting.rs` | `rustc --edition 2024 examples/ch12/sorting.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 | `examples/ch12/admitted.rs` | `rustc --edition 2024 examples/ch12/admitted.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 | `examples/ch12/odd.rs` | `rustc --edition 2024 examples/ch12/odd.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
+| `examples/ch12/cards` | `bazel build //examples/ch12/cards:cards` | builds with its proofs |
 | `examples/ch12/clause_math.rs` | `rustc --edition 2024 examples/ch12/clause_math.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 
 ## Chapter 13: Walking the queue
@@ -265,6 +272,8 @@ Print shop starting point: `cd printshop/checkpoints/stage05/rust && cargo test 
 | `examples/ch14/totals` | `bazel build //examples/ch14/totals:totals` | builds with its proofs |
 | `examples/ch14/report` | `bazel build //examples/ch14/report:report` | builds with its proofs |
 | `examples/ch14/exceptions.sh` | `(cd "$(mktemp -d)" && sh "$OLDPWD/examples/ch14/exceptions.sh")` | runs |
+| `examples/ch14/mixed/src/old.rs` | `rustc --edition 2024 --test examples/ch14/mixed/src/old.rs -o /tmp/t` | compiles |
+| `examples/ch14/mixed` | `bazel build //examples/ch14/mixed:mixed` | builds with its proofs |
 | `examples/ch14/trust.rs` | `rustc --edition 2024 examples/ch14/trust.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 | `examples/ch14/negative.sh` | `(cd "$(mktemp -d)" && sh "$OLDPWD/examples/ch14/negative.sh")` | prints what the chapter shows |
 
@@ -288,6 +297,7 @@ Print shop starting point: `cd printshop/checkpoints/stage06/rust && cargo test 
 | `examples/ch16/shell.rs` | `rustc --edition 2024 examples/ch16/shell.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 | `examples/ch16/server.rs` | `rustc --edition 2024 examples/ch16/server.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 | `examples/ch16/wire.rs` | `rustc --edition 2024 examples/ch16/wire.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
+| `examples/ch16/frugal` | `bazel build //examples/ch16/frugal:frugal` | builds with its proofs |
 | `examples/ch16/late.rs` | `rustc --edition 2024 examples/ch16/late.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 | `examples/ch16/strategies.rs` | `rustc --edition 2024 examples/ch16/strategies.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 | `examples/ch16/resolve.rs` | `rustc --edition 2024 examples/ch16/resolve.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
@@ -305,6 +315,7 @@ Print shop starting point: `cd printshop/checkpoints/stage07/rust && cargo test 
 | `examples/ch17/orders.rs` | `rustc --edition 2024 examples/ch17/orders.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 | `examples/ch17/deadlock.rs` | `rustc --edition 2024 examples/ch17/deadlock.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 | `examples/ch17/halfway.rs` | `rustc --edition 2024 examples/ch17/halfway.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
+| `examples/ch17/nested` | `bazel build //examples/ch17/nested:nested` | builds with its proofs |
 | `examples/ch17/transfer.rs` | `rustc --edition 2024 examples/ch17/transfer.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 | `examples/ch17/move_pages` | `bazel build //examples/ch17/move_pages:move_pages` | builds with its proofs |
 
@@ -315,6 +326,7 @@ Print shop starting point: `cd printshop/checkpoints/stage08/rust && cargo test 
 | Path | Command | What should happen |
 | --- | --- | --- |
 | `examples/ch18/unsafe_audit.rs` | `rustc --edition 2024 examples/ch18/unsafe_audit.rs -o /tmp/x && /tmp/x` | compiles |
+| `examples/ch18/block` | `bazel build //examples/ch18/block:block` | builds with its proofs |
 | `examples/ch18/boundary.rs` | `rustc --edition 2024 examples/ch18/boundary.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 | `examples/ch18/almost.rs` | `rustc --edition 2024 examples/ch18/almost.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 
