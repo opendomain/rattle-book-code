@@ -6,7 +6,10 @@ the list says: "proved" builds with proofs on, "unproved" and "compiled" build a
 nothing, "answers" is proved and then gives the replies in printshop/transcripts, "tested" passes its tests, "ran" runs, "rejected" compiles and then fails its
 proof with the stated text, and "refused" does not compile and says the stated text. Results go to records/verified.json and build/*.log.
 
-Usage: python3 tools/verify.py [--only SUBSTRING]
+Usage: python3 tools/verify.py [--only SUBSTRING] [--any-compiler]
+
+--any-compiler accepts a compiler of your own built from RATTLE_COMMIT. Its results go to
+build/verified-local.json, so they never replace the pinned compiler's records.
 """
 import datetime, hashlib, json, os, pathlib, re, subprocess, sys
 
@@ -99,7 +102,7 @@ def bazel(workspace, command):
         return 124, "TIMEOUT"
     return done.returncode, done.stdout + done.stderr
 
-def check_toolchain():
+def check_toolchain(any_compiler=False):
     pinned = (ROOT / "RATTLE_COMMIT").read_text().strip()
     for workspace in sorted({v[0] for v in TARGETS.values()}):
         module = (ROOT / workspace / "MODULE.bazel").read_text(encoding="utf-8")
@@ -109,7 +112,7 @@ def check_toolchain():
         if head != pinned:
             sys.exit(f"{rattle.parent} is at '{head}', but the book pins {pinned}")
         compiler = rattle / "build/rattle"
-        if not compiler.is_file() or hashlib.sha256(compiler.read_bytes()).hexdigest() != COMPILER_SHA:
+        if not compiler.is_file() or not any_compiler and hashlib.sha256(compiler.read_bytes()).hexdigest() != COMPILER_SHA:
             sys.exit(f"{compiler} is not the pinned compiler")
 
 def run(name):
@@ -148,10 +151,11 @@ def first_errors(log, limit=30):
 
 def main(argv):
     only = argv[argv.index("--only") + 1] if "--only" in argv else ""
-    check_toolchain()
+    any_compiler = "--any-compiler" in argv
+    check_toolchain(any_compiler)
     (ROOT / "build").mkdir(exist_ok=True)
     (ROOT / "records").mkdir(exist_ok=True)
-    store = ROOT / "records/verified.json"
+    store = ROOT / ("build/verified-local.json" if any_compiler else "records/verified.json")
     records = json.loads(store.read_text(encoding="utf-8")) if store.exists() else {}
     records = {k: v for k, v in records.items() if k in TARGETS}
     summary, failed = [], []
@@ -166,7 +170,7 @@ def main(argv):
         records.pop(name, None)
         if passed:
             records[name] = {"hash": crate_hash(name), "result": expected,
-                             "date": datetime.date.today().isoformat(), "compiler": COMPILER_SHA,
+                             "date": datetime.date.today().isoformat(), "compiler": "local" if any_compiler else COMPILER_SHA,
                              "run": os.environ.get("GITHUB_RUN_ID", "local")}
         else:
             failed.append(name)

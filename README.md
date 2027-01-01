@@ -38,7 +38,7 @@ Every push runs two workflows. `rust` compiles and runs all the Rust, and compar
 
 `BOOK_COMMIT` records the version of the book this code was copied from, and `RATTLE_COMMIT` the compiler's source.
 
-A `FAIL` means the target did not do what `tools/verify.py` expects of it, including a proof that is not finished yet. Read the latest run before relying on any result. Packages with `broken` in their names pass only when their proofs are rejected. Rattle itself is a research preview, not maintained and not security audited: do not rely on it for anything that matters.
+A `FAIL` means the target did not do what `tools/verify.py` expects of it, including a proof that is not finished yet. Read the latest run before relying on any result. The examples that are meant to fail (those with `broken` in their names, and `examples/ch04/hole`) pass only when they fail with the expected message. With a compiler you built yourself, add `--any-compiler`. Rattle itself is a research preview, not maintained and not security audited: do not rely on it for anything that matters.
 
 ## License
 
