@@ -107,8 +107,9 @@ jobs:
           yqYkEGQjxFMcpR0q7oMOlV+BdzvtFPKlIdP4CyGSb1p7quZe81488TMq5OUS+Wte1HIny8q64kx9r1gF9fI0OTAalgMpHMBFIlll
           wowbMk3lIfxURY7u6w2P5U+QaBcGACXq/wv4Q1M6pE4AAA==
           PATCH
-          git apply --check /tmp/patch
-          git apply /tmp/patch
+          git apply --check --exclude=BOOK_COMMIT --exclude=printshop/rust-app/tests/transcripts.rs /tmp/patch
+          git apply --exclude=BOOK_COMMIT --exclude=printshop/rust-app/tests/transcripts.rs /tmp/patch
+          printf "%s\n" d4d137ef2a52ade68dd5350c849179b0826b17fd > BOOK_COMMIT
           python3 printshop/model/lifecycle_v02.py
           git add -A
           git config user.name 'github-actions[bot]'
