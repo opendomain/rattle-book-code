@@ -4,6 +4,7 @@ use crate::s01_pages::midpoint;
 ghost { from native.List use get_elem? };
 
 // == Raw pointers ==
+#[total]
 pub unsafe fn byte_at(bytes: &[u8], index: usize) -> u8
     requires { index < length bytes.now }
     ensures { get_elem? bytes.now index ≡ Some result }
