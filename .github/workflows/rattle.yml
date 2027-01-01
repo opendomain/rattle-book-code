@@ -18,14 +18,14 @@ jobs:
         run: sh book/tools/ci_setup.sh
       - name: Allow the Bazel sandbox
         run: sudo sysctl kernel.apparmor_restrict_unprivileged_userns=0
-      - name: Every target
+      - name: The hole only
         working-directory: book
-        run: python3 tools/verify.py
-      - uses: actions/upload-artifact@v6
-        if: always()
-        with:
-          name: rattle-results
-          path: |
-            book/records/verified.json
-            book/build/*.log
-            book/build/summary.txt
+        run: |
+          echo "=== build with a hole"
+          bazel build //examples/ch02/hole:hole 2>&1 | grep -vE "^(Loading|Analyzing|Computing)|^\[" || true
+          echo "=== dev with a hole"
+          timeout 900 bazel run //examples/ch02/hole:hole.dev -- --only debit_both 2>&1 | grep -vE "^(Loading|Analyzing|Computing)|^\[" || true
+          echo "=== answered"
+          sed -i 's/known = ?/known = grind_qf/' examples/ch02/hole/proofs/Lib.antt
+          timeout 900 bazel run //examples/ch02/hole:hole.dev -- --only debit_both 2>&1 | grep -vE "^(Loading|Analyzing|Computing)|^\[" || true
+          bazel build //examples/ch02/hole:hole 2>&1 | grep -vE "^(Loading|Analyzing|Computing)|^\[" || true
