@@ -1,0 +1,14 @@
+//! A type without `Drop` is linear: every value of it has to be used up.
+
+pub struct Ticket {
+    pub pages: u8,
+}
+
+/// Taking the ticket apart is what uses it up.
+#[total]
+pub fn redeem(ticket: Ticket) -> u8
+    ensures { result ≡ ticket.pages }
+{
+    let Ticket { pages } = ticket;
+    pages
+}

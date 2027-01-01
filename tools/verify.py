@@ -3,8 +3,8 @@
 
 The list below is the whole verification surface. A target passes only if it does what
 the list says: "proved" builds with proofs on, "unproved" and "compiled" build and prove
-nothing, "answers" is proved and then gives the replies in printshop/transcripts, "tested" passes its tests, "ran" runs, and "rejected" compiles and then fails its
-proof with the stated text. Results go to records/verified.json and build/*.log.
+nothing, "answers" is proved and then gives the replies in printshop/transcripts, "tested" passes its tests, "ran" runs, "rejected" compiles and then fails its
+proof with the stated text, and "refused" does not compile and says the stated text. Results go to records/verified.json and build/*.log.
 
 Usage: python3 tools/verify.py [--only SUBSTRING]
 """
@@ -28,6 +28,15 @@ def _targets():
                  "ch14/mixed", "ch16/frugal", "ch17/nested", "ch18/block"):
         name = f"examples/{path}"
         add(name, ".", "proved", ["build", f"//{name}:{path.split('/')[1]}"])
+    for path in ("ch02/caller", "ch07/fallible", "ch08/ticket", "ch13/recurse", "ch17/cancel", "ch20/lanes"):
+        name = f"examples/{path}"
+        add(name, ".", "proved", ["build", f"//{name}:{path.split('/')[1]}"])
+    for path, text in (("ch02/caller_weak", "goal debit-requires"), ("ch12/hostile", "goal returns"),
+                       ("ch13/recurse_broken", "goal print_all-smaller")):
+        name = f"examples/{path}"
+        add(name, ".", "rejected", ["build", f"//{name}:{path.split('/')[1]}"], text)
+    add("examples/ch08/ticket_broken", ".", "refused",
+        ["build", "//examples/ch08/ticket_broken:ticket_broken"], "a value that can't be dropped is lost here")
     add("examples/ch07/bounds_broken", ".", "rejected",
         ["build", "//examples/ch07/bounds_broken:bounds_broken"], "goal share-ends")
     add("examples/ch02/debit_broken", ".", "rejected",
@@ -115,6 +124,9 @@ def run(name):
             if got != script.with_suffix(".out").read_text(encoding="utf-8"):
                 return False, f"error: {script.name} was answered differently:\n{got}\n{log}"
         return True, log
+    if expected == "refused":   # it must not compile, and for the stated reason
+        code, log = bazel(workspace, command)
+        return code not in (0, 124) and text in log, log
     if expected != "rejected":
         code, log = bazel(workspace, command)
         return code == 0, log

@@ -1,0 +1,8 @@
+//! Recursion that is shown to end. `proofs/Invariants.antt` gives the number that gets smaller.
+
+#[total]
+pub fn print_all(pages: u8) -> u8
+    ensures { result ≡ 0 }
+{
+    if pages == 0 { 0 } else { print_all(pages - 1) }
+}
