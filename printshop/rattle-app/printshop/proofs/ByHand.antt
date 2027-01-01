@@ -36,7 +36,7 @@ from RattleSep.Statements.Accesses {𝓁} use releasing, reserving, storing
 from RattleSep.Statements.Copies {𝓁} use past_copies
 from RattleSep.Statements.Effects {𝓁} use addressing
 from RattleSep.Statements.Symbolic use directly
-from RattleAssertions.Assertion {𝓁} use Resources, emp
+from RattleAssertions.Assertion {𝓁} use Resources, emp, ◌∗◌
 from RattleContracts.Steps {𝓁, 𝓁} use leaving
 from RattleDescriptions.Rows {𝓁} use calls_rows, row_for_index
 from RattleDescriptions.Use {𝓁} use lower_rank
@@ -177,18 +177,15 @@ mod _ ⦃R : Resources⦄ ⦃S : Setting⦄ where
             }, tt)
           let to_read : CanCall B τ t (callee_at read S.declarations (record { T = T }))
               [ (raw_pointer_type, ptr p) ] (place T.name (scalar_model seven) p)
-              (λ v. mean (reading.post asked v)) (concrete_of T.name) =
+              (λ _. mean (room_at T.name p)) (concrete_of T.name) =
               by_contract reading
                 (the_callee G B read (record { T = T }) (has (calls_function read) refl) (tt, (for_ever, tt)))
                 asked refl (⊑_static, passed_on B t _ suits, calls_down B 1)
                 (only_starred (and_scalar G _ (ptr p) itself) λ _. asking_only B.wanted tt)
-                λ _ _. itself
+                λ v _. starred_part _ _ (λ _. _ ∗ mean (room_at T.name p)) v ⨾ second _
           _ ← calling_at directly to_read [ "byte" ] "post" refl itself
           past_copies refl
-          got ← obtain "post" itself
-          have [ "post" ] [ "answer", "observed" ] itself
-          same ← obtain "answer" itself
-          releasing "answer" "storage" refl (mono (second _) itself)
+          releasing "byte" "storage" refl itself
           ?
 
   pub s09_lowlevel-clear-by_hand : goals.s09_lowlevel-clear
