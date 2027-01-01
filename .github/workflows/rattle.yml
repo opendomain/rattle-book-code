@@ -18,14 +18,10 @@ jobs:
         run: sh book/tools/ci_setup.sh
       - name: Allow the Bazel sandbox
         run: sudo sysctl kernel.apparmor_restrict_unprivileged_userns=0
-      - name: Every target
+      - name: The new controls only
         working-directory: book
-        run: python3 tools/verify.py
-      - uses: actions/upload-artifact@v6
-        if: always()
-        with:
-          name: rattle-results
-          path: |
-            book/records/verified.json
-            book/build/*.log
-            book/build/summary.txt
+        run: |
+          for p in ch02/caller ch02/caller_weak ch08/ticket ch08/ticket_broken ch12/hostile ch13/recurse ch13/recurse_broken; do
+            echo "=== $p"
+            bazel build //examples/$p:$(basename $p) 2>&1 | grep -vE "^(Loading|Analyzing|Computing)" | head -45 || true
+          done

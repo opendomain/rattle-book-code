@@ -1,0 +1,7 @@
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+from Prim.Native.Nat use ℕ
+
+-- The size of a call: it must be smaller in each call that the body makes.
+abbrev pub print_all-size : ℕ → ℕ
+print_all-size pages = pages

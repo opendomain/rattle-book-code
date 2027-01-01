@@ -1,0 +1,8 @@
+//! Negative control: this MUST fail to verify. The call passes `pages` on unchanged.
+
+#[total]
+pub fn print_all(pages: u8) -> u8
+    ensures { result ≡ 0 }
+{
+    if pages == 0 { 0 } else { print_all(pages) }
+}

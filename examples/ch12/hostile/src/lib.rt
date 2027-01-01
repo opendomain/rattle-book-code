@@ -1,0 +1,9 @@
+//! Negative control: this MUST fail to verify. The body cheats, and the contract catches it.
+
+#[total]
+pub fn debit(available: u8, pages: u8) -> u8
+    requires { pages ≤ available }
+    ensures { result + pages ≡ available }
+{
+    0
+}

@@ -1,0 +1,19 @@
+//! A caller is proved from the callee's contract, not from its body.
+
+#[total]
+pub fn debit(available: u8, pages: u8) -> u8
+    requires { pages ≤ available }
+    ensures { result + pages ≡ available }
+{
+    available - pages
+}
+
+/// Two jobs in a row. Both calls must be allowed, and the total must add up.
+#[total]
+pub fn debit_both(available: u8, first: u8, second: u8) -> u8
+    requires { first + second ≤ available }
+    ensures { result + first + second ≡ available }
+{
+    let left = debit(available, first);
+    debit(left, second)
+}

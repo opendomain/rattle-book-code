@@ -1,0 +1,14 @@
+//! Negative control: this MUST NOT compile. The ticket goes out of scope without being used.
+
+pub struct Ticket {
+    pub pages: u8,
+}
+
+pub fn lose(ticket: Ticket, paid: bool) -> u8 {
+    if paid {
+        let Ticket { pages } = ticket;
+        pages
+    } else {
+        0
+    }
+}

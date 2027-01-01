@@ -1,0 +1,19 @@
+//! Negative control: this MUST fail to verify. `debit` still subtracts correctly, but its contract
+//! now promises less, and `debit_both` may use only what the contract says.
+
+#[total]
+pub fn debit(available: u8, pages: u8) -> u8
+    requires { pages ≤ available }
+    ensures { result ≤ available }
+{
+    available - pages
+}
+
+#[total]
+pub fn debit_both(available: u8, first: u8, second: u8) -> u8
+    requires { first + second ≤ available }
+    ensures { result + first + second ≡ available }
+{
+    let left = debit(available, first);
+    debit(left, second)
+}
