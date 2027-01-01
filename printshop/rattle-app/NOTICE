@@ -1,3 +1,10 @@
 examples/intro/normalize is adapted from the Rattle guide
 (https://github.com/anthropics/rattle), Copyright 2026 Anthropic PBC,
 Apache License 2.0 (LICENSE-APACHE).
+
+ByHand.antt and ByHandClear.antt, in the Rattle print shop's proofs/ folders, are adapted from
+Rattle's tests/programs/by_hand/slice and borrows, Copyright 2026 Anthropic PBC, under the
+Apache License 2.0. The names were changed.
+
+From the NOTICE file of Rattle:
+This product includes software developed at Anthropic PBC.
