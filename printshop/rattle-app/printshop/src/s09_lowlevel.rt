@@ -16,6 +16,16 @@ pub fn checked_byte(bytes: &[u8], index: usize) -> Option<u8> {
     bytes.get(index).copied()
 }
 
+/// Writes and reads through a raw pointer.
+pub fn write_then_read() -> u8 {
+    let mut byte = 0u8;
+    let p = &raw mut byte;
+    // SAFETY: `p` points to a live local that nothing else is using.
+    unsafe {
+        p.write(7);
+        p.read()
+    }
+}
 
 // == Axioms and their risk ==
 /// Here the caller's promise is a clause, so a false one is a failed proof rather than undefined behavior.
@@ -31,6 +41,12 @@ pub fn assume_small(n: u8) -> u8
 
 // == Separation logic ==
 // == Borrows ==
+pub fn clear(target: &mut u8)
+    ensures { target.new ≡ 0 }
+{
+    // SAFETY: the pointer comes from a live `&mut u8`, and nothing else can use it meanwhile.
+    unsafe { *(target as *mut u8) = 0 }
+}
 
 // == Generics ==
 pub fn pick<T: Drop>(a: T, _b: T) -> T {
@@ -81,5 +97,7 @@ pub fn parse_pages(bytes: &[u8]) -> Option<u8> {
 }
 
 pub fn run() {
+    let mut byte = 9u8;
+    clear(&mut byte);
     let _m = midpoint(slow_identity(2), 8);
 }

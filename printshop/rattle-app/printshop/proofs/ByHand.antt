@@ -123,3 +123,21 @@ mod _ ⦃R : Resources⦄ ⦃S : Setting⦄ where
               Written.plain_result G (Ty.int u8) _ found.0 λ _.
                 decoded_element number_of models index inside
                 ∙ ap (λ m. some (number_of m)) (sym found.1))
+
+  pub s09_lowlevel-write_then_read-by_hand : goals.s09_lowlevel-write_then_read
+  s09_lowlevel-write_then_read-by_hand G B g uses _ _ =
+      implementing_plain src.s09_lowlevel-write_then_read [] contracts.s09_lowlevel-write_then_read-contract none B g
+        (known_by G B.callees goals.s09_lowlevel-write_then_read-uses uses) refl refl
+        λ no_limit (a, _) τ t lasts suits. do
+          let instance unlimited = no_limit
+          let instance calm = entered B t suits
+          ?
+
+  pub s09_lowlevel-clear-by_hand : goals.s09_lowlevel-clear
+  s09_lowlevel-clear-by_hand G B g uses _ _ =
+      implementing_plain src.s09_lowlevel-clear [] contracts.s09_lowlevel-clear-contract none B g
+        (known_by G B.callees goals.s09_lowlevel-clear-uses uses) refl refl
+        λ no_limit (a, _) τ t lasts suits. do
+          let instance unlimited = no_limit
+          let instance calm = entered B t suits
+          ?
