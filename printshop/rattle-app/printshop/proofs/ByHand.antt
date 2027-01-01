@@ -185,7 +185,7 @@ mod _ ⦃R : Resources⦄ ⦃S : Setting⦄ where
                 λ v _. starred_part _ _ (λ _. _ ∗ mean (room_at T.name p)) v ⨾ second _
           _ ← calling_at directly to_read [ "byte" ] "post" refl itself
           past_copies refl
-          releasing "byte" "storage" refl itself
+          releasing "post" "storage" refl itself
           ?
 
   pub s09_lowlevel-clear-by_hand : goals.s09_lowlevel-clear
