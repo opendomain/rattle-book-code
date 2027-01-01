@@ -4,6 +4,7 @@ use crate::s01_pages::midpoint;
 ghost { from native.List use get_elem? };
 
 // == Raw pointers ==
+#[total]
 pub unsafe fn byte_at(bytes: &[u8], index: usize) -> u8
     requires { index < length bytes.now }
     ensures { get_elem? bytes.now index ≡ Some result }
@@ -16,7 +17,10 @@ pub fn checked_byte(bytes: &[u8], index: usize) -> Option<u8> {
 }
 
 /// Writes and reads through a raw pointer.
-pub fn write_then_read() -> u8 {
+#[total]
+pub fn write_then_read() -> u8
+    ensures { ⊤ }
+{
     let mut byte = 0u8;
     let p = &raw mut byte;
     // SAFETY: `p` points to a live local that nothing else is using.
@@ -40,6 +44,7 @@ pub fn assume_small(n: u8) -> u8
 
 // == Separation logic ==
 // == Borrows ==
+#[total]
 pub fn clear(target: &mut u8)
     ensures { target.new ≡ 0 }
 {
