@@ -1,4 +1,6 @@
-/bazel-*
-/MODULE.bazel.lock
+bazel-*
+MODULE.bazel.lock
+/build/
+/printshop/rattle
 **/target/
 __pycache__/

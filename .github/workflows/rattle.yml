@@ -1,0 +1,31 @@
+# Builds, tests and proves every Rattle target with the pinned compiler.
+name: rattle
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: book
+      - name: Fetch the pinned Rattle source and compiler
+        run: sh book/tools/ci_setup.sh
+      - name: Allow the Bazel sandbox
+        run: sudo sysctl kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Every target
+        working-directory: book
+        run: python3 tools/verify.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rattle-results
+          path: |
+            book/records/verified.json
+            book/build/*.log
+            book/build/summary.txt
