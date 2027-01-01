@@ -1,6 +1,6 @@
 # Proven Code: example code
 
-The example code for the book *Proven Code: Learning Rattle and Formal Verification*.
+The example code for the book *Proven Code: Formal Verification with Rattle*.
 
 ## What is here
 
