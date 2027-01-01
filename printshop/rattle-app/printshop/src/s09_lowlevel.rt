@@ -4,6 +4,13 @@ use crate::s01_pages::midpoint;
 ghost { from native.List use get_elem? };
 
 // == Raw pointers ==
+pub unsafe fn byte_at(bytes: &[u8], index: usize) -> u8
+    requires { index < length bytes.now }
+    ensures { get_elem? bytes.now index ≡ Some result }
+{
+    // SAFETY: the `requires` clause keeps `index` inside the slice.
+    unsafe { *bytes.as_ptr().add(index) }
+}
 pub fn checked_byte(bytes: &[u8], index: usize) -> Option<u8> {
     bytes.get(index).copied()
 }
