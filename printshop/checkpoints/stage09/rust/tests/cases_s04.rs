@@ -15,13 +15,24 @@ fn shared_cases() {
         let words: Vec<&str> = line.split_whitespace().collect();
         match words.as_slice() {
             [] | ["#", ..] => continue,
-            ["reserve", credit, pages, want, available, reserved] => {
+            ["hold", credit, pages, want, available, reserved] => {
                 let mut ledger = Ledger::new(n(credit));
-                let got = match ledger.reserve(n(pages)) {
-                    Ok(()) => "ok".to_string(),
-                    Err(why) => format!("{why:?}"),
+                assert_eq!(ledger.hold(1, n(pages)), *want == "yes", "{line}");
+                assert_eq!(ledger.model(), (n(available), n(reserved)), "{line}")
+            }
+            ["settled_then_cancel", credit, pages, available, reserved] => {
+                let mut ledger = Ledger::new(n(credit));
+                assert!(
+                    ledger.hold(1, n(pages)) && ledger.hold(2, n(pages)),
+                    "{line}"
+                );
+                assert!(ledger.settle_job(1), "{line}");
+                let mut job = Held {
+                    id: 1,
+                    pages: n(pages),
+                    cancelled: false,
                 };
-                assert_eq!(got, *want, "{line}");
+                assert!(!cancel(&mut ledger, &mut job), "{line}");
                 assert_eq!(ledger.model(), (n(available), n(reserved)), "{line}")
             }
             ["cancel_twice", credit, pages, available, reserved] => {

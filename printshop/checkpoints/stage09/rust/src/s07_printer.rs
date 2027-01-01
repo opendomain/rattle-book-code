@@ -30,15 +30,21 @@ pub fn still_held(reply: Reply, held: u8) -> u8 {
     }
 }
 
-/// Charge on success, give back on refusal, keep holding when unknown.
-pub fn print_reserved(p: &mut impl Printer, ledger: &mut Ledger, pages: u8) -> Reply {
+/// Send a held job to the printer: charge on success, give back on refusal,
+/// keep holding when unknown. A job that is not pending is never sent.
+pub fn print_reserved(p: &mut impl Printer, ledger: &mut Ledger, id: u64) -> Option<Reply> {
+    let pages = ledger.held_pages(id)?;
     let reply = p.print(pages);
     match reply {
-        Reply::Done => ledger.settle(pages),
-        Reply::Refused => ledger.release(pages),
+        Reply::Done => {
+            ledger.settle_job(id);
+        }
+        Reply::Refused => {
+            ledger.release_job(id);
+        }
         Reply::TimedOut => {}
     }
-    reply
+    Some(reply)
 }
 
 // == IO contracts ==
@@ -61,8 +67,9 @@ pub fn run() {
         reply: Reply::TimedOut,
     };
     let mut ledger = Ledger::new(10);
-    if ledger.reserve(4).is_ok() {
-        let reply = print_reserved(&mut printer, &mut ledger, 4);
+    if ledger.hold(1, 4)
+        && let Some(reply) = print_reserved(&mut printer, &mut ledger, 1)
+    {
         let _held = still_held(reply, 4);
     }
     announce();
@@ -73,6 +80,36 @@ mod tests {
     use super::*;
 
     #[test]
+    fn a_finished_job_is_not_printed_again() {
+        let mut ledger = Ledger::new(10);
+        assert!(ledger.hold(1, 4));
+        let mut printer = Fake { reply: Reply::Done };
+        assert_eq!(
+            print_reserved(&mut printer, &mut ledger, 1),
+            Some(Reply::Done)
+        );
+        assert_eq!(print_reserved(&mut printer, &mut ledger, 1), None);
+        assert_eq!(ledger.model(), (6, 0));
+    }
+
+    #[test]
+    fn a_timeout_is_settled_later_by_id() {
+        let mut ledger = Ledger::new(10);
+        assert!(ledger.hold(1, 4) && ledger.hold(2, 3));
+        print_reserved(
+            &mut Fake {
+                reply: Reply::TimedOut,
+            },
+            &mut ledger,
+            1,
+        );
+        assert_eq!(ledger.model(), (3, 7));
+        assert!(ledger.release_job(1));
+        assert!(!ledger.settle_job(1));
+        assert_eq!(ledger.model(), (7, 3));
+    }
+
+    #[test]
     fn three_replies() {
         for (reply, expect) in [
             (Reply::Done, (6, 0)),
@@ -80,8 +117,8 @@ mod tests {
             (Reply::TimedOut, (6, 4)),
         ] {
             let mut ledger = Ledger::new(10);
-            ledger.reserve(4).unwrap();
-            print_reserved(&mut Fake { reply }, &mut ledger, 4);
+            assert!(ledger.hold(1, 4));
+            print_reserved(&mut Fake { reply }, &mut ledger, 1);
             assert_eq!(ledger.model(), expect);
         }
     }

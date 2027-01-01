@@ -84,9 +84,9 @@ pub fn count_up(max: u8) -> u8 {
 }
 
 // == Termination measures ==
-pub fn reserve_with_retries(ledger: &mut Ledger, pages: u8, tries: u8) -> bool {
+pub fn reserve_with_retries(ledger: &mut Ledger, id: u64, pages: u8, tries: u8) -> bool {
     for _ in 0..tries {
-        if ledger.reserve(pages).is_ok() {
+        if ledger.hold(id, pages) {
             return true;
         }
     }

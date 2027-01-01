@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""Build, test and run every Rattle target with the pinned compiler, on x86-64 Linux.
+
+The list below is the whole verification surface. A target passes only if it does what
+the list says: "proved" builds with proofs on, "unproved" and "compiled" build and prove
+nothing, "tested" passes its tests, "ran" runs, and "rejected" compiles and then fails its
+proof with the stated text. Results go to records/verified.json and build/*.log.
+
+Usage: python3 tools/verify.py [--only SUBSTRING]
+"""
+import datetime, hashlib, json, os, pathlib, re, subprocess, sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+# SHA-256 of rattle/build/rattle made from RATTLE_COMMIT (records/rattle-run-results.md).
+COMPILER_SHA = "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0"
+APP = "printshop/rattle-app"
+
+def _targets():
+    t = {}
+    def add(name, workspace, expected, command, text=None):
+        t[name] = (workspace, expected, text, command)
+    for path in ("intro/midpoint", "intro/normalize", "ch02/debit", "ch09/append", "ch13/prefix",
+                 "ch17/move_pages", "ch20/running", "ch14/totals", "ch14/report"):
+        name = f"examples/{path}"
+        add(name, ".", "proved", ["build", f"//{name}:{path.split('/')[1]}"])
+    add("examples/ch02/debit_broken", ".", "rejected",
+        ["build", "//examples/ch02/debit_broken:debit_broken"], "args.pages ≤ args.available")
+
+    add(f"{APP}/printshop:code", APP, "compiled", ["build", "--output_groups=code", "//printshop:printshop"])
+    add(f"{APP}/printshop", APP, "proved", ["build", "//printshop:printshop"])
+    add(f"{APP}/printshop:test", APP, "tested", ["test", "--test_output=errors", "//printshop:printshop_test"])
+    add(f"{APP}/printshop:run", APP, "ran", ["run", "//printshop:printshop"])
+    add(f"{APP}/printshop:o3", APP, "proved", ["build", "//printshop:printshop.o3"])
+    add(f"{APP}/dialect", APP, "proved", ["build", "//dialect:dialect"])
+    add(f"{APP}/ffi", APP, "unproved", ["build", "//ffi:ffi"])
+    # The expected texts of the three controls still need comparing with real output.
+    for control, text in (("debit", "available - pages"), ("shortcut", "receipt"), ("lazy", "accepted")):
+        add(f"{APP}/broken/{control}", APP, "rejected", ["build", f"//broken/{control}:{control}"], text)
+    for stage in sorted((ROOT / "printshop/checkpoints").glob("stage*/rattle-app")):
+        workspace = stage.relative_to(ROOT).as_posix()
+        add(f"{workspace}/printshop", workspace, "proved", ["build", "//printshop:printshop"])
+    return t
+
+TARGETS = _targets()
+
+def package_dir(name):
+    return ROOT / name.split(":")[0]
+
+def crate_hash(name):
+    """Hash everything a result depends on: compiler, toolchain files, sources and local dependencies."""
+    workspace = ROOT / TARGETS[name][0]
+    h = hashlib.sha256((ROOT / "RATTLE_COMMIT").read_bytes().strip() + COMPILER_SHA.encode())
+    h.update(" ".join(TARGETS[name][3]).encode())
+    todo, seen = [package_dir(name)], set()
+    files = [workspace / f for f in ("MODULE.bazel", ".bazelrc", ".bazelversion")]
+    while todo:
+        package = todo.pop()
+        if package in seen:
+            continue
+        seen.add(package)
+        files += sorted(f for f in package.rglob("*") if f.is_file())
+        build = package / "BUILD.bazel"
+        if build.exists():
+            todo += [workspace / dep for dep in re.findall(r'"//([^":]+)', build.read_text(encoding="utf-8"))
+                     if (workspace / dep).is_dir()]
+    for f in files:
+        if f.is_file():
+            h.update(f.relative_to(ROOT).as_posix().encode())
+            h.update(f.read_bytes().replace(b"\r\n", b"\n"))
+    return h.hexdigest()
+
+def bazel(workspace, command):
+    try:
+        done = subprocess.run(["bazel", command[0], *command[1:]], cwd=ROOT / workspace,
+                              capture_output=True, text=True, errors="replace", timeout=5400)
+    except subprocess.TimeoutExpired:
+        return 124, "TIMEOUT"
+    return done.returncode, done.stdout + done.stderr
+
+def check_toolchain():
+    pinned = (ROOT / "RATTLE_COMMIT").read_text().strip()
+    for workspace in sorted({v[0] for v in TARGETS.values()}):
+        module = (ROOT / workspace / "MODULE.bazel").read_text(encoding="utf-8")
+        rattle = (ROOT / workspace / re.search(r'path = "([^"]+)"', module)[1]).resolve()
+        head = subprocess.run(["git", "-C", str(rattle.parent), "rev-parse", "HEAD"],
+                              capture_output=True, text=True).stdout.strip()
+        if head != pinned:
+            sys.exit(f"{rattle.parent} is at '{head}', but the book pins {pinned}")
+        compiler = rattle / "build/rattle"
+        if not compiler.is_file() or hashlib.sha256(compiler.read_bytes()).hexdigest() != COMPILER_SHA:
+            sys.exit(f"{compiler} is not the pinned compiler")
+
+def run(name):
+    """Return (passed, log)."""
+    workspace, expected, text, command = TARGETS[name]
+    if expected != "rejected":
+        code, log = bazel(workspace, command)
+        return code == 0, log
+    # A control counts only if its code compiles and the proof then fails for the stated reason.
+    code, log = bazel(workspace, ["build", "--output_groups=code", command[1]])
+    if code:
+        return False, "the code does not compile, so it tests nothing\n" + log
+    code, log = bazel(workspace, command)
+    return code not in (0, 124) and text in log, log
+
+def first_errors(log, limit=30):
+    lines = log.split("\n")
+    for i, line in enumerate(lines):
+        if re.search(r"^(error|ERROR|STOP)|panicked|TIMEOUT|: error", line):
+            return "\n".join(lines[i:i + limit])
+    return "\n".join(lines[-limit:])
+
+def main(argv):
+    only = argv[argv.index("--only") + 1] if "--only" in argv else ""
+    check_toolchain()
+    (ROOT / "build").mkdir(exist_ok=True)
+    (ROOT / "records").mkdir(exist_ok=True)
+    store = ROOT / "records/verified.json"
+    records = json.loads(store.read_text(encoding="utf-8")) if store.exists() else {}
+    records = {k: v for k, v in records.items() if k in TARGETS}
+    summary, failed = [], []
+    for name in (n for n in TARGETS if only in n):
+        passed, log = run(name)
+        path = ROOT / "build" / (re.sub(r"[/:]", "_", name) + ".log")
+        path.write_text(log, encoding="utf-8")
+        expected = TARGETS[name][1]
+        records.pop(name, None)
+        if passed:
+            records[name] = {"hash": crate_hash(name), "result": expected,
+                             "date": datetime.date.today().isoformat(), "compiler": COMPILER_SHA,
+                             "run": os.environ.get("GITHUB_RUN_ID", "local")}
+        else:
+            failed.append(name)
+        line = f"{'PASS' if passed else 'FAIL'}  {name}  (expected: {expected})"
+        summary.append(line)
+        print(line, flush=True)
+        if not passed:
+            print(first_errors(log), flush=True)
+        store.write_text(json.dumps(records, indent=2) + "\n", encoding="utf-8")
+    summary.append(f"{len(summary) - len(failed)} passed, {len(failed)} failed")
+    print("\n".join(summary))
+    (ROOT / "build/summary.txt").write_text("\n".join(summary) + "\n", encoding="utf-8")
+    return 1 if failed else 0
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

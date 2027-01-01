@@ -132,10 +132,10 @@ pub fn weak_spec(before: u8, after: u8) -> bool {
     after <= before
 }
 
-pub fn reserve_with_retries(ledger: &mut Ledger, pages: u8, tries: u8) -> bool {
+pub fn reserve_with_retries(ledger: &mut Ledger, id: u64, pages: u8, tries: u8) -> bool {
     let mut i = 0;
     while i < tries {
-        if ledger.reserve(pages).is_ok() {
+        if ledger.hold(id, pages) {
             return true;
         }
         i += 1;

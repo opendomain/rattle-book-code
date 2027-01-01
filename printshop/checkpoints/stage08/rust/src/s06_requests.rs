@@ -1,5 +1,5 @@
 //! Stage 6: requests can arrive twice. Uses the stage 4 ledger.
-use crate::s02_jobs::{Refusal, admit};
+use crate::s02_jobs::admit;
 use crate::s04_ledger::Ledger;
 use std::collections::HashMap;
 
@@ -50,10 +50,10 @@ impl Shop {
             return replay(first_pages, ok, pages);
         }
         // The stage 2 rules come first: no empty jobs, none above MAX_JOB.
-        let result: Result<(), Refusal> =
-            admit(self.ledger.model().0, pages).and_then(|_| self.ledger.reserve(pages));
-        self.seen.insert(id, (pages, result.is_ok()));
-        answer(result.is_ok())
+        // The ledger holds the pages under the request's own id.
+        let accepted = admit(self.ledger.model().0, pages).is_ok() && self.ledger.hold(id.0, pages);
+        self.seen.insert(id, (pages, accepted));
+        answer(accepted)
     }
 }
 

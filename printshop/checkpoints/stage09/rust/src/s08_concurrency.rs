@@ -7,6 +7,8 @@ use std::sync::{Arc, Mutex};
 use std::task::{Context, Poll, Waker};
 
 // == Threads and locks ==
+/// Uses the ids `0..threads`, so a second batch on the same shop is a retry of the
+/// first: it gets the same answers back and reserves nothing more.
 pub fn submit_from_threads(shop: Arc<Mutex<Shop>>, threads: u64) -> u64 {
     let workers: Vec<_> = (0..threads)
         .map(|n| {
@@ -121,6 +123,14 @@ pub fn run() {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_repeated_batch_reserves_nothing_more() {
+        let shop = Arc::new(Mutex::new(Shop::new(20)));
+        assert_eq!(submit_from_threads(Arc::clone(&shop), 5), 5);
+        assert_eq!(submit_from_threads(Arc::clone(&shop), 5), 5);
+        assert_eq!(shop.lock().unwrap().ledger.model(), (15, 5));
+    }
 
     #[test]
     fn ten_threads_five_pages() {

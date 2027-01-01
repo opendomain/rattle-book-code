@@ -123,25 +123,25 @@ fn s02_admit_6() {
 }
 
 #[test]
-fn s04_reserve_1() {
+fn s04_hold_1() {
     let mut ledger = Ledger::new(10);
-    assert!(matches!(ledger.reserve(4), Ok(())));
+    assert!(ledger.hold(1, 4));
     assert!(ledger.available == 6);
     assert!(ledger.reserved == 4);
 }
 
 #[test]
-fn s04_reserve_2() {
+fn s04_hold_2() {
     let mut ledger = Ledger::new(4);
-    assert!(matches!(ledger.reserve(4), Ok(())));
+    assert!(ledger.hold(1, 4));
     assert!(ledger.available == 0);
     assert!(ledger.reserved == 4);
 }
 
 #[test]
-fn s04_reserve_3() {
+fn s04_hold_3() {
     let mut ledger = Ledger::new(3);
-    assert!(matches!(ledger.reserve(4), Err(Refusal::NoCredit)));
+    assert!(!ledger.hold(1, 4));
     assert!(ledger.available == 3);
     assert!(ledger.reserved == 0);
 }
@@ -166,6 +166,18 @@ fn s04_cancel_twice_5() {
     assert!(!cancel(&mut ledger, &mut job));
     assert!(ledger.available == 4);
     assert!(ledger.reserved == 0);
+}
+
+#[test]
+fn s04_settled_then_cancel_6() {
+    let mut ledger = Ledger::new(10);
+    assert!(ledger.hold(1, 4));
+    assert!(ledger.hold(2, 4));
+    assert!(ledger.settle_job(1));
+    let mut job = Held { id: 1, pages: 4, cancelled: false };
+    assert!(!cancel(&mut ledger, &mut job));
+    assert!(ledger.available == 2);
+    assert!(ledger.reserved == 4);
 }
 
 #[test]
