@@ -11,7 +11,7 @@ Usage: python3 tools/verify.py [--only SUBSTRING] [--any-compiler]
 --any-compiler accepts a compiler of your own built from RATTLE_COMMIT. Its results go to
 build/verified-local.json, so they never replace the pinned compiler's records.
 """
-import datetime, hashlib, json, os, pathlib, re, subprocess, sys
+import datetime, hashlib, json, os, pathlib, re, shutil, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # SHA-256 of rattle/build/rattle made from RATTLE_COMMIT (records/rattle-run-results.md).
@@ -158,12 +158,13 @@ def main(argv):
     store = ROOT / ("build/verified-local.json" if any_compiler else "records/verified.json")
     records = json.loads(store.read_text(encoding="utf-8")) if store.exists() else {}
     records = {k: v for k, v in records.items() if k in TARGETS}
-    summary, failed = [], []
+    summary, failed, previous = [], [], None
     for name in (n for n in TARGETS if only in n):
+        # Each workspace has its own build cache, and keeping them all fills a CI runner's disk.
+        if previous not in (None, TARGETS[name][0]):
+            subprocess.run(["bazel", "clean", "--expunge"], cwd=ROOT / previous, capture_output=True)
+        previous = TARGETS[name][0]
         passed, log = run(name)
-        if name.startswith("printshop/checkpoints/"):
-            # Each stage has its own build cache; keeping all ten fills a CI runner's disk.
-            subprocess.run(["bazel", "clean", "--expunge"], cwd=ROOT / TARGETS[name][0], capture_output=True)
         path = ROOT / "build" / (re.sub(r"[/:]", "_", name) + ".log")
         path.write_text(log, encoding="utf-8")
         expected = TARGETS[name][1]
@@ -177,6 +178,7 @@ def main(argv):
         line = f"{'PASS' if passed else 'FAIL'}  {name}  (expected: {expected})"
         summary.append(line)
         print(line, flush=True)
+        print(f"      disk free: {shutil.disk_usage(ROOT).free >> 30} GB", flush=True)
         if not passed:
             print(first_errors(log), flush=True)
         store.write_text(json.dumps(records, indent=2) + "\n", encoding="utf-8")
