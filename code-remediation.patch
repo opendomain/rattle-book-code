@@ -1,0 +1,2960 @@
+diff --git a/examples/README.md b/examples/README.md
+index e597478..31eeee2 100644
+--- a/examples/README.md
++++ b/examples/README.md
+@@ -17,7 +17,7 @@ bazel build //examples/ch02/debit_broken:debit_broken
+ ```
+ 
+ **Full check, Rattle:** `python3 tools/verify.py` builds, tests and proves every Rattle target.
+-It stops with failures while the print shop's proofs are incomplete.
++It exits nonzero if any observed outcome differs from its expected role.
+ 
+ ## Introduction: Why Rattle
+ 
+@@ -47,7 +47,7 @@ It stops with failures while the print shop's proofs are incomplete.
+ 
+ ## Chapter 2: A promise at the call site
+ 
+-Print shop starting point: `cd printshop/checkpoints/stage01/rust && cargo test && cargo run`
++Print shop starting point: `cd printshop/checkpoints/stage01/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage01/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
+ 
+ | Path | Command | What should happen |
+ | --- | --- | --- |
+@@ -63,7 +63,7 @@ Print shop starting point: `cd printshop/checkpoints/stage01/rust && cargo test
+ 
+ ## Chapter 3: The first checked build
+ 
+-Print shop starting point: `cd printshop/checkpoints/stage01/rust && cargo test && cargo run`
++Print shop starting point: `cd printshop/checkpoints/stage01/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage01/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
+ 
+ | Path | Command | What should happen |
+ | --- | --- | --- |
+@@ -76,7 +76,7 @@ Print shop starting point: `cd printshop/checkpoints/stage01/rust && cargo test
+ 
+ ## Chapter 4: Reading a proof goal
+ 
+-Print shop starting point: `cd printshop/checkpoints/stage01/rust && cargo test && cargo run`
++Print shop starting point: `cd printshop/checkpoints/stage01/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage01/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
+ 
+ | Path | Command | What should happen |
+ | --- | --- | --- |
+@@ -94,7 +94,7 @@ Print shop starting point: `cd printshop/checkpoints/stage01/rust && cargo test
+ 
+ ## Chapter 5: The Rust you need
+ 
+-Print shop starting point: `cd printshop/checkpoints/stage01/rust && cargo test && cargo run`
++Print shop starting point: `cd printshop/checkpoints/stage01/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage01/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
+ 
+ | Path | Command | What should happen |
+ | --- | --- | --- |
+@@ -127,7 +127,7 @@ Print shop starting point: `cd printshop/checkpoints/stage01/rust && cargo test
+ 
+ ## Chapter 6: Admission is a decision
+ 
+-Print shop starting point: `cd printshop/checkpoints/stage02/rust && cargo test && cargo run`
++Print shop starting point: `cd printshop/checkpoints/stage02/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage02/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
+ 
+ | Path | Command | What should happen |
+ | --- | --- | --- |
+@@ -146,7 +146,7 @@ Print shop starting point: `cd printshop/checkpoints/stage02/rust && cargo test
+ 
+ ## Chapter 7: When jobs fail
+ 
+-Print shop starting point: `cd printshop/checkpoints/stage02/rust && cargo test && cargo run`
++Print shop starting point: `cd printshop/checkpoints/stage02/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage02/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
+ 
+ | Path | Command | What should happen |
+ | --- | --- | --- |
+@@ -175,7 +175,7 @@ Print shop starting point: `cd printshop/checkpoints/stage02/rust && cargo test
+ 
+ ## Chapter 8: Who owns a job?
+ 
+-Print shop starting point: `cd printshop/checkpoints/stage02/rust && cargo test && cargo run`
++Print shop starting point: `cd printshop/checkpoints/stage02/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage02/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
+ 
+ | Path | Command | What should happen |
+ | --- | --- | --- |
+@@ -205,7 +205,7 @@ Print shop starting point: `cd printshop/checkpoints/stage02/rust && cargo test
+ 
+ ## Chapter 9: Just enough AnTT
+ 
+-Print shop starting point: `cd printshop/checkpoints/stage03/rust && cargo test && cargo run`
++Print shop starting point: `cd printshop/checkpoints/stage03/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage03/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
+ 
+ | Path | Command | What should happen |
+ | --- | --- | --- |
+@@ -221,7 +221,7 @@ Print shop starting point: `cd printshop/checkpoints/stage03/rust && cargo test
+ 
+ ## Chapter 10: Reserving pages
+ 
+-Print shop starting point: `cd printshop/checkpoints/stage03/rust && cargo test && cargo run`
++Print shop starting point: `cd printshop/checkpoints/stage03/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage03/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
+ 
+ | Path | Command | What should happen |
+ | --- | --- | --- |
+@@ -234,7 +234,7 @@ Print shop starting point: `cd printshop/checkpoints/stage03/rust && cargo test
+ 
+ ## Chapter 11: Cancel once
+ 
+-Print shop starting point: `cd printshop/checkpoints/stage04/rust && cargo test && cargo run`
++Print shop starting point: `cd printshop/checkpoints/stage04/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage04/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
+ 
+ | Path | Command | What should happen |
+ | --- | --- | --- |
+@@ -245,7 +245,7 @@ Print shop starting point: `cd printshop/checkpoints/stage04/rust && cargo test
+ 
+ ## Chapter 12: Designing contracts people can trust
+ 
+-Print shop starting point: `cd printshop/checkpoints/stage04/rust && cargo test && cargo run`
++Print shop starting point: `cd printshop/checkpoints/stage04/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage04/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
+ 
+ | Path | Command | What should happen |
+ | --- | --- | --- |
+@@ -259,7 +259,7 @@ Print shop starting point: `cd printshop/checkpoints/stage04/rust && cargo test
+ 
+ ## Chapter 13: Walking the queue
+ 
+-Print shop starting point: `cd printshop/checkpoints/stage05/rust && cargo test && cargo run`
++Print shop starting point: `cd printshop/checkpoints/stage05/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage05/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
+ 
+ | Path | Command | What should happen |
+ | --- | --- | --- |
+@@ -274,7 +274,7 @@ Print shop starting point: `cd printshop/checkpoints/stage05/rust && cargo test
+ 
+ ## Chapter 14: Crates and reusable proofs
+ 
+-Print shop starting point: `cd printshop/checkpoints/stage05/rust && cargo test && cargo run`
++Print shop starting point: `cd printshop/checkpoints/stage05/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage05/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
+ 
+ | Path | Command | What should happen |
+ | --- | --- | --- |
+@@ -290,7 +290,7 @@ Print shop starting point: `cd printshop/checkpoints/stage05/rust && cargo test
+ 
+ ## Chapter 15: The retry problem
+ 
+-Print shop starting point: `cd printshop/checkpoints/stage05/rust && cargo test && cargo run`
++Print shop starting point: `cd printshop/checkpoints/stage05/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage05/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
+ 
+ | Path | Command | What should happen |
+ | --- | --- | --- |
+@@ -301,7 +301,7 @@ Print shop starting point: `cd printshop/checkpoints/stage05/rust && cargo test
+ 
+ ## Chapter 16: The printer goes offline
+ 
+-Print shop starting point: `cd printshop/checkpoints/stage06/rust && cargo test && cargo run`
++Print shop starting point: `cd printshop/checkpoints/stage06/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage06/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
+ 
+ | Path | Command | What should happen |
+ | --- | --- | --- |
+@@ -316,7 +316,7 @@ Print shop starting point: `cd printshop/checkpoints/stage06/rust && cargo test
+ 
+ ## Chapter 17: Threads and async
+ 
+-Print shop starting point: `cd printshop/checkpoints/stage07/rust && cargo test && cargo run`
++Print shop starting point: `cd printshop/checkpoints/stage07/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage07/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
+ 
+ | Path | Command | What should happen |
+ | --- | --- | --- |
+@@ -335,7 +335,7 @@ Print shop starting point: `cd printshop/checkpoints/stage07/rust && cargo test
+ 
+ ## Chapter 18: Unsafe code and foreign calls
+ 
+-Print shop starting point: `cd printshop/checkpoints/stage08/rust && cargo test && cargo run`
++Print shop starting point: `cd printshop/checkpoints/stage08/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage08/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
+ 
+ | Path | Command | What should happen |
+ | --- | --- | --- |
+@@ -346,7 +346,7 @@ Print shop starting point: `cd printshop/checkpoints/stage08/rust && cargo test
+ 
+ ## Chapter 19: Proving by hand
+ 
+-Print shop starting point: `cd printshop/checkpoints/stage09/rust && cargo test && cargo run`
++Print shop starting point: `cd printshop/checkpoints/stage09/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage09/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
+ 
+ | Path | Command | What should happen |
+ | --- | --- | --- |
+@@ -358,7 +358,7 @@ Print shop starting point: `cd printshop/checkpoints/stage09/rust && cargo test
+ 
+ ## Chapter 20: Performance
+ 
+-Print shop starting point: `cd printshop/checkpoints/stage09/rust && cargo test && cargo run`
++Print shop starting point: `cd printshop/checkpoints/stage09/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage09/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
+ 
+ | Path | Command | What should happen |
+ | --- | --- | --- |
+@@ -371,7 +371,7 @@ Print shop starting point: `cd printshop/checkpoints/stage09/rust && cargo test
+ 
+ ## Chapter 21: Tests alongside proofs
+ 
+-Print shop starting point: `cd printshop/checkpoints/stage09/rust && cargo test && cargo run`
++Print shop starting point: `cd printshop/checkpoints/stage09/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage09/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
+ 
+ | Path | Command | What should happen |
+ | --- | --- | --- |
+@@ -383,7 +383,7 @@ Print shop starting point: `cd printshop/checkpoints/stage09/rust && cargo test
+ 
+ ## Chapter 22: Shipping the evidence
+ 
+-Print shop starting point: `cd printshop/checkpoints/stage09/rust && cargo test && cargo run`
++Print shop starting point: `cd printshop/checkpoints/stage09/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage09/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
+ 
+ | Path | Command | What should happen |
+ | --- | --- | --- |
+@@ -395,7 +395,7 @@ Print shop starting point: `cd printshop/checkpoints/stage09/rust && cargo test
+ 
+ ## Chapter 23: Working with AI assistants
+ 
+-Print shop starting point: `cd printshop/checkpoints/stage10/rust && cargo test && cargo run`
++Print shop starting point: `cd printshop/checkpoints/stage10/rust && cargo test && cargo run` and `cd printshop/checkpoints/stage10/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
+ 
+ | Path | Command | What should happen |
+ | --- | --- | --- |
+diff --git a/printshop/checkpoints/README.md b/printshop/checkpoints/README.md
+index 28525fb..ecb723c 100644
+--- a/printshop/checkpoints/README.md
++++ b/printshop/checkpoints/README.md
+@@ -3,6 +3,6 @@
+ `stageNN` holds both applications as they stand at the end of stage N. Start a stage from the folder before it, and compare your result with its own folder.
+ 
+ - Rust: `cd stageNN/rust && cargo test && cargo run`
+-- Rattle (not compiled or run): run `../../rattle-app/scripts/setup.sh` once, then `cd stageNN/rattle-app && bazel build //printshop:printshop`
++- Rattle (run the verifier for current evidence): run `../../rattle-app/scripts/setup.sh` once, then `cd stageNN/rattle-app && bazel test //printshop:printshop_test && bazel run //printshop:printshop`
+ 
+ These folders are generated from the finished applications. They show the final form of each stage's code, not the drafts along the way.
+diff --git a/printshop/checkpoints/stage04/rattle-app/printshop/src/s04_ledger.rt b/printshop/checkpoints/stage04/rattle-app/printshop/src/s04_ledger.rt
+index b8953c0..e91b99c 100644
+--- a/printshop/checkpoints/stage04/rattle-app/printshop/src/s04_ledger.rt
++++ b/printshop/checkpoints/stage04/rattle-app/printshop/src/s04_ledger.rt
+@@ -3,10 +3,11 @@ use std::marker::Model;
+ use crate::s01_pages::debit;
+ use crate::s02_jobs::Refusal;
+ 
+-/// Where a job's reservation stands. Every stage but `Pending` is final.
++/// Where a job's reservation stands. Pending and Unknown are active; the other stages are final.
+ #[derive(Drop, Clone, Copy, PartialEq, Eq)]
+ pub enum Stage {
+     Pending,
++    Unknown,
+     Settled,
+     Released,
+     Cancelled,
+@@ -21,12 +22,13 @@ pub struct Ledger {
+     pub reserved: u8,
+     pub holds: Vec<(u64, u8)>, // what each job id reserved
+     pub closed: Vec<(u64, Stage)>, // how each finished job ended
++    sent: Vec<u64>, // attempted transmission, outcome may be unknown
+     ghost bounded: { available + reserved < 256 },
+ }
+ 
+ impl Ledger {
+     pub fn new(credit: u8) -> Ledger {
+-        Ledger { available: credit, reserved: 0, holds: Vec::new(), closed: Vec::new() }
++        Ledger { available: credit, reserved: 0, holds: Vec::new(), closed: Vec::new(), sent: Vec::new() }
+     }
+ 
+     pub fn total(&self) -> u8 {
+@@ -85,6 +87,28 @@ impl Ledger {
+         true
+     }
+ 
++    /// A transmission was attempted and there is still a hold.
++    pub fn is_unknown(&self, id: u64) -> bool {
++        let mut sent = false;
++        for &seen in self.sent.iter() {
++            if seen == id {
++                sent = true;
++            }
++        }
++        sent && self.held_pages(id).is_some()
++    }
++
++    /// Record an attempt before device I/O, without changing the two balances.
++    pub fn begin_print(&mut self, id: u64) -> bool
++        ensures kept { (self.new.available ≡ self.old.available) × (self.new.reserved ≡ self.old.reserved) }
++    {
++        if self.is_unknown(id) || self.held_pages(id).is_none() {
++            return false;
++        }
++        self.sent.push(id);
++        true
++    }
++
+     /// The pages a job still holds. A finished job holds none.
+     pub fn held_pages(&self, id: u64) -> Option<u8> {
+         let mut done = false;
+@@ -208,7 +232,7 @@ pub fn cancel(ledger: &mut Ledger, job: &mut Held) -> bool
+     ensures flag { result ≡ true → job.new.cancelled ≡ true }
+     ensures size { job.new.pages ≡ job.old.pages }
+ {
+-    if job.cancelled || job.pages > ledger.reserved {
++    if job.cancelled || job.pages > ledger.reserved || ledger.is_unknown(job.id) {
+         return false;
+     }
+     if !ledger.holds_for(job.id, job.pages) {
+diff --git a/printshop/checkpoints/stage04/rust/src/s04_ledger.rs b/printshop/checkpoints/stage04/rust/src/s04_ledger.rs
+index 98d75b9..d174dc1 100644
+--- a/printshop/checkpoints/stage04/rust/src/s04_ledger.rs
++++ b/printshop/checkpoints/stage04/rust/src/s04_ledger.rs
+@@ -2,10 +2,11 @@
+ use crate::s01_pages::{debit, try_debit};
+ use crate::s02_jobs::Refusal;
+ 
+-/// Where a job's reservation stands. Every stage but `Pending` is final.
++/// Where a job's reservation stands. Pending and Unknown are active; the other stages are final.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub enum Stage {
+     Pending,
++    Unknown,
+     Settled,
+     Released,
+     Cancelled,
+@@ -20,6 +21,7 @@ pub struct Ledger {
+     reserved: u8,
+     holds: Vec<(u64, u8)>,     // what each job id reserved
+     closed: Vec<(u64, Stage)>, // how each finished job ended
++    sent: Vec<u64>,            // transmission attempted; outcome may be unknown
+ }
+ 
+ impl Ledger {
+@@ -29,6 +31,7 @@ impl Ledger {
+             reserved: 0,
+             holds: Vec::new(),
+             closed: Vec::new(),
++            sent: Vec::new(),
+         }
+     }
+     pub fn available(&self) -> u8 {
+@@ -68,7 +71,26 @@ impl Ledger {
+         if let Some(&(_, stage)) = self.closed.iter().find(|&&(seen, _)| seen == id) {
+             return Some(stage);
+         }
+-        self.held_pages(id).map(|_| Stage::Pending)
++        self.held_pages(id).map(|_| {
++            if self.sent.contains(&id) {
++                Stage::Unknown
++            } else {
++                Stage::Pending
++            }
++        })
++    }
++
++    /// Marks the attempt before external I/O. Never send an id twice.
++    pub fn begin_print(&mut self, id: u64) -> bool {
++        if self.status(id) != Some(Stage::Pending) {
++            return false;
++        }
++        self.sent.push(id);
++        true
++    }
++
++    pub fn is_unknown(&self, id: u64) -> bool {
++        self.status(id) == Some(Stage::Unknown)
+     }
+ 
+     /// The pages a job still holds. A finished job holds none.
+@@ -139,7 +161,7 @@ pub struct Held {
+ /// Returns whether pages came back. Only a pending job gives its pages back,
+ /// and only once, even if the job was copied.
+ pub fn cancel(ledger: &mut Ledger, job: &mut Held) -> bool {
+-    if job.cancelled || job.pages > ledger.reserved {
++    if job.cancelled || job.pages > ledger.reserved || ledger.is_unknown(job.id) {
+         return false;
+     }
+     if !ledger.holds_for(job.id, job.pages) {
+diff --git a/printshop/checkpoints/stage05/rattle-app/printshop/src/s04_ledger.rt b/printshop/checkpoints/stage05/rattle-app/printshop/src/s04_ledger.rt
+index b8953c0..e91b99c 100644
+--- a/printshop/checkpoints/stage05/rattle-app/printshop/src/s04_ledger.rt
++++ b/printshop/checkpoints/stage05/rattle-app/printshop/src/s04_ledger.rt
+@@ -3,10 +3,11 @@ use std::marker::Model;
+ use crate::s01_pages::debit;
+ use crate::s02_jobs::Refusal;
+ 
+-/// Where a job's reservation stands. Every stage but `Pending` is final.
++/// Where a job's reservation stands. Pending and Unknown are active; the other stages are final.
+ #[derive(Drop, Clone, Copy, PartialEq, Eq)]
+ pub enum Stage {
+     Pending,
++    Unknown,
+     Settled,
+     Released,
+     Cancelled,
+@@ -21,12 +22,13 @@ pub struct Ledger {
+     pub reserved: u8,
+     pub holds: Vec<(u64, u8)>, // what each job id reserved
+     pub closed: Vec<(u64, Stage)>, // how each finished job ended
++    sent: Vec<u64>, // attempted transmission, outcome may be unknown
+     ghost bounded: { available + reserved < 256 },
+ }
+ 
+ impl Ledger {
+     pub fn new(credit: u8) -> Ledger {
+-        Ledger { available: credit, reserved: 0, holds: Vec::new(), closed: Vec::new() }
++        Ledger { available: credit, reserved: 0, holds: Vec::new(), closed: Vec::new(), sent: Vec::new() }
+     }
+ 
+     pub fn total(&self) -> u8 {
+@@ -85,6 +87,28 @@ impl Ledger {
+         true
+     }
+ 
++    /// A transmission was attempted and there is still a hold.
++    pub fn is_unknown(&self, id: u64) -> bool {
++        let mut sent = false;
++        for &seen in self.sent.iter() {
++            if seen == id {
++                sent = true;
++            }
++        }
++        sent && self.held_pages(id).is_some()
++    }
++
++    /// Record an attempt before device I/O, without changing the two balances.
++    pub fn begin_print(&mut self, id: u64) -> bool
++        ensures kept { (self.new.available ≡ self.old.available) × (self.new.reserved ≡ self.old.reserved) }
++    {
++        if self.is_unknown(id) || self.held_pages(id).is_none() {
++            return false;
++        }
++        self.sent.push(id);
++        true
++    }
++
+     /// The pages a job still holds. A finished job holds none.
+     pub fn held_pages(&self, id: u64) -> Option<u8> {
+         let mut done = false;
+@@ -208,7 +232,7 @@ pub fn cancel(ledger: &mut Ledger, job: &mut Held) -> bool
+     ensures flag { result ≡ true → job.new.cancelled ≡ true }
+     ensures size { job.new.pages ≡ job.old.pages }
+ {
+-    if job.cancelled || job.pages > ledger.reserved {
++    if job.cancelled || job.pages > ledger.reserved || ledger.is_unknown(job.id) {
+         return false;
+     }
+     if !ledger.holds_for(job.id, job.pages) {
+diff --git a/printshop/checkpoints/stage05/rust/src/s04_ledger.rs b/printshop/checkpoints/stage05/rust/src/s04_ledger.rs
+index 98d75b9..d174dc1 100644
+--- a/printshop/checkpoints/stage05/rust/src/s04_ledger.rs
++++ b/printshop/checkpoints/stage05/rust/src/s04_ledger.rs
+@@ -2,10 +2,11 @@
+ use crate::s01_pages::{debit, try_debit};
+ use crate::s02_jobs::Refusal;
+ 
+-/// Where a job's reservation stands. Every stage but `Pending` is final.
++/// Where a job's reservation stands. Pending and Unknown are active; the other stages are final.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub enum Stage {
+     Pending,
++    Unknown,
+     Settled,
+     Released,
+     Cancelled,
+@@ -20,6 +21,7 @@ pub struct Ledger {
+     reserved: u8,
+     holds: Vec<(u64, u8)>,     // what each job id reserved
+     closed: Vec<(u64, Stage)>, // how each finished job ended
++    sent: Vec<u64>,            // transmission attempted; outcome may be unknown
+ }
+ 
+ impl Ledger {
+@@ -29,6 +31,7 @@ impl Ledger {
+             reserved: 0,
+             holds: Vec::new(),
+             closed: Vec::new(),
++            sent: Vec::new(),
+         }
+     }
+     pub fn available(&self) -> u8 {
+@@ -68,7 +71,26 @@ impl Ledger {
+         if let Some(&(_, stage)) = self.closed.iter().find(|&&(seen, _)| seen == id) {
+             return Some(stage);
+         }
+-        self.held_pages(id).map(|_| Stage::Pending)
++        self.held_pages(id).map(|_| {
++            if self.sent.contains(&id) {
++                Stage::Unknown
++            } else {
++                Stage::Pending
++            }
++        })
++    }
++
++    /// Marks the attempt before external I/O. Never send an id twice.
++    pub fn begin_print(&mut self, id: u64) -> bool {
++        if self.status(id) != Some(Stage::Pending) {
++            return false;
++        }
++        self.sent.push(id);
++        true
++    }
++
++    pub fn is_unknown(&self, id: u64) -> bool {
++        self.status(id) == Some(Stage::Unknown)
+     }
+ 
+     /// The pages a job still holds. A finished job holds none.
+@@ -139,7 +161,7 @@ pub struct Held {
+ /// Returns whether pages came back. Only a pending job gives its pages back,
+ /// and only once, even if the job was copied.
+ pub fn cancel(ledger: &mut Ledger, job: &mut Held) -> bool {
+-    if job.cancelled || job.pages > ledger.reserved {
++    if job.cancelled || job.pages > ledger.reserved || ledger.is_unknown(job.id) {
+         return false;
+     }
+     if !ledger.holds_for(job.id, job.pages) {
+diff --git a/printshop/checkpoints/stage06/rattle-app/printshop/src/s04_ledger.rt b/printshop/checkpoints/stage06/rattle-app/printshop/src/s04_ledger.rt
+index b8953c0..e91b99c 100644
+--- a/printshop/checkpoints/stage06/rattle-app/printshop/src/s04_ledger.rt
++++ b/printshop/checkpoints/stage06/rattle-app/printshop/src/s04_ledger.rt
+@@ -3,10 +3,11 @@ use std::marker::Model;
+ use crate::s01_pages::debit;
+ use crate::s02_jobs::Refusal;
+ 
+-/// Where a job's reservation stands. Every stage but `Pending` is final.
++/// Where a job's reservation stands. Pending and Unknown are active; the other stages are final.
+ #[derive(Drop, Clone, Copy, PartialEq, Eq)]
+ pub enum Stage {
+     Pending,
++    Unknown,
+     Settled,
+     Released,
+     Cancelled,
+@@ -21,12 +22,13 @@ pub struct Ledger {
+     pub reserved: u8,
+     pub holds: Vec<(u64, u8)>, // what each job id reserved
+     pub closed: Vec<(u64, Stage)>, // how each finished job ended
++    sent: Vec<u64>, // attempted transmission, outcome may be unknown
+     ghost bounded: { available + reserved < 256 },
+ }
+ 
+ impl Ledger {
+     pub fn new(credit: u8) -> Ledger {
+-        Ledger { available: credit, reserved: 0, holds: Vec::new(), closed: Vec::new() }
++        Ledger { available: credit, reserved: 0, holds: Vec::new(), closed: Vec::new(), sent: Vec::new() }
+     }
+ 
+     pub fn total(&self) -> u8 {
+@@ -85,6 +87,28 @@ impl Ledger {
+         true
+     }
+ 
++    /// A transmission was attempted and there is still a hold.
++    pub fn is_unknown(&self, id: u64) -> bool {
++        let mut sent = false;
++        for &seen in self.sent.iter() {
++            if seen == id {
++                sent = true;
++            }
++        }
++        sent && self.held_pages(id).is_some()
++    }
++
++    /// Record an attempt before device I/O, without changing the two balances.
++    pub fn begin_print(&mut self, id: u64) -> bool
++        ensures kept { (self.new.available ≡ self.old.available) × (self.new.reserved ≡ self.old.reserved) }
++    {
++        if self.is_unknown(id) || self.held_pages(id).is_none() {
++            return false;
++        }
++        self.sent.push(id);
++        true
++    }
++
+     /// The pages a job still holds. A finished job holds none.
+     pub fn held_pages(&self, id: u64) -> Option<u8> {
+         let mut done = false;
+@@ -208,7 +232,7 @@ pub fn cancel(ledger: &mut Ledger, job: &mut Held) -> bool
+     ensures flag { result ≡ true → job.new.cancelled ≡ true }
+     ensures size { job.new.pages ≡ job.old.pages }
+ {
+-    if job.cancelled || job.pages > ledger.reserved {
++    if job.cancelled || job.pages > ledger.reserved || ledger.is_unknown(job.id) {
+         return false;
+     }
+     if !ledger.holds_for(job.id, job.pages) {
+diff --git a/printshop/checkpoints/stage06/rust/src/s04_ledger.rs b/printshop/checkpoints/stage06/rust/src/s04_ledger.rs
+index 98d75b9..d174dc1 100644
+--- a/printshop/checkpoints/stage06/rust/src/s04_ledger.rs
++++ b/printshop/checkpoints/stage06/rust/src/s04_ledger.rs
+@@ -2,10 +2,11 @@
+ use crate::s01_pages::{debit, try_debit};
+ use crate::s02_jobs::Refusal;
+ 
+-/// Where a job's reservation stands. Every stage but `Pending` is final.
++/// Where a job's reservation stands. Pending and Unknown are active; the other stages are final.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub enum Stage {
+     Pending,
++    Unknown,
+     Settled,
+     Released,
+     Cancelled,
+@@ -20,6 +21,7 @@ pub struct Ledger {
+     reserved: u8,
+     holds: Vec<(u64, u8)>,     // what each job id reserved
+     closed: Vec<(u64, Stage)>, // how each finished job ended
++    sent: Vec<u64>,            // transmission attempted; outcome may be unknown
+ }
+ 
+ impl Ledger {
+@@ -29,6 +31,7 @@ impl Ledger {
+             reserved: 0,
+             holds: Vec::new(),
+             closed: Vec::new(),
++            sent: Vec::new(),
+         }
+     }
+     pub fn available(&self) -> u8 {
+@@ -68,7 +71,26 @@ impl Ledger {
+         if let Some(&(_, stage)) = self.closed.iter().find(|&&(seen, _)| seen == id) {
+             return Some(stage);
+         }
+-        self.held_pages(id).map(|_| Stage::Pending)
++        self.held_pages(id).map(|_| {
++            if self.sent.contains(&id) {
++                Stage::Unknown
++            } else {
++                Stage::Pending
++            }
++        })
++    }
++
++    /// Marks the attempt before external I/O. Never send an id twice.
++    pub fn begin_print(&mut self, id: u64) -> bool {
++        if self.status(id) != Some(Stage::Pending) {
++            return false;
++        }
++        self.sent.push(id);
++        true
++    }
++
++    pub fn is_unknown(&self, id: u64) -> bool {
++        self.status(id) == Some(Stage::Unknown)
+     }
+ 
+     /// The pages a job still holds. A finished job holds none.
+@@ -139,7 +161,7 @@ pub struct Held {
+ /// Returns whether pages came back. Only a pending job gives its pages back,
+ /// and only once, even if the job was copied.
+ pub fn cancel(ledger: &mut Ledger, job: &mut Held) -> bool {
+-    if job.cancelled || job.pages > ledger.reserved {
++    if job.cancelled || job.pages > ledger.reserved || ledger.is_unknown(job.id) {
+         return false;
+     }
+     if !ledger.holds_for(job.id, job.pages) {
+diff --git a/printshop/checkpoints/stage07/rattle-app/printshop/src/s04_ledger.rt b/printshop/checkpoints/stage07/rattle-app/printshop/src/s04_ledger.rt
+index b8953c0..e91b99c 100644
+--- a/printshop/checkpoints/stage07/rattle-app/printshop/src/s04_ledger.rt
++++ b/printshop/checkpoints/stage07/rattle-app/printshop/src/s04_ledger.rt
+@@ -3,10 +3,11 @@ use std::marker::Model;
+ use crate::s01_pages::debit;
+ use crate::s02_jobs::Refusal;
+ 
+-/// Where a job's reservation stands. Every stage but `Pending` is final.
++/// Where a job's reservation stands. Pending and Unknown are active; the other stages are final.
+ #[derive(Drop, Clone, Copy, PartialEq, Eq)]
+ pub enum Stage {
+     Pending,
++    Unknown,
+     Settled,
+     Released,
+     Cancelled,
+@@ -21,12 +22,13 @@ pub struct Ledger {
+     pub reserved: u8,
+     pub holds: Vec<(u64, u8)>, // what each job id reserved
+     pub closed: Vec<(u64, Stage)>, // how each finished job ended
++    sent: Vec<u64>, // attempted transmission, outcome may be unknown
+     ghost bounded: { available + reserved < 256 },
+ }
+ 
+ impl Ledger {
+     pub fn new(credit: u8) -> Ledger {
+-        Ledger { available: credit, reserved: 0, holds: Vec::new(), closed: Vec::new() }
++        Ledger { available: credit, reserved: 0, holds: Vec::new(), closed: Vec::new(), sent: Vec::new() }
+     }
+ 
+     pub fn total(&self) -> u8 {
+@@ -85,6 +87,28 @@ impl Ledger {
+         true
+     }
+ 
++    /// A transmission was attempted and there is still a hold.
++    pub fn is_unknown(&self, id: u64) -> bool {
++        let mut sent = false;
++        for &seen in self.sent.iter() {
++            if seen == id {
++                sent = true;
++            }
++        }
++        sent && self.held_pages(id).is_some()
++    }
++
++    /// Record an attempt before device I/O, without changing the two balances.
++    pub fn begin_print(&mut self, id: u64) -> bool
++        ensures kept { (self.new.available ≡ self.old.available) × (self.new.reserved ≡ self.old.reserved) }
++    {
++        if self.is_unknown(id) || self.held_pages(id).is_none() {
++            return false;
++        }
++        self.sent.push(id);
++        true
++    }
++
+     /// The pages a job still holds. A finished job holds none.
+     pub fn held_pages(&self, id: u64) -> Option<u8> {
+         let mut done = false;
+@@ -208,7 +232,7 @@ pub fn cancel(ledger: &mut Ledger, job: &mut Held) -> bool
+     ensures flag { result ≡ true → job.new.cancelled ≡ true }
+     ensures size { job.new.pages ≡ job.old.pages }
+ {
+-    if job.cancelled || job.pages > ledger.reserved {
++    if job.cancelled || job.pages > ledger.reserved || ledger.is_unknown(job.id) {
+         return false;
+     }
+     if !ledger.holds_for(job.id, job.pages) {
+diff --git a/printshop/checkpoints/stage07/rattle-app/printshop/src/s07_printer.rt b/printshop/checkpoints/stage07/rattle-app/printshop/src/s07_printer.rt
+index 1c01b32..d07b69b 100644
+--- a/printshop/checkpoints/stage07/rattle-app/printshop/src/s07_printer.rt
++++ b/printshop/checkpoints/stage07/rattle-app/printshop/src/s07_printer.rt
+@@ -10,14 +10,14 @@ pub enum Reply {
+     TimedOut,
+ }
+ pub trait Printer {
+-    fn print(&mut self, pages: u8) -> Reply;
++    fn print(&mut self, id: u64, pages: u8) -> Reply;
+ }
+ #[derive(Drop)]
+ pub struct Fake {
+     pub reply: Reply,
+ }
+ impl Printer for Fake {
+-    fn print(&mut self, _pages: u8) -> Reply {
++    fn print(&mut self, _id: u64, _pages: u8) -> Reply {
+         self.reply
+     }
+ }
+@@ -42,7 +42,10 @@ pub fn print_reserved<P: Printer>(printer: &mut P, ledger: &mut Ledger, id: u64)
+ {
+     match ledger.held_pages(id) {
+         Some(pages) => {
+-            let reply = printer.print(pages);
++            if !ledger.begin_print(id) {
++                return None;
++            }
++            let reply = printer.print(id, pages);
+             match reply {
+                 Reply::Done => {
+                     ledger.settle_job(id);
+diff --git a/printshop/checkpoints/stage07/rust/src/s04_ledger.rs b/printshop/checkpoints/stage07/rust/src/s04_ledger.rs
+index 98d75b9..d174dc1 100644
+--- a/printshop/checkpoints/stage07/rust/src/s04_ledger.rs
++++ b/printshop/checkpoints/stage07/rust/src/s04_ledger.rs
+@@ -2,10 +2,11 @@
+ use crate::s01_pages::{debit, try_debit};
+ use crate::s02_jobs::Refusal;
+ 
+-/// Where a job's reservation stands. Every stage but `Pending` is final.
++/// Where a job's reservation stands. Pending and Unknown are active; the other stages are final.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub enum Stage {
+     Pending,
++    Unknown,
+     Settled,
+     Released,
+     Cancelled,
+@@ -20,6 +21,7 @@ pub struct Ledger {
+     reserved: u8,
+     holds: Vec<(u64, u8)>,     // what each job id reserved
+     closed: Vec<(u64, Stage)>, // how each finished job ended
++    sent: Vec<u64>,            // transmission attempted; outcome may be unknown
+ }
+ 
+ impl Ledger {
+@@ -29,6 +31,7 @@ impl Ledger {
+             reserved: 0,
+             holds: Vec::new(),
+             closed: Vec::new(),
++            sent: Vec::new(),
+         }
+     }
+     pub fn available(&self) -> u8 {
+@@ -68,7 +71,26 @@ impl Ledger {
+         if let Some(&(_, stage)) = self.closed.iter().find(|&&(seen, _)| seen == id) {
+             return Some(stage);
+         }
+-        self.held_pages(id).map(|_| Stage::Pending)
++        self.held_pages(id).map(|_| {
++            if self.sent.contains(&id) {
++                Stage::Unknown
++            } else {
++                Stage::Pending
++            }
++        })
++    }
++
++    /// Marks the attempt before external I/O. Never send an id twice.
++    pub fn begin_print(&mut self, id: u64) -> bool {
++        if self.status(id) != Some(Stage::Pending) {
++            return false;
++        }
++        self.sent.push(id);
++        true
++    }
++
++    pub fn is_unknown(&self, id: u64) -> bool {
++        self.status(id) == Some(Stage::Unknown)
+     }
+ 
+     /// The pages a job still holds. A finished job holds none.
+@@ -139,7 +161,7 @@ pub struct Held {
+ /// Returns whether pages came back. Only a pending job gives its pages back,
+ /// and only once, even if the job was copied.
+ pub fn cancel(ledger: &mut Ledger, job: &mut Held) -> bool {
+-    if job.cancelled || job.pages > ledger.reserved {
++    if job.cancelled || job.pages > ledger.reserved || ledger.is_unknown(job.id) {
+         return false;
+     }
+     if !ledger.holds_for(job.id, job.pages) {
+diff --git a/printshop/checkpoints/stage07/rust/src/s07_printer.rs b/printshop/checkpoints/stage07/rust/src/s07_printer.rs
+index e7cc458..2c973d2 100644
+--- a/printshop/checkpoints/stage07/rust/src/s07_printer.rs
++++ b/printshop/checkpoints/stage07/rust/src/s07_printer.rs
+@@ -10,13 +10,13 @@ pub enum Reply {
+     TimedOut,
+ }
+ pub trait Printer {
+-    fn print(&mut self, pages: u8) -> Reply;
++    fn print(&mut self, id: u64, pages: u8) -> Reply;
+ }
+ pub struct Fake {
+     pub reply: Reply,
+ }
+ impl Printer for Fake {
+-    fn print(&mut self, _pages: u8) -> Reply {
++    fn print(&mut self, _id: u64, _pages: u8) -> Reply {
+         self.reply
+     }
+ }
+@@ -34,7 +34,10 @@ pub fn still_held(reply: Reply, held: u8) -> u8 {
+ /// keep holding when unknown. A job that is not pending is never sent.
+ pub fn print_reserved(p: &mut impl Printer, ledger: &mut Ledger, id: u64) -> Option<Reply> {
+     let pages = ledger.held_pages(id)?;
+-    let reply = p.print(pages);
++    if !ledger.begin_print(id) {
++        return None;
++    }
++    let reply = p.print(id, pages);
+     match reply {
+         Reply::Done => {
+             ledger.settle_job(id);
+@@ -109,6 +112,38 @@ mod tests {
+         assert_eq!(ledger.model(), (7, 3));
+     }
+ 
++    #[test]
++    fn lost_reply_does_not_send_or_refund_twice() {
++        struct Counted(u8);
++        impl Printer for Counted {
++            fn print(&mut self, id: u64, pages: u8) -> Reply {
++                assert_eq!((id, pages), (1, 4));
++                self.0 += 1; // physical output occurred; reply was lost
++                Reply::TimedOut
++            }
++        }
++        let mut ledger = Ledger::new(10);
++        assert!(ledger.hold(1, 4));
++        let mut printer = Counted(0);
++        assert_eq!(
++            print_reserved(&mut printer, &mut ledger, 1),
++            Some(Reply::TimedOut)
++        );
++        assert!(ledger.is_unknown(1));
++        assert_eq!(print_reserved(&mut printer, &mut ledger, 1), None);
++        let mut job = crate::s04_ledger::Held {
++            id: 1,
++            pages: 4,
++            cancelled: false,
++        };
++        assert!(!crate::s04_ledger::cancel(&mut ledger, &mut job));
++        assert_eq!(printer.0, 1);
++        assert_eq!(ledger.model(), (6, 4));
++        assert!(ledger.settle_job(1)); // authoritative result
++        assert!(!ledger.release_job(1));
++        assert_eq!(ledger.model(), (6, 0));
++    }
++
+     #[test]
+     fn three_replies() {
+         for (reply, expect) in [
+diff --git a/printshop/checkpoints/stage08/rattle-app/printshop/src/s04_ledger.rt b/printshop/checkpoints/stage08/rattle-app/printshop/src/s04_ledger.rt
+index b8953c0..e91b99c 100644
+--- a/printshop/checkpoints/stage08/rattle-app/printshop/src/s04_ledger.rt
++++ b/printshop/checkpoints/stage08/rattle-app/printshop/src/s04_ledger.rt
+@@ -3,10 +3,11 @@ use std::marker::Model;
+ use crate::s01_pages::debit;
+ use crate::s02_jobs::Refusal;
+ 
+-/// Where a job's reservation stands. Every stage but `Pending` is final.
++/// Where a job's reservation stands. Pending and Unknown are active; the other stages are final.
+ #[derive(Drop, Clone, Copy, PartialEq, Eq)]
+ pub enum Stage {
+     Pending,
++    Unknown,
+     Settled,
+     Released,
+     Cancelled,
+@@ -21,12 +22,13 @@ pub struct Ledger {
+     pub reserved: u8,
+     pub holds: Vec<(u64, u8)>, // what each job id reserved
+     pub closed: Vec<(u64, Stage)>, // how each finished job ended
++    sent: Vec<u64>, // attempted transmission, outcome may be unknown
+     ghost bounded: { available + reserved < 256 },
+ }
+ 
+ impl Ledger {
+     pub fn new(credit: u8) -> Ledger {
+-        Ledger { available: credit, reserved: 0, holds: Vec::new(), closed: Vec::new() }
++        Ledger { available: credit, reserved: 0, holds: Vec::new(), closed: Vec::new(), sent: Vec::new() }
+     }
+ 
+     pub fn total(&self) -> u8 {
+@@ -85,6 +87,28 @@ impl Ledger {
+         true
+     }
+ 
++    /// A transmission was attempted and there is still a hold.
++    pub fn is_unknown(&self, id: u64) -> bool {
++        let mut sent = false;
++        for &seen in self.sent.iter() {
++            if seen == id {
++                sent = true;
++            }
++        }
++        sent && self.held_pages(id).is_some()
++    }
++
++    /// Record an attempt before device I/O, without changing the two balances.
++    pub fn begin_print(&mut self, id: u64) -> bool
++        ensures kept { (self.new.available ≡ self.old.available) × (self.new.reserved ≡ self.old.reserved) }
++    {
++        if self.is_unknown(id) || self.held_pages(id).is_none() {
++            return false;
++        }
++        self.sent.push(id);
++        true
++    }
++
+     /// The pages a job still holds. A finished job holds none.
+     pub fn held_pages(&self, id: u64) -> Option<u8> {
+         let mut done = false;
+@@ -208,7 +232,7 @@ pub fn cancel(ledger: &mut Ledger, job: &mut Held) -> bool
+     ensures flag { result ≡ true → job.new.cancelled ≡ true }
+     ensures size { job.new.pages ≡ job.old.pages }
+ {
+-    if job.cancelled || job.pages > ledger.reserved {
++    if job.cancelled || job.pages > ledger.reserved || ledger.is_unknown(job.id) {
+         return false;
+     }
+     if !ledger.holds_for(job.id, job.pages) {
+diff --git a/printshop/checkpoints/stage08/rattle-app/printshop/src/s07_printer.rt b/printshop/checkpoints/stage08/rattle-app/printshop/src/s07_printer.rt
+index 1c01b32..d07b69b 100644
+--- a/printshop/checkpoints/stage08/rattle-app/printshop/src/s07_printer.rt
++++ b/printshop/checkpoints/stage08/rattle-app/printshop/src/s07_printer.rt
+@@ -10,14 +10,14 @@ pub enum Reply {
+     TimedOut,
+ }
+ pub trait Printer {
+-    fn print(&mut self, pages: u8) -> Reply;
++    fn print(&mut self, id: u64, pages: u8) -> Reply;
+ }
+ #[derive(Drop)]
+ pub struct Fake {
+     pub reply: Reply,
+ }
+ impl Printer for Fake {
+-    fn print(&mut self, _pages: u8) -> Reply {
++    fn print(&mut self, _id: u64, _pages: u8) -> Reply {
+         self.reply
+     }
+ }
+@@ -42,7 +42,10 @@ pub fn print_reserved<P: Printer>(printer: &mut P, ledger: &mut Ledger, id: u64)
+ {
+     match ledger.held_pages(id) {
+         Some(pages) => {
+-            let reply = printer.print(pages);
++            if !ledger.begin_print(id) {
++                return None;
++            }
++            let reply = printer.print(id, pages);
+             match reply {
+                 Reply::Done => {
+                     ledger.settle_job(id);
+diff --git a/printshop/checkpoints/stage08/rust/src/s04_ledger.rs b/printshop/checkpoints/stage08/rust/src/s04_ledger.rs
+index 98d75b9..d174dc1 100644
+--- a/printshop/checkpoints/stage08/rust/src/s04_ledger.rs
++++ b/printshop/checkpoints/stage08/rust/src/s04_ledger.rs
+@@ -2,10 +2,11 @@
+ use crate::s01_pages::{debit, try_debit};
+ use crate::s02_jobs::Refusal;
+ 
+-/// Where a job's reservation stands. Every stage but `Pending` is final.
++/// Where a job's reservation stands. Pending and Unknown are active; the other stages are final.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub enum Stage {
+     Pending,
++    Unknown,
+     Settled,
+     Released,
+     Cancelled,
+@@ -20,6 +21,7 @@ pub struct Ledger {
+     reserved: u8,
+     holds: Vec<(u64, u8)>,     // what each job id reserved
+     closed: Vec<(u64, Stage)>, // how each finished job ended
++    sent: Vec<u64>,            // transmission attempted; outcome may be unknown
+ }
+ 
+ impl Ledger {
+@@ -29,6 +31,7 @@ impl Ledger {
+             reserved: 0,
+             holds: Vec::new(),
+             closed: Vec::new(),
++            sent: Vec::new(),
+         }
+     }
+     pub fn available(&self) -> u8 {
+@@ -68,7 +71,26 @@ impl Ledger {
+         if let Some(&(_, stage)) = self.closed.iter().find(|&&(seen, _)| seen == id) {
+             return Some(stage);
+         }
+-        self.held_pages(id).map(|_| Stage::Pending)
++        self.held_pages(id).map(|_| {
++            if self.sent.contains(&id) {
++                Stage::Unknown
++            } else {
++                Stage::Pending
++            }
++        })
++    }
++
++    /// Marks the attempt before external I/O. Never send an id twice.
++    pub fn begin_print(&mut self, id: u64) -> bool {
++        if self.status(id) != Some(Stage::Pending) {
++            return false;
++        }
++        self.sent.push(id);
++        true
++    }
++
++    pub fn is_unknown(&self, id: u64) -> bool {
++        self.status(id) == Some(Stage::Unknown)
+     }
+ 
+     /// The pages a job still holds. A finished job holds none.
+@@ -139,7 +161,7 @@ pub struct Held {
+ /// Returns whether pages came back. Only a pending job gives its pages back,
+ /// and only once, even if the job was copied.
+ pub fn cancel(ledger: &mut Ledger, job: &mut Held) -> bool {
+-    if job.cancelled || job.pages > ledger.reserved {
++    if job.cancelled || job.pages > ledger.reserved || ledger.is_unknown(job.id) {
+         return false;
+     }
+     if !ledger.holds_for(job.id, job.pages) {
+diff --git a/printshop/checkpoints/stage08/rust/src/s07_printer.rs b/printshop/checkpoints/stage08/rust/src/s07_printer.rs
+index e7cc458..2c973d2 100644
+--- a/printshop/checkpoints/stage08/rust/src/s07_printer.rs
++++ b/printshop/checkpoints/stage08/rust/src/s07_printer.rs
+@@ -10,13 +10,13 @@ pub enum Reply {
+     TimedOut,
+ }
+ pub trait Printer {
+-    fn print(&mut self, pages: u8) -> Reply;
++    fn print(&mut self, id: u64, pages: u8) -> Reply;
+ }
+ pub struct Fake {
+     pub reply: Reply,
+ }
+ impl Printer for Fake {
+-    fn print(&mut self, _pages: u8) -> Reply {
++    fn print(&mut self, _id: u64, _pages: u8) -> Reply {
+         self.reply
+     }
+ }
+@@ -34,7 +34,10 @@ pub fn still_held(reply: Reply, held: u8) -> u8 {
+ /// keep holding when unknown. A job that is not pending is never sent.
+ pub fn print_reserved(p: &mut impl Printer, ledger: &mut Ledger, id: u64) -> Option<Reply> {
+     let pages = ledger.held_pages(id)?;
+-    let reply = p.print(pages);
++    if !ledger.begin_print(id) {
++        return None;
++    }
++    let reply = p.print(id, pages);
+     match reply {
+         Reply::Done => {
+             ledger.settle_job(id);
+@@ -109,6 +112,38 @@ mod tests {
+         assert_eq!(ledger.model(), (7, 3));
+     }
+ 
++    #[test]
++    fn lost_reply_does_not_send_or_refund_twice() {
++        struct Counted(u8);
++        impl Printer for Counted {
++            fn print(&mut self, id: u64, pages: u8) -> Reply {
++                assert_eq!((id, pages), (1, 4));
++                self.0 += 1; // physical output occurred; reply was lost
++                Reply::TimedOut
++            }
++        }
++        let mut ledger = Ledger::new(10);
++        assert!(ledger.hold(1, 4));
++        let mut printer = Counted(0);
++        assert_eq!(
++            print_reserved(&mut printer, &mut ledger, 1),
++            Some(Reply::TimedOut)
++        );
++        assert!(ledger.is_unknown(1));
++        assert_eq!(print_reserved(&mut printer, &mut ledger, 1), None);
++        let mut job = crate::s04_ledger::Held {
++            id: 1,
++            pages: 4,
++            cancelled: false,
++        };
++        assert!(!crate::s04_ledger::cancel(&mut ledger, &mut job));
++        assert_eq!(printer.0, 1);
++        assert_eq!(ledger.model(), (6, 4));
++        assert!(ledger.settle_job(1)); // authoritative result
++        assert!(!ledger.release_job(1));
++        assert_eq!(ledger.model(), (6, 0));
++    }
++
+     #[test]
+     fn three_replies() {
+         for (reply, expect) in [
+diff --git a/printshop/checkpoints/stage09/rattle-app/printshop/src/s04_ledger.rt b/printshop/checkpoints/stage09/rattle-app/printshop/src/s04_ledger.rt
+index b8953c0..e91b99c 100644
+--- a/printshop/checkpoints/stage09/rattle-app/printshop/src/s04_ledger.rt
++++ b/printshop/checkpoints/stage09/rattle-app/printshop/src/s04_ledger.rt
+@@ -3,10 +3,11 @@ use std::marker::Model;
+ use crate::s01_pages::debit;
+ use crate::s02_jobs::Refusal;
+ 
+-/// Where a job's reservation stands. Every stage but `Pending` is final.
++/// Where a job's reservation stands. Pending and Unknown are active; the other stages are final.
+ #[derive(Drop, Clone, Copy, PartialEq, Eq)]
+ pub enum Stage {
+     Pending,
++    Unknown,
+     Settled,
+     Released,
+     Cancelled,
+@@ -21,12 +22,13 @@ pub struct Ledger {
+     pub reserved: u8,
+     pub holds: Vec<(u64, u8)>, // what each job id reserved
+     pub closed: Vec<(u64, Stage)>, // how each finished job ended
++    sent: Vec<u64>, // attempted transmission, outcome may be unknown
+     ghost bounded: { available + reserved < 256 },
+ }
+ 
+ impl Ledger {
+     pub fn new(credit: u8) -> Ledger {
+-        Ledger { available: credit, reserved: 0, holds: Vec::new(), closed: Vec::new() }
++        Ledger { available: credit, reserved: 0, holds: Vec::new(), closed: Vec::new(), sent: Vec::new() }
+     }
+ 
+     pub fn total(&self) -> u8 {
+@@ -85,6 +87,28 @@ impl Ledger {
+         true
+     }
+ 
++    /// A transmission was attempted and there is still a hold.
++    pub fn is_unknown(&self, id: u64) -> bool {
++        let mut sent = false;
++        for &seen in self.sent.iter() {
++            if seen == id {
++                sent = true;
++            }
++        }
++        sent && self.held_pages(id).is_some()
++    }
++
++    /// Record an attempt before device I/O, without changing the two balances.
++    pub fn begin_print(&mut self, id: u64) -> bool
++        ensures kept { (self.new.available ≡ self.old.available) × (self.new.reserved ≡ self.old.reserved) }
++    {
++        if self.is_unknown(id) || self.held_pages(id).is_none() {
++            return false;
++        }
++        self.sent.push(id);
++        true
++    }
++
+     /// The pages a job still holds. A finished job holds none.
+     pub fn held_pages(&self, id: u64) -> Option<u8> {
+         let mut done = false;
+@@ -208,7 +232,7 @@ pub fn cancel(ledger: &mut Ledger, job: &mut Held) -> bool
+     ensures flag { result ≡ true → job.new.cancelled ≡ true }
+     ensures size { job.new.pages ≡ job.old.pages }
+ {
+-    if job.cancelled || job.pages > ledger.reserved {
++    if job.cancelled || job.pages > ledger.reserved || ledger.is_unknown(job.id) {
+         return false;
+     }
+     if !ledger.holds_for(job.id, job.pages) {
+diff --git a/printshop/checkpoints/stage09/rattle-app/printshop/src/s07_printer.rt b/printshop/checkpoints/stage09/rattle-app/printshop/src/s07_printer.rt
+index 1c01b32..d07b69b 100644
+--- a/printshop/checkpoints/stage09/rattle-app/printshop/src/s07_printer.rt
++++ b/printshop/checkpoints/stage09/rattle-app/printshop/src/s07_printer.rt
+@@ -10,14 +10,14 @@ pub enum Reply {
+     TimedOut,
+ }
+ pub trait Printer {
+-    fn print(&mut self, pages: u8) -> Reply;
++    fn print(&mut self, id: u64, pages: u8) -> Reply;
+ }
+ #[derive(Drop)]
+ pub struct Fake {
+     pub reply: Reply,
+ }
+ impl Printer for Fake {
+-    fn print(&mut self, _pages: u8) -> Reply {
++    fn print(&mut self, _id: u64, _pages: u8) -> Reply {
+         self.reply
+     }
+ }
+@@ -42,7 +42,10 @@ pub fn print_reserved<P: Printer>(printer: &mut P, ledger: &mut Ledger, id: u64)
+ {
+     match ledger.held_pages(id) {
+         Some(pages) => {
+-            let reply = printer.print(pages);
++            if !ledger.begin_print(id) {
++                return None;
++            }
++            let reply = printer.print(id, pages);
+             match reply {
+                 Reply::Done => {
+                     ledger.settle_job(id);
+diff --git a/printshop/checkpoints/stage09/rust/src/s04_ledger.rs b/printshop/checkpoints/stage09/rust/src/s04_ledger.rs
+index 98d75b9..d174dc1 100644
+--- a/printshop/checkpoints/stage09/rust/src/s04_ledger.rs
++++ b/printshop/checkpoints/stage09/rust/src/s04_ledger.rs
+@@ -2,10 +2,11 @@
+ use crate::s01_pages::{debit, try_debit};
+ use crate::s02_jobs::Refusal;
+ 
+-/// Where a job's reservation stands. Every stage but `Pending` is final.
++/// Where a job's reservation stands. Pending and Unknown are active; the other stages are final.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub enum Stage {
+     Pending,
++    Unknown,
+     Settled,
+     Released,
+     Cancelled,
+@@ -20,6 +21,7 @@ pub struct Ledger {
+     reserved: u8,
+     holds: Vec<(u64, u8)>,     // what each job id reserved
+     closed: Vec<(u64, Stage)>, // how each finished job ended
++    sent: Vec<u64>,            // transmission attempted; outcome may be unknown
+ }
+ 
+ impl Ledger {
+@@ -29,6 +31,7 @@ impl Ledger {
+             reserved: 0,
+             holds: Vec::new(),
+             closed: Vec::new(),
++            sent: Vec::new(),
+         }
+     }
+     pub fn available(&self) -> u8 {
+@@ -68,7 +71,26 @@ impl Ledger {
+         if let Some(&(_, stage)) = self.closed.iter().find(|&&(seen, _)| seen == id) {
+             return Some(stage);
+         }
+-        self.held_pages(id).map(|_| Stage::Pending)
++        self.held_pages(id).map(|_| {
++            if self.sent.contains(&id) {
++                Stage::Unknown
++            } else {
++                Stage::Pending
++            }
++        })
++    }
++
++    /// Marks the attempt before external I/O. Never send an id twice.
++    pub fn begin_print(&mut self, id: u64) -> bool {
++        if self.status(id) != Some(Stage::Pending) {
++            return false;
++        }
++        self.sent.push(id);
++        true
++    }
++
++    pub fn is_unknown(&self, id: u64) -> bool {
++        self.status(id) == Some(Stage::Unknown)
+     }
+ 
+     /// The pages a job still holds. A finished job holds none.
+@@ -139,7 +161,7 @@ pub struct Held {
+ /// Returns whether pages came back. Only a pending job gives its pages back,
+ /// and only once, even if the job was copied.
+ pub fn cancel(ledger: &mut Ledger, job: &mut Held) -> bool {
+-    if job.cancelled || job.pages > ledger.reserved {
++    if job.cancelled || job.pages > ledger.reserved || ledger.is_unknown(job.id) {
+         return false;
+     }
+     if !ledger.holds_for(job.id, job.pages) {
+diff --git a/printshop/checkpoints/stage09/rust/src/s07_printer.rs b/printshop/checkpoints/stage09/rust/src/s07_printer.rs
+index e7cc458..2c973d2 100644
+--- a/printshop/checkpoints/stage09/rust/src/s07_printer.rs
++++ b/printshop/checkpoints/stage09/rust/src/s07_printer.rs
+@@ -10,13 +10,13 @@ pub enum Reply {
+     TimedOut,
+ }
+ pub trait Printer {
+-    fn print(&mut self, pages: u8) -> Reply;
++    fn print(&mut self, id: u64, pages: u8) -> Reply;
+ }
+ pub struct Fake {
+     pub reply: Reply,
+ }
+ impl Printer for Fake {
+-    fn print(&mut self, _pages: u8) -> Reply {
++    fn print(&mut self, _id: u64, _pages: u8) -> Reply {
+         self.reply
+     }
+ }
+@@ -34,7 +34,10 @@ pub fn still_held(reply: Reply, held: u8) -> u8 {
+ /// keep holding when unknown. A job that is not pending is never sent.
+ pub fn print_reserved(p: &mut impl Printer, ledger: &mut Ledger, id: u64) -> Option<Reply> {
+     let pages = ledger.held_pages(id)?;
+-    let reply = p.print(pages);
++    if !ledger.begin_print(id) {
++        return None;
++    }
++    let reply = p.print(id, pages);
+     match reply {
+         Reply::Done => {
+             ledger.settle_job(id);
+@@ -109,6 +112,38 @@ mod tests {
+         assert_eq!(ledger.model(), (7, 3));
+     }
+ 
++    #[test]
++    fn lost_reply_does_not_send_or_refund_twice() {
++        struct Counted(u8);
++        impl Printer for Counted {
++            fn print(&mut self, id: u64, pages: u8) -> Reply {
++                assert_eq!((id, pages), (1, 4));
++                self.0 += 1; // physical output occurred; reply was lost
++                Reply::TimedOut
++            }
++        }
++        let mut ledger = Ledger::new(10);
++        assert!(ledger.hold(1, 4));
++        let mut printer = Counted(0);
++        assert_eq!(
++            print_reserved(&mut printer, &mut ledger, 1),
++            Some(Reply::TimedOut)
++        );
++        assert!(ledger.is_unknown(1));
++        assert_eq!(print_reserved(&mut printer, &mut ledger, 1), None);
++        let mut job = crate::s04_ledger::Held {
++            id: 1,
++            pages: 4,
++            cancelled: false,
++        };
++        assert!(!crate::s04_ledger::cancel(&mut ledger, &mut job));
++        assert_eq!(printer.0, 1);
++        assert_eq!(ledger.model(), (6, 4));
++        assert!(ledger.settle_job(1)); // authoritative result
++        assert!(!ledger.release_job(1));
++        assert_eq!(ledger.model(), (6, 0));
++    }
++
+     #[test]
+     fn three_replies() {
+         for (reply, expect) in [
+diff --git a/printshop/checkpoints/stage10/rattle-app/printshop/src/s04_ledger.rt b/printshop/checkpoints/stage10/rattle-app/printshop/src/s04_ledger.rt
+index b8953c0..e91b99c 100644
+--- a/printshop/checkpoints/stage10/rattle-app/printshop/src/s04_ledger.rt
++++ b/printshop/checkpoints/stage10/rattle-app/printshop/src/s04_ledger.rt
+@@ -3,10 +3,11 @@ use std::marker::Model;
+ use crate::s01_pages::debit;
+ use crate::s02_jobs::Refusal;
+ 
+-/// Where a job's reservation stands. Every stage but `Pending` is final.
++/// Where a job's reservation stands. Pending and Unknown are active; the other stages are final.
+ #[derive(Drop, Clone, Copy, PartialEq, Eq)]
+ pub enum Stage {
+     Pending,
++    Unknown,
+     Settled,
+     Released,
+     Cancelled,
+@@ -21,12 +22,13 @@ pub struct Ledger {
+     pub reserved: u8,
+     pub holds: Vec<(u64, u8)>, // what each job id reserved
+     pub closed: Vec<(u64, Stage)>, // how each finished job ended
++    sent: Vec<u64>, // attempted transmission, outcome may be unknown
+     ghost bounded: { available + reserved < 256 },
+ }
+ 
+ impl Ledger {
+     pub fn new(credit: u8) -> Ledger {
+-        Ledger { available: credit, reserved: 0, holds: Vec::new(), closed: Vec::new() }
++        Ledger { available: credit, reserved: 0, holds: Vec::new(), closed: Vec::new(), sent: Vec::new() }
+     }
+ 
+     pub fn total(&self) -> u8 {
+@@ -85,6 +87,28 @@ impl Ledger {
+         true
+     }
+ 
++    /// A transmission was attempted and there is still a hold.
++    pub fn is_unknown(&self, id: u64) -> bool {
++        let mut sent = false;
++        for &seen in self.sent.iter() {
++            if seen == id {
++                sent = true;
++            }
++        }
++        sent && self.held_pages(id).is_some()
++    }
++
++    /// Record an attempt before device I/O, without changing the two balances.
++    pub fn begin_print(&mut self, id: u64) -> bool
++        ensures kept { (self.new.available ≡ self.old.available) × (self.new.reserved ≡ self.old.reserved) }
++    {
++        if self.is_unknown(id) || self.held_pages(id).is_none() {
++            return false;
++        }
++        self.sent.push(id);
++        true
++    }
++
+     /// The pages a job still holds. A finished job holds none.
+     pub fn held_pages(&self, id: u64) -> Option<u8> {
+         let mut done = false;
+@@ -208,7 +232,7 @@ pub fn cancel(ledger: &mut Ledger, job: &mut Held) -> bool
+     ensures flag { result ≡ true → job.new.cancelled ≡ true }
+     ensures size { job.new.pages ≡ job.old.pages }
+ {
+-    if job.cancelled || job.pages > ledger.reserved {
++    if job.cancelled || job.pages > ledger.reserved || ledger.is_unknown(job.id) {
+         return false;
+     }
+     if !ledger.holds_for(job.id, job.pages) {
+diff --git a/printshop/checkpoints/stage10/rattle-app/printshop/src/s07_printer.rt b/printshop/checkpoints/stage10/rattle-app/printshop/src/s07_printer.rt
+index 1c01b32..d07b69b 100644
+--- a/printshop/checkpoints/stage10/rattle-app/printshop/src/s07_printer.rt
++++ b/printshop/checkpoints/stage10/rattle-app/printshop/src/s07_printer.rt
+@@ -10,14 +10,14 @@ pub enum Reply {
+     TimedOut,
+ }
+ pub trait Printer {
+-    fn print(&mut self, pages: u8) -> Reply;
++    fn print(&mut self, id: u64, pages: u8) -> Reply;
+ }
+ #[derive(Drop)]
+ pub struct Fake {
+     pub reply: Reply,
+ }
+ impl Printer for Fake {
+-    fn print(&mut self, _pages: u8) -> Reply {
++    fn print(&mut self, _id: u64, _pages: u8) -> Reply {
+         self.reply
+     }
+ }
+@@ -42,7 +42,10 @@ pub fn print_reserved<P: Printer>(printer: &mut P, ledger: &mut Ledger, id: u64)
+ {
+     match ledger.held_pages(id) {
+         Some(pages) => {
+-            let reply = printer.print(pages);
++            if !ledger.begin_print(id) {
++                return None;
++            }
++            let reply = printer.print(id, pages);
+             match reply {
+                 Reply::Done => {
+                     ledger.settle_job(id);
+diff --git a/printshop/checkpoints/stage10/rust/src/s04_ledger.rs b/printshop/checkpoints/stage10/rust/src/s04_ledger.rs
+index 98d75b9..d174dc1 100644
+--- a/printshop/checkpoints/stage10/rust/src/s04_ledger.rs
++++ b/printshop/checkpoints/stage10/rust/src/s04_ledger.rs
+@@ -2,10 +2,11 @@
+ use crate::s01_pages::{debit, try_debit};
+ use crate::s02_jobs::Refusal;
+ 
+-/// Where a job's reservation stands. Every stage but `Pending` is final.
++/// Where a job's reservation stands. Pending and Unknown are active; the other stages are final.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub enum Stage {
+     Pending,
++    Unknown,
+     Settled,
+     Released,
+     Cancelled,
+@@ -20,6 +21,7 @@ pub struct Ledger {
+     reserved: u8,
+     holds: Vec<(u64, u8)>,     // what each job id reserved
+     closed: Vec<(u64, Stage)>, // how each finished job ended
++    sent: Vec<u64>,            // transmission attempted; outcome may be unknown
+ }
+ 
+ impl Ledger {
+@@ -29,6 +31,7 @@ impl Ledger {
+             reserved: 0,
+             holds: Vec::new(),
+             closed: Vec::new(),
++            sent: Vec::new(),
+         }
+     }
+     pub fn available(&self) -> u8 {
+@@ -68,7 +71,26 @@ impl Ledger {
+         if let Some(&(_, stage)) = self.closed.iter().find(|&&(seen, _)| seen == id) {
+             return Some(stage);
+         }
+-        self.held_pages(id).map(|_| Stage::Pending)
++        self.held_pages(id).map(|_| {
++            if self.sent.contains(&id) {
++                Stage::Unknown
++            } else {
++                Stage::Pending
++            }
++        })
++    }
++
++    /// Marks the attempt before external I/O. Never send an id twice.
++    pub fn begin_print(&mut self, id: u64) -> bool {
++        if self.status(id) != Some(Stage::Pending) {
++            return false;
++        }
++        self.sent.push(id);
++        true
++    }
++
++    pub fn is_unknown(&self, id: u64) -> bool {
++        self.status(id) == Some(Stage::Unknown)
+     }
+ 
+     /// The pages a job still holds. A finished job holds none.
+@@ -139,7 +161,7 @@ pub struct Held {
+ /// Returns whether pages came back. Only a pending job gives its pages back,
+ /// and only once, even if the job was copied.
+ pub fn cancel(ledger: &mut Ledger, job: &mut Held) -> bool {
+-    if job.cancelled || job.pages > ledger.reserved {
++    if job.cancelled || job.pages > ledger.reserved || ledger.is_unknown(job.id) {
+         return false;
+     }
+     if !ledger.holds_for(job.id, job.pages) {
+diff --git a/printshop/checkpoints/stage10/rust/src/s07_printer.rs b/printshop/checkpoints/stage10/rust/src/s07_printer.rs
+index e7cc458..2c973d2 100644
+--- a/printshop/checkpoints/stage10/rust/src/s07_printer.rs
++++ b/printshop/checkpoints/stage10/rust/src/s07_printer.rs
+@@ -10,13 +10,13 @@ pub enum Reply {
+     TimedOut,
+ }
+ pub trait Printer {
+-    fn print(&mut self, pages: u8) -> Reply;
++    fn print(&mut self, id: u64, pages: u8) -> Reply;
+ }
+ pub struct Fake {
+     pub reply: Reply,
+ }
+ impl Printer for Fake {
+-    fn print(&mut self, _pages: u8) -> Reply {
++    fn print(&mut self, _id: u64, _pages: u8) -> Reply {
+         self.reply
+     }
+ }
+@@ -34,7 +34,10 @@ pub fn still_held(reply: Reply, held: u8) -> u8 {
+ /// keep holding when unknown. A job that is not pending is never sent.
+ pub fn print_reserved(p: &mut impl Printer, ledger: &mut Ledger, id: u64) -> Option<Reply> {
+     let pages = ledger.held_pages(id)?;
+-    let reply = p.print(pages);
++    if !ledger.begin_print(id) {
++        return None;
++    }
++    let reply = p.print(id, pages);
+     match reply {
+         Reply::Done => {
+             ledger.settle_job(id);
+@@ -109,6 +112,38 @@ mod tests {
+         assert_eq!(ledger.model(), (7, 3));
+     }
+ 
++    #[test]
++    fn lost_reply_does_not_send_or_refund_twice() {
++        struct Counted(u8);
++        impl Printer for Counted {
++            fn print(&mut self, id: u64, pages: u8) -> Reply {
++                assert_eq!((id, pages), (1, 4));
++                self.0 += 1; // physical output occurred; reply was lost
++                Reply::TimedOut
++            }
++        }
++        let mut ledger = Ledger::new(10);
++        assert!(ledger.hold(1, 4));
++        let mut printer = Counted(0);
++        assert_eq!(
++            print_reserved(&mut printer, &mut ledger, 1),
++            Some(Reply::TimedOut)
++        );
++        assert!(ledger.is_unknown(1));
++        assert_eq!(print_reserved(&mut printer, &mut ledger, 1), None);
++        let mut job = crate::s04_ledger::Held {
++            id: 1,
++            pages: 4,
++            cancelled: false,
++        };
++        assert!(!crate::s04_ledger::cancel(&mut ledger, &mut job));
++        assert_eq!(printer.0, 1);
++        assert_eq!(ledger.model(), (6, 4));
++        assert!(ledger.settle_job(1)); // authoritative result
++        assert!(!ledger.release_job(1));
++        assert_eq!(ledger.model(), (6, 0));
++    }
++
+     #[test]
+     fn three_replies() {
+         for (reply, expect) in [
+diff --git a/printshop/dotnet-client/Program.cs b/printshop/dotnet-client/Program.cs
+new file mode 100644
+index 0000000..13874fb
+--- /dev/null
++++ b/printshop/dotnet-client/Program.cs
+@@ -0,0 +1,60 @@
++using System.Diagnostics;
++using System.Text;
++
++// Run a local executable or a separately configured transport, e.g. ssh with fixed
++// arguments. No shell parsing or interpolating untrusted command strings.
++if (args.Length < 1)
++{
++    Console.Error.WriteLine("Usage: ShopClient EXECUTABLE [ARG ...] < transcript.txt");
++    return 2;
++}
++using var input = new MemoryStream();
++using var stdin = Console.OpenStandardInput();
++var buffer = new byte[4096];
++for (int n; (n = await stdin.ReadAsync(buffer)) != 0;)
++{
++    if (input.Length + n > 65536)
++    {
++        Console.Error.WriteLine("Input exceeds 64 KiB");
++        return 2;
++    }
++    await input.WriteAsync(buffer.AsMemory(0, n));
++}
++var start = new ProcessStartInfo(args[0])
++{
++    UseShellExecute = false, RedirectStandardInput = true,
++    RedirectStandardOutput = true, RedirectStandardError = true,
++    StandardInputEncoding = new UTF8Encoding(false),
++    StandardOutputEncoding = new UTF8Encoding(false),
++    StandardErrorEncoding = new UTF8Encoding(false)
++};
++foreach (var arg in args.Skip(1)) start.ArgumentList.Add(arg);
++using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(30));
++using var child = new Process { StartInfo = start };
++var started = false;
++try
++{
++    if (!child.Start()) return 1;
++    started = true;
++    var stdout = child.StandardOutput.ReadToEndAsync(timeout.Token);
++    var stderr = child.StandardError.ReadToEndAsync(timeout.Token);
++    input.Position = 0;
++    await input.CopyToAsync(child.StandardInput.BaseStream, timeout.Token);
++    child.StandardInput.Close();
++    await child.WaitForExitAsync(timeout.Token);
++    Console.Write(await stdout);
++    Console.Error.Write(await stderr);
++    return child.ExitCode;
++}
++catch (OperationCanceledException)
++{
++    if (!child.HasExited) child.Kill(entireProcessTree: true);
++    Console.Error.WriteLine("Transport timeout: printer outcome unknown; do not retry automatically.");
++    return 124;
++}
++catch (Exception e) when (e is IOException or System.ComponentModel.Win32Exception)
++{
++    if (started && !child.HasExited) child.Kill(entireProcessTree: true);
++    Console.Error.WriteLine("Transport failure; outcome may be unknown.");
++    return 1;
++}
+diff --git a/printshop/dotnet-client/README.md b/printshop/dotnet-client/README.md
+new file mode 100644
+index 0000000..76ece3f
+--- /dev/null
++++ b/printshop/dotnet-client/README.md
+@@ -0,0 +1,16 @@
++# .NET process client (Appendix A)
++
++Requires .NET 8 SDK. On Linux, build the pinned Rust or Rattle shop; run
++`dotnet run --project printshop/dotnet-client -- /absolute/path/to/shop < printshop/transcripts/lifecycle.txt`.
++
++On Windows use a trusted remote Linux host or VM with the pinned compiler and
++shop executable. Configure SSH host keys and authentication outside this client,
++then use `dotnet run --project printshop/dotnet-client -- ssh -T user@linux-host /opt/verified/shop`.
++Pass stdin through your shell or redirect from a file; this is a single session.
++No native Windows Rattle compiler support is implied. The remote executable must
++be the same pinned build; independently check its version and digest. The client
++preserves stdout, stderr and exit status, limits input to 64 KiB, times out
++after 30 seconds and does not automatically retry. Timeout or lost transport
++does not establish failure to print. A new process loses all in-memory shop
++history; a production deployment needs durable idempotency records and a device
++reconciliation API.
+diff --git a/printshop/dotnet-client/ShopClient.csproj b/printshop/dotnet-client/ShopClient.csproj
+new file mode 100644
+index 0000000..64e34a8
+--- /dev/null
++++ b/printshop/dotnet-client/ShopClient.csproj
+@@ -0,0 +1,8 @@
++<Project Sdk="Microsoft.NET.Sdk">
++  <PropertyGroup>
++    <OutputType>Exe</OutputType>
++    <TargetFramework>net8.0</TargetFramework>
++    <ImplicitUsings>enable</ImplicitUsings>
++    <Nullable>enable</Nullable>
++  </PropertyGroup>
++</Project>
+diff --git a/printshop/model/lifecycle.py b/printshop/model/lifecycle.py
+new file mode 100644
+index 0000000..5f666e5
+--- /dev/null
++++ b/printshop/model/lifecycle.py
+@@ -0,0 +1,64 @@
++"""Executable specification, not a Rattle proof or implementation test.
++Small-state exploration: balances, identity, terminal history and device attempts.
++"""
++from dataclasses import dataclass
++
++@dataclass(frozen=True)
++class State:
++    credit: int
++    available: int
++    spent: int = 0
++    jobs: tuple = ()  # sorted (id, pages, phase, physical send attempts)
++
++    def invariant(self):
++        ids = [i for i, *_ in self.jobs]
++        assert len(ids) == len(set(ids))
++        assert all(p > 0 and a in (0, 1) for _, p, _, a in self.jobs)
++        assert all((phase == "pending" and attempts == 0) or
++                   (phase in ("unknown", "settled", "released") and attempts == 1) or
++                   (phase == "cancelled" and attempts == 0)
++                   for _, _, phase, attempts in self.jobs)
++        reserved = sum(p for _,p,s,_ in self.jobs if s in ("pending","unknown"))
++        assert self.credit == self.available + reserved + self.spent
++        assert self.spent == sum(p for _,p,s,_ in self.jobs if s=="settled")
++        assert self.available >= 0
++
++    def step(self, action, i, p=1):
++        jobs = {j:(n,s,a) for j,n,s,a in self.jobs}
++        av, spent = self.available, self.spent
++        if action=="submit" and i not in jobs and 0<p<=av:
++            jobs[i]=(p,"pending",0); av-=p
++        elif i in jobs:
++            n,s,a=jobs[i]
++            if action=="send" and s=="pending":
++                jobs[i]=(n,"unknown",1)
++            elif action=="cancel" and s=="pending":
++                jobs[i]=(n,"cancelled",0); av+=n
++            elif action=="printed" and s=="unknown":
++                jobs[i]=(n,"settled",1); spent+=n
++            elif action=="not-printed" and s=="unknown":
++                jobs[i]=(n,"released",1); av+=n
++        result=State(self.credit,av,spent,tuple((j,*v) for j,v in sorted(jobs.items())))
++        result.invariant()
++        return result
++
++def main():
++    initial=State(4,4)
++    seen={initial}; frontier={initial}
++    for _ in range(8):
++        new={s.step(action,i,p) for s in frontier
++             for action in ("submit","send","cancel","printed","not-printed")
++             for i in (1,2) for p in (1,2)} - seen
++        seen |= new; frontier=new
++    # A numerically consistent mutant duplicates an ID. An aggregate-only check misses it.
++    bad=State(4,2,0,((1,1,"pending",0),(1,1,"pending",0)))
++    try:
++        bad.invariant()
++    except AssertionError:
++        pass
++    else:
++        raise AssertionError("identity mutant was accepted")
++    print(f"{len(seen)} model states checked; identity mutant rejected")
++
++if __name__=="__main__":
++    main()
+diff --git a/printshop/rattle-app/printshop/src/s04_ledger.rt b/printshop/rattle-app/printshop/src/s04_ledger.rt
+index b8953c0..e91b99c 100644
+--- a/printshop/rattle-app/printshop/src/s04_ledger.rt
++++ b/printshop/rattle-app/printshop/src/s04_ledger.rt
+@@ -3,10 +3,11 @@ use std::marker::Model;
+ use crate::s01_pages::debit;
+ use crate::s02_jobs::Refusal;
+ 
+-/// Where a job's reservation stands. Every stage but `Pending` is final.
++/// Where a job's reservation stands. Pending and Unknown are active; the other stages are final.
+ #[derive(Drop, Clone, Copy, PartialEq, Eq)]
+ pub enum Stage {
+     Pending,
++    Unknown,
+     Settled,
+     Released,
+     Cancelled,
+@@ -21,12 +22,13 @@ pub struct Ledger {
+     pub reserved: u8,
+     pub holds: Vec<(u64, u8)>, // what each job id reserved
+     pub closed: Vec<(u64, Stage)>, // how each finished job ended
++    sent: Vec<u64>, // attempted transmission, outcome may be unknown
+     ghost bounded: { available + reserved < 256 },
+ }
+ 
+ impl Ledger {
+     pub fn new(credit: u8) -> Ledger {
+-        Ledger { available: credit, reserved: 0, holds: Vec::new(), closed: Vec::new() }
++        Ledger { available: credit, reserved: 0, holds: Vec::new(), closed: Vec::new(), sent: Vec::new() }
+     }
+ 
+     pub fn total(&self) -> u8 {
+@@ -85,6 +87,28 @@ impl Ledger {
+         true
+     }
+ 
++    /// A transmission was attempted and there is still a hold.
++    pub fn is_unknown(&self, id: u64) -> bool {
++        let mut sent = false;
++        for &seen in self.sent.iter() {
++            if seen == id {
++                sent = true;
++            }
++        }
++        sent && self.held_pages(id).is_some()
++    }
++
++    /// Record an attempt before device I/O, without changing the two balances.
++    pub fn begin_print(&mut self, id: u64) -> bool
++        ensures kept { (self.new.available ≡ self.old.available) × (self.new.reserved ≡ self.old.reserved) }
++    {
++        if self.is_unknown(id) || self.held_pages(id).is_none() {
++            return false;
++        }
++        self.sent.push(id);
++        true
++    }
++
+     /// The pages a job still holds. A finished job holds none.
+     pub fn held_pages(&self, id: u64) -> Option<u8> {
+         let mut done = false;
+@@ -208,7 +232,7 @@ pub fn cancel(ledger: &mut Ledger, job: &mut Held) -> bool
+     ensures flag { result ≡ true → job.new.cancelled ≡ true }
+     ensures size { job.new.pages ≡ job.old.pages }
+ {
+-    if job.cancelled || job.pages > ledger.reserved {
++    if job.cancelled || job.pages > ledger.reserved || ledger.is_unknown(job.id) {
+         return false;
+     }
+     if !ledger.holds_for(job.id, job.pages) {
+diff --git a/printshop/rattle-app/printshop/src/s07_printer.rt b/printshop/rattle-app/printshop/src/s07_printer.rt
+index 1c01b32..d07b69b 100644
+--- a/printshop/rattle-app/printshop/src/s07_printer.rt
++++ b/printshop/rattle-app/printshop/src/s07_printer.rt
+@@ -10,14 +10,14 @@ pub enum Reply {
+     TimedOut,
+ }
+ pub trait Printer {
+-    fn print(&mut self, pages: u8) -> Reply;
++    fn print(&mut self, id: u64, pages: u8) -> Reply;
+ }
+ #[derive(Drop)]
+ pub struct Fake {
+     pub reply: Reply,
+ }
+ impl Printer for Fake {
+-    fn print(&mut self, _pages: u8) -> Reply {
++    fn print(&mut self, _id: u64, _pages: u8) -> Reply {
+         self.reply
+     }
+ }
+@@ -42,7 +42,10 @@ pub fn print_reserved<P: Printer>(printer: &mut P, ledger: &mut Ledger, id: u64)
+ {
+     match ledger.held_pages(id) {
+         Some(pages) => {
+-            let reply = printer.print(pages);
++            if !ledger.begin_print(id) {
++                return None;
++            }
++            let reply = printer.print(id, pages);
+             match reply {
+                 Reply::Done => {
+                     ledger.settle_job(id);
+diff --git a/printshop/rattle-app/printshop/src/shop.rt b/printshop/rattle-app/printshop/src/shop.rt
+index eb7ef9e..8408268 100644
+--- a/printshop/rattle-app/printshop/src/shop.rt
++++ b/printshop/rattle-app/printshop/src/shop.rt
+@@ -1,5 +1,5 @@
+ //! The finished shop as a command-line program. It reads one command per line and answers each with
+-//! the ledger that results, so the Rust, Rattle and Blood shops can be compared line by line.
++//! the ledger that results, so the Rust and Rattle shops can be compared line by line.
+ //!
+ //! Exit status 0 means every line was understood; 2 means a line was not, and nothing after it was
+ //! run. It is a second program in the same package: it takes the same modules, and so the same proofs.
+@@ -28,7 +28,7 @@ fn stage_of(ledger: &Ledger, id: u64) -> Option<Stage> {
+         }
+     }
+     match ledger.held_pages(id) {
+-        Some(_) => Some(Stage::Pending),
++        Some(_) => if ledger.is_unknown(id) { Some(Stage::Unknown) } else { Some(Stage::Pending) },
+         None => None,
+     }
+ }
+@@ -87,6 +87,7 @@ fn answer(shop: &mut Shop, words: &[&str]) -> Option<String> {
+             let id: u64 = id.parse().ok()?;
+             match stage_of(&shop.ledger, id) {
+                 Some(Stage::Pending) => format!("pending {}", shop.ledger.held_pages(id)?),
++                Some(Stage::Unknown) => format!("outcome-unknown {}", shop.ledger.held_pages(id)?),
+                 Some(Stage::Settled) => "settled".into(),
+                 Some(Stage::Released) => "released".into(),
+                 Some(Stage::Cancelled) => "cancelled".into(),
+@@ -97,8 +98,8 @@ fn answer(shop: &mut Shop, words: &[&str]) -> Option<String> {
+         ["reconcile", id, finding] => {
+             let id: u64 = id.parse().ok()?;
+             let (done, word) = match finding {
+-                "printed" => (shop.ledger.settle_job(id), "settled"),
+-                "not-printed" => (shop.ledger.release_job(id), "released"),
++                "printed" => (shop.ledger.is_unknown(id) && shop.ledger.settle_job(id), "settled"),
++                "not-printed" => (shop.ledger.is_unknown(id) && shop.ledger.release_job(id), "released"),
+                 _ => return None,
+             };
+             if done { word.into() } else { "unchanged".into() }
+@@ -153,6 +154,9 @@ fn main() -> u8 {
+             shop.ledger.reserved(),
+             pending_pages(&shop.ledger)
+         );
++    } else {
++        println!("missing open");
++        return 2;
+     }
+     0
+ }
+diff --git a/printshop/rust-app/src/bin/shop.rs b/printshop/rust-app/src/bin/shop.rs
+index 553c7e7..26e556c 100644
+--- a/printshop/rust-app/src/bin/shop.rs
++++ b/printshop/rust-app/src/bin/shop.rs
+@@ -67,6 +67,7 @@ fn answer(shop: &mut Shop, words: &[&str]) -> Option<String> {
+             let id = id.parse().ok()?;
+             match shop.ledger.status(id) {
+                 Some(Stage::Pending) => format!("pending {}", shop.ledger.held_pages(id)?),
++                Some(Stage::Unknown) => format!("outcome-unknown {}", shop.ledger.held_pages(id)?),
+                 Some(Stage::Settled) => "settled".into(),
+                 Some(Stage::Released) => "released".into(),
+                 Some(Stage::Cancelled) => "cancelled".into(),
+@@ -77,8 +78,14 @@ fn answer(shop: &mut Shop, words: &[&str]) -> Option<String> {
+         ["reconcile", id, finding] => {
+             let id = id.parse().ok()?;
+             let (done, word) = match finding {
+-                "printed" => (shop.ledger.settle_job(id), "settled"),
+-                "not-printed" => (shop.ledger.release_job(id), "released"),
++                "printed" => (
++                    shop.ledger.is_unknown(id) && shop.ledger.settle_job(id),
++                    "settled",
++                ),
++                "not-printed" => (
++                    shop.ledger.is_unknown(id) && shop.ledger.release_job(id),
++                    "released",
++                ),
+                 _ => return None,
+             };
+             if done {
+@@ -97,7 +104,7 @@ fn main() -> ExitCode {
+         let Ok(line) = line else {
+             return ExitCode::from(2);
+         };
+-        let words: Vec<&str> = line.split_whitespace().collect();
++        let words: Vec<&str> = line.split_ascii_whitespace().collect();
+         if words.first().is_none_or(|word| word.starts_with('#')) {
+             continue;
+         }
+@@ -124,6 +131,9 @@ fn main() -> ExitCode {
+             state(&shop.ledger),
+             shop.ledger.pending_pages()
+         );
++    } else {
++        println!("missing open");
++        return ExitCode::from(2);
+     }
+     ExitCode::SUCCESS
+ }
+diff --git a/printshop/rust-app/src/s04_ledger.rs b/printshop/rust-app/src/s04_ledger.rs
+index 98d75b9..d174dc1 100644
+--- a/printshop/rust-app/src/s04_ledger.rs
++++ b/printshop/rust-app/src/s04_ledger.rs
+@@ -2,10 +2,11 @@
+ use crate::s01_pages::{debit, try_debit};
+ use crate::s02_jobs::Refusal;
+ 
+-/// Where a job's reservation stands. Every stage but `Pending` is final.
++/// Where a job's reservation stands. Pending and Unknown are active; the other stages are final.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub enum Stage {
+     Pending,
++    Unknown,
+     Settled,
+     Released,
+     Cancelled,
+@@ -20,6 +21,7 @@ pub struct Ledger {
+     reserved: u8,
+     holds: Vec<(u64, u8)>,     // what each job id reserved
+     closed: Vec<(u64, Stage)>, // how each finished job ended
++    sent: Vec<u64>,            // transmission attempted; outcome may be unknown
+ }
+ 
+ impl Ledger {
+@@ -29,6 +31,7 @@ impl Ledger {
+             reserved: 0,
+             holds: Vec::new(),
+             closed: Vec::new(),
++            sent: Vec::new(),
+         }
+     }
+     pub fn available(&self) -> u8 {
+@@ -68,7 +71,26 @@ impl Ledger {
+         if let Some(&(_, stage)) = self.closed.iter().find(|&&(seen, _)| seen == id) {
+             return Some(stage);
+         }
+-        self.held_pages(id).map(|_| Stage::Pending)
++        self.held_pages(id).map(|_| {
++            if self.sent.contains(&id) {
++                Stage::Unknown
++            } else {
++                Stage::Pending
++            }
++        })
++    }
++
++    /// Marks the attempt before external I/O. Never send an id twice.
++    pub fn begin_print(&mut self, id: u64) -> bool {
++        if self.status(id) != Some(Stage::Pending) {
++            return false;
++        }
++        self.sent.push(id);
++        true
++    }
++
++    pub fn is_unknown(&self, id: u64) -> bool {
++        self.status(id) == Some(Stage::Unknown)
+     }
+ 
+     /// The pages a job still holds. A finished job holds none.
+@@ -139,7 +161,7 @@ pub struct Held {
+ /// Returns whether pages came back. Only a pending job gives its pages back,
+ /// and only once, even if the job was copied.
+ pub fn cancel(ledger: &mut Ledger, job: &mut Held) -> bool {
+-    if job.cancelled || job.pages > ledger.reserved {
++    if job.cancelled || job.pages > ledger.reserved || ledger.is_unknown(job.id) {
+         return false;
+     }
+     if !ledger.holds_for(job.id, job.pages) {
+diff --git a/printshop/rust-app/src/s07_printer.rs b/printshop/rust-app/src/s07_printer.rs
+index e7cc458..2c973d2 100644
+--- a/printshop/rust-app/src/s07_printer.rs
++++ b/printshop/rust-app/src/s07_printer.rs
+@@ -10,13 +10,13 @@ pub enum Reply {
+     TimedOut,
+ }
+ pub trait Printer {
+-    fn print(&mut self, pages: u8) -> Reply;
++    fn print(&mut self, id: u64, pages: u8) -> Reply;
+ }
+ pub struct Fake {
+     pub reply: Reply,
+ }
+ impl Printer for Fake {
+-    fn print(&mut self, _pages: u8) -> Reply {
++    fn print(&mut self, _id: u64, _pages: u8) -> Reply {
+         self.reply
+     }
+ }
+@@ -34,7 +34,10 @@ pub fn still_held(reply: Reply, held: u8) -> u8 {
+ /// keep holding when unknown. A job that is not pending is never sent.
+ pub fn print_reserved(p: &mut impl Printer, ledger: &mut Ledger, id: u64) -> Option<Reply> {
+     let pages = ledger.held_pages(id)?;
+-    let reply = p.print(pages);
++    if !ledger.begin_print(id) {
++        return None;
++    }
++    let reply = p.print(id, pages);
+     match reply {
+         Reply::Done => {
+             ledger.settle_job(id);
+@@ -109,6 +112,38 @@ mod tests {
+         assert_eq!(ledger.model(), (7, 3));
+     }
+ 
++    #[test]
++    fn lost_reply_does_not_send_or_refund_twice() {
++        struct Counted(u8);
++        impl Printer for Counted {
++            fn print(&mut self, id: u64, pages: u8) -> Reply {
++                assert_eq!((id, pages), (1, 4));
++                self.0 += 1; // physical output occurred; reply was lost
++                Reply::TimedOut
++            }
++        }
++        let mut ledger = Ledger::new(10);
++        assert!(ledger.hold(1, 4));
++        let mut printer = Counted(0);
++        assert_eq!(
++            print_reserved(&mut printer, &mut ledger, 1),
++            Some(Reply::TimedOut)
++        );
++        assert!(ledger.is_unknown(1));
++        assert_eq!(print_reserved(&mut printer, &mut ledger, 1), None);
++        let mut job = crate::s04_ledger::Held {
++            id: 1,
++            pages: 4,
++            cancelled: false,
++        };
++        assert!(!crate::s04_ledger::cancel(&mut ledger, &mut job));
++        assert_eq!(printer.0, 1);
++        assert_eq!(ledger.model(), (6, 4));
++        assert!(ledger.settle_job(1)); // authoritative result
++        assert!(!ledger.release_job(1));
++        assert_eq!(ledger.model(), (6, 0));
++    }
++
+     #[test]
+     fn three_replies() {
+         for (reply, expect) in [
+diff --git a/printshop/rust-app/tests/transcripts.rs b/printshop/rust-app/tests/transcripts.rs
+index 5af0364..e05123e 100644
+--- a/printshop/rust-app/tests/transcripts.rs
++++ b/printshop/rust-app/tests/transcripts.rs
+@@ -15,6 +15,7 @@ fn every_transcript_matches() {
+         let mut child = Command::new(env!("CARGO_BIN_EXE_shop"))
+             .stdin(Stdio::piped())
+             .stdout(Stdio::piped())
++            .stderr(Stdio::piped())
+             .spawn()
+             .expect("the shop starts");
+         let text = std::fs::read(&input).expect("the transcript");
+@@ -28,9 +29,14 @@ fn every_transcript_matches() {
+         let said = String::from_utf8(done.stdout).expect("text");
+         let want = std::fs::read_to_string(input.with_extension("out")).expect("expected output");
+         assert_eq!(said, want, "{}", input.display());
+-        let status = if want.contains("bad line") { 2 } else { 0 };
++        let status: i32 = std::fs::read_to_string(input.with_extension("status"))
++            .expect("expected exit status")
++            .trim()
++            .parse()
++            .expect("integer exit status");
++        assert!(done.stderr.is_empty(), "unexpected stderr: {}", input.display());
+         assert_eq!(done.status.code(), Some(status), "{}", input.display());
+         seen += 1;
+     }
+-    assert!(seen >= 4, "only {seen} transcripts were found");
++    assert_eq!(seen, 6, "missing or unexpected transcript");
+ }
+diff --git a/printshop/transcripts/README.md b/printshop/transcripts/README.md
+index ea8fe97..d7acfde 100644
+--- a/printshop/transcripts/README.md
++++ b/printshop/transcripts/README.md
+@@ -1,16 +1,16 @@
+ # Shared transcripts
+ 
+-Each `.txt` file is a list of commands for the finished shop, and the `.out` file beside it is everything the shop must say in reply. The Rust, Rattle and Blood applications read the same files, so they can be compared line by line, including the ledger after every command.
++Each `.txt` file is a list of commands for the finished shop, and the `.out` file beside it is everything the shop must say in reply. The Rust and Rattle applications read the same files, so they can be compared line by line, including the ledger after every command. Each fixture also requires a .status file containing the exact exit code; stderr must be empty. Commands use ASCII whitespace. An empty session is invalid.
+ 
+ | Command | Meaning |
+ | --- | --- |
+ | `open CREDIT` | open the shop; must come first |
+ | `submit ID PAGES` | ask for pages; sending it again gets the first answer |
+-| `print ID done\|refused\|timeout` | send a held job to a printer that answers this way |
+-| `cancel ID` | give back a pending job's pages |
++| `print ID done\|refused\|timeout` | send a pending job once to a printer that answers this way |
++| `cancel ID` | give back a pending (never sent) job's pages |
+ | `status ID` | where the job stands |
+-| `reconcile ID printed\|not-printed` | settle a job after looking in the output tray |
++| `reconcile ID printed\|not-printed` | reconcile an unknown outcome after authoritative confirmation |
+ 
+ A line that is none of these ends the run with exit status 2.
+ 
+-Run one with `cargo run --bin shop < ../transcripts/lifecycle.txt` from `rust-app`, `bazel run //printshop:printshop.shop < ../transcripts/lifecycle.txt` from `rattle-app`, or `blood run printshop.shop.main < ../transcripts/lifecycle.txt` from `blood-app`.
++Run one with `cargo run --bin shop < ../transcripts/lifecycle.txt` from `rust-app`, `bazel run //printshop:printshop.shop < ../transcripts/lifecycle.txt` from `rattle-app`.
+diff --git a/printshop/transcripts/bad-line.status b/printshop/transcripts/bad-line.status
+new file mode 100644
+index 0000000..0cfbf08
+--- /dev/null
++++ b/printshop/transcripts/bad-line.status
+@@ -0,0 +1 @@
++2
+diff --git a/printshop/transcripts/empty.out b/printshop/transcripts/empty.out
+new file mode 100644
+index 0000000..c8102e9
+--- /dev/null
++++ b/printshop/transcripts/empty.out
+@@ -0,0 +1 @@
++missing open
+diff --git a/printshop/transcripts/empty.status b/printshop/transcripts/empty.status
+new file mode 100644
+index 0000000..0cfbf08
+--- /dev/null
++++ b/printshop/transcripts/empty.status
+@@ -0,0 +1 @@
++2
+diff --git a/printshop/transcripts/empty.txt b/printshop/transcripts/empty.txt
+new file mode 100644
+index 0000000..b8789f8
+--- /dev/null
++++ b/printshop/transcripts/empty.txt
+@@ -0,0 +1 @@
++# no open
+diff --git a/printshop/transcripts/lifecycle.out b/printshop/transcripts/lifecycle.out
+index d7e93c6..7459199 100644
+--- a/printshop/transcripts/lifecycle.out
++++ b/printshop/transcripts/lifecycle.out
+@@ -11,7 +11,7 @@ cancelled available=11 reserved=5
+ not-cancelled available=11 reserved=5
+ cancelled available=11 reserved=5
+ no-reply available=11 reserved=5
+-pending 5 available=11 reserved=5
++outcome-unknown 5 available=11 reserved=5
+ released available=16 reserved=0
+ unchanged available=16 reserved=0
+ released available=16 reserved=0
+diff --git a/printshop/transcripts/lifecycle.status b/printshop/transcripts/lifecycle.status
+new file mode 100644
+index 0000000..573541a
+--- /dev/null
++++ b/printshop/transcripts/lifecycle.status
+@@ -0,0 +1 @@
++0
+diff --git a/printshop/transcripts/refusals.status b/printshop/transcripts/refusals.status
+new file mode 100644
+index 0000000..573541a
+--- /dev/null
++++ b/printshop/transcripts/refusals.status
+@@ -0,0 +1 @@
++0
+diff --git a/printshop/transcripts/replies.out b/printshop/transcripts/replies.out
+index 73c8b4b..bacfd11 100644
+--- a/printshop/transcripts/replies.out
++++ b/printshop/transcripts/replies.out
+@@ -6,10 +6,12 @@ printer-refused available=4 reserved=8
+ released available=4 reserved=8
+ accepted available=4 reserved=8
+ no-reply available=4 reserved=8
+-no-reply available=4 reserved=8
+-cancelled available=8 reserved=4
+-not-sent available=8 reserved=4
+-settled available=8 reserved=0
+-not-cancelled available=8 reserved=0
+-not-sent available=8 reserved=0
+-final available=8 reserved=0 pending=0
++not-sent available=4 reserved=8
++not-cancelled available=4 reserved=8
++not-sent available=4 reserved=8
++settled available=4 reserved=4
++unchanged available=4 reserved=4
++printed available=4 reserved=0
++not-cancelled available=4 reserved=0
++not-sent available=4 reserved=0
++final available=4 reserved=0 pending=0
+diff --git a/printshop/transcripts/replies.status b/printshop/transcripts/replies.status
+new file mode 100644
+index 0000000..573541a
+--- /dev/null
++++ b/printshop/transcripts/replies.status
+@@ -0,0 +1 @@
++0
+diff --git a/printshop/transcripts/replies.txt b/printshop/transcripts/replies.txt
+index 1601aed..7696d80 100644
+--- a/printshop/transcripts/replies.txt
++++ b/printshop/transcripts/replies.txt
+@@ -10,6 +10,8 @@ print 2 timeout
+ print 2 timeout
+ cancel 2
+ print 2 done
++reconcile 2 printed
+ reconcile 3 printed
++print 3 done
+ cancel 3
+ print 3 refused
+diff --git a/printshop/transcripts/unicode-space.out b/printshop/transcripts/unicode-space.out
+new file mode 100644
+index 0000000..1b62339
+--- /dev/null
++++ b/printshop/transcripts/unicode-space.out
+@@ -0,0 +1 @@
++bad line 1
+diff --git a/printshop/transcripts/unicode-space.status b/printshop/transcripts/unicode-space.status
+new file mode 100644
+index 0000000..0cfbf08
+--- /dev/null
++++ b/printshop/transcripts/unicode-space.status
+@@ -0,0 +1 @@
++2
+diff --git a/printshop/transcripts/unicode-space.txt b/printshop/transcripts/unicode-space.txt
+new file mode 100644
+index 0000000..686e12b
+--- /dev/null
++++ b/printshop/transcripts/unicode-space.txt
+@@ -0,0 +1 @@
++open 10
+diff --git a/records/rattle-run-results.md b/records/rattle-run-results.md
+index 4e06f76..a3e380f 100644
+--- a/records/rattle-run-results.md
++++ b/records/rattle-run-results.md
+@@ -29,3 +29,7 @@ The first error of each failure was the same with both compilers:
+ - All main book chapter packages pass; debit_broken fails as intended.
+ - Print shop compiles, passes its test and runs with proofs off. Its proofs are not complete.
+ - Not tested: `broken/` controls, checkpoint snapshots, the `blood-*` and `verified-*` repos.
++
++## 2027-01-01 — later audit baseline
++
++[Run 53114686992](https://github.com/opendomain/rattle-book-code/actions/runs/53114686992) reported 56 passing roles, including ten checkpoint builds and the shared CLI stdout comparison. The results above are historical, not current proof evidence. The revised evidence schema deliberately invalidates these records; a fresh run is required for the revised application and additional checkpoint test/run targets.
+diff --git a/records/verified.json b/records/verified.json
+new file mode 100644
+index 0000000..74fbd9a
+--- /dev/null
++++ b/records/verified.json
+@@ -0,0 +1,394 @@
++{
++  "examples/intro/midpoint": {
++    "hash": "85bd33b5cf10ab516c11bc3e35497efdec43790df55d9242a200ed7e5ab2b215",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "examples/intro/normalize": {
++    "hash": "38fd4d7b9b56e1cdcbe8e21bccefc8db8f6b6f2bd6ef8de3d97f2daf9e34b5e7",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "examples/ch02/debit": {
++    "hash": "54309f9b1209d56cdf3108c9dfd51d203341cced603227ca646733efc00bd009",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "examples/ch09/append": {
++    "hash": "496bb19545cc96476bddf6046ba811dd7a76f6dabd76b42f21575118c2d67836",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "examples/ch13/prefix": {
++    "hash": "efd556844e78cd90dbf5f81e7b1e1e614d6385535b09a70d8d247bcc85940e91",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "examples/ch17/move_pages": {
++    "hash": "a559acaae2f52b104323a8205c74639bc7f81752d28d1a1f7570513042876507",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "examples/ch20/running": {
++    "hash": "cd4604408031eb6200a69cffbc9727d61e976b10705a854c66dc75b5213c6d66",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "examples/ch14/totals": {
++    "hash": "720a52250f8f5aa3b46e1604421ee3ef422ab464d47a1c8305b8ec808e5eb055",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "examples/ch14/report": {
++    "hash": "be85a7ad37b282af0b46e3f8fb33e2b57fd8fd7d329bcc3f91ca05a2323814a5",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "examples/ch02/debit_broken": {
++    "hash": "366938f9a707848e727fd8671a687b28852591826566437d79f231cd911774db",
++    "result": "rejected",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "printshop/rattle-app/printshop:code": {
++    "hash": "65e97704ba9a99dbe342987fd5b5cc8a18330bf52b0b850e032c37b326fd4d43",
++    "result": "compiled",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "printshop/rattle-app/printshop": {
++    "hash": "e1b2cd3786f656c57df10c78aaf347d0b20cd1339dc9c9723e34299cddc2bde1",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "printshop/rattle-app/printshop:test": {
++    "hash": "e59d0e495ff7d8562316c8c6bfff0099edb09cd831088f0a1522d2ada3414ce9",
++    "result": "tested",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "printshop/rattle-app/printshop:run": {
++    "hash": "b7635ae79dc3d9b90a60fb8ba86d15704e3afb44df37b2b53220e2e8f1206566",
++    "result": "ran",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "printshop/rattle-app/printshop:o3": {
++    "hash": "6326e3ae4acb7e92ab0879986a45927bee470c1d750f4ece50c665458665cb7b",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "printshop/rattle-app/dialect": {
++    "hash": "df201bbafbe08c2a20149508024fee59331a87ac6e74419353df32292a593c10",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "printshop/rattle-app/ffi": {
++    "hash": "951f4ca7fe685a6cca501608f465e7b7a14ed559812c01c2649efc669d4e8ec2",
++    "result": "unproved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "printshop/rattle-app/broken/debit": {
++    "hash": "418fb38dd1695ce15e4b5254d6c3a14e00a27d1c0f5835cfd21079c9f57bd1db",
++    "result": "rejected",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "printshop/rattle-app/broken/shortcut": {
++    "hash": "19ad257030815769c61f90cf4913a82bd6def6629b2fddb523d23d547312c06a",
++    "result": "rejected",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "printshop/rattle-app/broken/lazy": {
++    "hash": "4227bf81e65ac15d462e60a33d102f392ee129dcbe0f9f510bcb70dafd392e7d",
++    "result": "rejected",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "printshop/rattle-app/broken/midpoint": {
++    "hash": "081153cc0aab9711e8231e42d2a0f5c00beacaba464f6784effe9a57b02e9a2c",
++    "result": "rejected",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "examples/ch05/constants": {
++    "hash": "9b80983c08311e85b934a2ad005a21e47e36262f76d5a190dd612f2516474ca3",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "examples/ch05/edges": {
++    "hash": "60eb94ac714bf72761c509fee6a6b184e4ac86a81c06c9a6cdb20063e6f5bcf0",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "examples/ch07/bounds": {
++    "hash": "d59b9d9f2a2d8c34d4229b717039add2ff0080603a643340a482fa422c334d2a",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "examples/ch07/bounds_broken": {
++    "hash": "493dc0a8a8cee5d31815635ac08dd5ac1120c3eeaeb4ccccecc4d2053b297060",
++    "result": "rejected",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "examples/ch08/slots": {
++    "hash": "9d53918d34b349d3cb37f87b52c25bf0c6d01a725ea8c2c2688fc1e9a21277a7",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "examples/ch10/countdown": {
++    "hash": "75f5027d6ee568d7b6a8907323b6083457f3511c14328a62e1ef17b840672ab8",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "examples/ch12/cards": {
++    "hash": "2723518857dd071902015f44990fab4c98a49855981dff27900c9f421ca0afc9",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "examples/ch14/mixed": {
++    "hash": "1ec30d2c6cf850189ae2f4208a2ee8cc7ec45cd015be9542b298529139d68b91",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "examples/ch16/frugal": {
++    "hash": "4eab97202193cb3aeb4bf789e0df4515ff8ea719eaa22d706a8fced0265ed5fb",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "examples/ch17/nested": {
++    "hash": "715f5a19aa8a65c2213f038456a6d6bed95ab32c4ae622a7efcc5e40109486b7",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "examples/ch18/block": {
++    "hash": "71f72650cea721a84d756b18c1695055ad042fd87c5ac36e70db125b2f24b985",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "examples/ch17/channel": {
++    "hash": "cb82b2b30dedd520b9427b35a5b257090de3bd7d4d6b993b66d7eec9319046f6",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "examples/ch20/assembly": {
++    "hash": "f397e7c2f9a40aed985a711116fd53d666bf2f9bdadc7191b344106c148c7a9e",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "examples/ch02/caller": {
++    "hash": "15c87c6aa1f83f6709204350405c2afb00a4ca6edbe9d60fabcd4ae0bd5f81c7",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "examples/ch07/fallible": {
++    "hash": "42e1998a2078ff64947933b48637655b11d12fc80a0516b6a58a37040902d2bf",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "examples/ch08/ticket": {
++    "hash": "9cda6e6a9c58268372bc474dca6a8f015e960de0f96fe15589deeb82fb6f72b6",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "examples/ch13/recurse": {
++    "hash": "5f57058d63dce840ad765c052f16cc90b31b1ec488a223f7eda31c6d213a8c76",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "examples/ch17/cancel": {
++    "hash": "8ee1e1432f9afec96f7e641a6d8d762f88ab0d02f7f59b02bb680261dee5533d",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "examples/ch20/lanes": {
++    "hash": "e4b50c3ada0aab18ebf40618d7c4275583780735db53218ed5ad1fbe185a4345",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "examples/ch02/caller_weak": {
++    "hash": "e960298f5189b2b2c332680e989af4c067a72821f00cb77d0621bece3e2cc4a4",
++    "result": "rejected",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "examples/ch12/hostile": {
++    "hash": "3d863cabc294fc626ef35a7ca4e000da895c6f42f2775b9d0ecc4d9c1149cc37",
++    "result": "rejected",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "examples/ch13/recurse_broken": {
++    "hash": "5fcf8dcc7a710795cf39737b67e03e86ed5aa2a9a309ff0ad2de3207d3c9ad3d",
++    "result": "rejected",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "examples/ch04/hole": {
++    "hash": "5d2c42120995cde990d7a342ccf2342d19cfbda54ad925d682b6680fd40b054a",
++    "result": "refused",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "examples/ch08/ticket_broken": {
++    "hash": "c4d1c9162ce86ce214661234dc83906285251915fe263a5cb51a79da01c4ef62",
++    "result": "refused",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "printshop/rattle-app/printshop:shop": {
++    "hash": "d363934456a096b0f545b2a8ac8e752c30b825cf34073b1c69435f7923ee4586",
++    "result": "answers",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "printshop/checkpoints/stage01/rattle-app/printshop": {
++    "hash": "4f601934144bb8c0b08323f5855f08528dcbedd2a079297bf5d036edf9e482ce",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "printshop/checkpoints/stage02/rattle-app/printshop": {
++    "hash": "bad347e8dd4195be86fa509248073a3239306faa02aad5b4cd7edb1c5744212f",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "printshop/checkpoints/stage03/rattle-app/printshop": {
++    "hash": "e97f65cdc4fa92f075f9e3759d8b6467c7dd40ee17fa4936f68202b72a4ba570",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "printshop/checkpoints/stage04/rattle-app/printshop": {
++    "hash": "13bdaf6f3935c66b8fa9bd0ab494bbb2a6286d56ef2af80151acfd78849f4124",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "printshop/checkpoints/stage05/rattle-app/printshop": {
++    "hash": "964d54f2410a6ff4d1cdeec37a2aaf393b02e1776f79d70f5623d0a0c75699ef",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "printshop/checkpoints/stage06/rattle-app/printshop": {
++    "hash": "75c75ce9347d1390bd6196cc94c05645ce7bd9cb0b42b1991cf8c2a6d708102b",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "printshop/checkpoints/stage07/rattle-app/printshop": {
++    "hash": "c9e5cc8ea2b5f6ea0b8b0bf250a78a1cbe46e0ef400e091587a7c699648b13ed",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "printshop/checkpoints/stage08/rattle-app/printshop": {
++    "hash": "e2b3e5e64b8b78904e187580caf0f04d3cc44fb8f509f7ccd04fc8e7a31ead67",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "printshop/checkpoints/stage09/rattle-app/printshop": {
++    "hash": "beba775039ac6f58e7725c7653839921527bedc07e64391bf34a09882cff7088",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  },
++  "printshop/checkpoints/stage10/rattle-app/printshop": {
++    "hash": "9fa692aa08e85ad8ade8b896651a155775e795d99ba7ffc3b7485602842e9a07",
++    "result": "proved",
++    "date": "2027-01-01",
++    "compiler": "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0",
++    "run": "53114686992"
++  }
++}
+diff --git a/tools/check_all.py b/tools/check_all.py
+index 6fca3fe..e033bec 100644
+--- a/tools/check_all.py
++++ b/tools/check_all.py
+@@ -48,7 +48,7 @@ def rust_examples():
+                 else:
+                     command = [sys.executable, "-I", str(path)] if path.suffix == ".py" else ["sh", str(path)]
+                 code, out, err = sh(command, tmp)
+-                check(code == 0 and out.strip() in expected["printed"][name], f"{name} prints what the book shows", out + err)
++                check(code == 0 and bool(expected["printed"][name]) and all(out.strip() == wanted for wanted in expected["printed"][name]), f"{name} prints what the book shows", out + err)
+                 continue
+             code, _, err = sh(["rustc", "--edition", "2024", "--test", str(path), "-o", f"{tmp}/t"], tmp)
+             if not check(code == 0, f"{name} compiles", err):
+@@ -109,7 +109,8 @@ def main():
+     rust_examples()
+     print_shop()
+     if "--rattle" in sys.argv:
+-        rattle_packages()
++        code, out, err = sh([sys.executable, str(ROOT / "tools/verify.py")], ROOT, timeout=21600)
++        check(code == 0, "complete pinned Rattle verification", out + err)
+     print(f"{len(failures)} failed")
+     for what in failures:
+         print("  " + what)
+diff --git a/tools/test_verify.py b/tools/test_verify.py
+new file mode 100644
+index 0000000..1e4678e
+--- /dev/null
++++ b/tools/test_verify.py
+@@ -0,0 +1,46 @@
++"""Fast host-only regression tests for the release and transcript gates."""
++import datetime
++import os
++import pathlib
++import tempfile
++import types
++import unittest
++from unittest.mock import patch
++import verify
++
++class VerifyTests(unittest.TestCase):
++    def test_provenance_and_hash(self):
++        name = next(iter(verify.TARGETS))
++        rec = dict(schema=2, hash=verify.crate_hash(name), result=verify.TARGETS[name][1],
++                   compiler=verify.COMPILER_SHA, upstream=(verify.ROOT / "RATTLE_COMMIT").read_text().strip(),
++                   commit="a"*40, log_sha256="b"*64, run="42", attempt="1",
++                   date=datetime.date.today().isoformat())
++        self.assertTrue(verify.record_valid(name, rec))
++        for k, v in {"compiler":"bogus","run":"bogus","date":"1900-01-01","hash":"wrong"}.items():
++            self.assertFalse(verify.record_valid(name, dict(rec, **{k:v})))
++        with patch.dict(os.environ, {"GITHUB_RUN_ID":"43", "GITHUB_RUN_ATTEMPT":"1", "GITHUB_SHA":"a"*40}):
++            self.assertFalse(verify.record_valid(name, rec, exact=True))
++
++    def test_answers_reject_wrong_status_and_stderr(self):
++        name = next(k for k,v in verify.TARGETS.items() if v[1]=="answers")
++        def run(*a, **kw):
++            script=pathlib.Path(kw["stdin"].name)
++            return types.SimpleNamespace(stdout=script.with_suffix(".out").read_text(), returncode=99, stderr="")
++        with patch.object(verify, "bazel", return_value=(0,"mock")), patch.object(verify.subprocess,"run",side_effect=run):
++            self.assertFalse(verify.run(name)[0])
++
++    def test_empty_fixtures(self):
++        name = next(k for k,v in verify.TARGETS.items() if v[1]=="answers")
++        with tempfile.TemporaryDirectory() as d, patch.object(verify, "TRANSCRIPTS", pathlib.Path(d)), patch.object(verify,"bazel",return_value=(0,"mock")):
++            self.assertFalse(verify.run(name)[0])
++
++    def test_all_fixtures_match_mocked_process(self):
++        name = next(k for k,v in verify.TARGETS.items() if v[1]=="answers")
++        def run(*a, **kw):
++            script=pathlib.Path(kw["stdin"].name)
++            return types.SimpleNamespace(stdout=script.with_suffix(".out").read_text(), returncode=int(script.with_suffix(".status").read_text()), stderr="")
++        with patch.object(verify,"bazel",return_value=(0,"mock")), patch.object(verify.subprocess,"run",side_effect=run):
++            self.assertTrue(verify.run(name)[0])
++
++if __name__ == "__main__":
++    unittest.main()
+diff --git a/tools/verify.py b/tools/verify.py
+index 4c5c801..25793db 100644
+--- a/tools/verify.py
++++ b/tools/verify.py
+@@ -62,6 +62,8 @@ def _targets():
+     for stage in sorted((ROOT / "printshop/checkpoints").glob("stage*/rattle-app")):
+         workspace = stage.relative_to(ROOT).as_posix()
+         add(f"{workspace}/printshop", workspace, "proved", ["build", "//printshop:printshop"])
++        add(f"{workspace}/printshop:test", workspace, "tested", ["test", "--test_output=errors", "//printshop:printshop_test"])
++        add(f"{workspace}/printshop:run", workspace, "ran", ["run", "//printshop:printshop"])
+     return t
+ 
+ TARGETS = _targets()
+@@ -73,9 +75,11 @@ def crate_hash(name):
+     """Hash everything a result depends on: compiler, toolchain files, sources and local dependencies."""
+     workspace = ROOT / TARGETS[name][0]
+     h = hashlib.sha256((ROOT / "RATTLE_COMMIT").read_bytes().strip() + COMPILER_SHA.encode())
+-    h.update(" ".join(TARGETS[name][3]).encode())
++    h.update(json.dumps(TARGETS[name], ensure_ascii=False).encode())
++    h.update(b"evidence-schema-2")
+     todo, seen = [package_dir(name)], set()
+     files = [workspace / f for f in ("MODULE.bazel", ".bazelrc", ".bazelversion")]
++    files += [ROOT / "tools/verify.py", ROOT / "tools/ci_setup.sh"]
+     while todo:
+         package = todo.pop()
+         if package in seen:
+@@ -87,7 +91,7 @@ def crate_hash(name):
+             todo += [workspace / dep for dep in re.findall(r'"//([^":]+)', build.read_text(encoding="utf-8"))
+                      if (workspace / dep).is_dir()]
+     if TARGETS[name][1] == "answers":
+-        files += sorted(TRANSCRIPTS.glob("*.txt")) + sorted(TRANSCRIPTS.glob("*.out"))
++        files += sorted(TRANSCRIPTS.glob("*.txt")) + sorted(TRANSCRIPTS.glob("*.out")) + sorted(TRANSCRIPTS.glob("*.status"))
+     for f in files:
+         if f.is_file():
+             h.update(f.relative_to(ROOT).as_posix().encode())
+@@ -111,23 +115,91 @@ def check_toolchain(any_compiler=False):
+                               capture_output=True, text=True).stdout.strip()
+         if head != pinned:
+             sys.exit(f"{rattle.parent} is at '{head}', but the book pins {pinned}")
++        dirty = subprocess.run(["git", "-C", str(rattle.parent), "status", "--porcelain", "--untracked-files=no"],
++                               capture_output=True, text=True, check=True).stdout
++        if dirty.strip():
++            sys.exit(f"{rattle.parent} has modified tracked upstream files")
+         compiler = rattle / "build/rattle"
+         if not compiler.is_file() or not any_compiler and hashlib.sha256(compiler.read_bytes()).hexdigest() != COMPILER_SHA:
+             sys.exit(f"{compiler} is not the pinned compiler")
+ 
++FIXTURES = {"bad-line", "empty", "lifecycle", "refusals", "replies", "unicode-space"}
++
++def transcript_files():
++    for suffix in (".txt", ".out", ".status"):
++        found = {p.stem for p in TRANSCRIPTS.glob("*" + suffix)}
++        if found != FIXTURES:
++            raise ValueError(f"transcript {suffix}: missing={FIXTURES-found}, extra={found-FIXTURES}")
++    scripts = sorted(TRANSCRIPTS.glob("*.txt"))
++    for script in scripts:
++        if script.with_suffix(".status").read_text().strip() not in ("0", "2"):
++            raise ValueError(f"invalid expected status for {script.name}")
++    return scripts
++
++def file_hash(path):
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++def record_valid(name, record, *, exact=False):
++    # Historical source evidence is distinct from a current-run release attestation.
++    if not isinstance(record, dict):
++        return False
++    if (record.get("schema") != 2 or record.get("hash") != crate_hash(name)
++            or record.get("result") != TARGETS[name][1] or record.get("compiler") != COMPILER_SHA
++            or record.get("upstream") != (ROOT / "RATTLE_COMMIT").read_text().strip()
++            or not re.fullmatch(r"[0-9a-f]{40}", str(record.get("commit", "")))
++            or not re.fullmatch(r"[0-9a-f]{64}", str(record.get("log_sha256", "")))
++            or not re.fullmatch(r"[1-9][0-9]*", str(record.get("run", "")))
++            or not re.fullmatch(r"[1-9][0-9]*", str(record.get("attempt", "")))):
++        return False
++    try:
++        date = datetime.date.fromisoformat(record["date"])
++        if date > datetime.date.today() or date.year < 2026:
++            return False
++    except (KeyError, TypeError, ValueError):
++        return False
++    if exact:
++        if (not os.environ.get("GITHUB_RUN_ID") or record["run"] != os.environ.get("GITHUB_RUN_ID")
++                or record["attempt"] != os.environ.get("GITHUB_RUN_ATTEMPT")
++                or record["commit"] != os.environ.get("GITHUB_SHA")):
++            return False
++        log = ROOT / "build" / (re.sub(r"[/:]", "_", name) + ".log")
++        return log.is_file() and file_hash(log) == record["log_sha256"]
++    return True
++
++def proof_policy(name):
++    expected = TARGETS[name][1]
++    if expected not in {"proved", "answers", "tested", "ran", "rejected"}:
++        return True
++    # Check all rules in a verified package, ignoring commented teaching examples.
++    build = package_dir(name) / "BUILD.bazel"
++    policy = re.sub(r"(?m)#.*$", "", build.read_text(encoding="utf-8"))
++    return not re.search(r"\bproved\s*=\s*False\b|\b(?:unproved|axioms)\s*=", policy)
++
+ def run(name):
+     """Return (passed, log)."""
+     workspace, expected, text, command = TARGETS[name]
++    if not proof_policy(name):
++        return False, "unexpected proof exclusion or disabled proof mode"
+     if expected == "answers":
+         code, log = bazel(workspace, command)
+         if code:
+             return False, log
+-        for script in sorted(TRANSCRIPTS.glob("*.txt")):
+-            with script.open("rb") as lines:
+-                got = subprocess.run([str(ROOT / workspace / "bazel-bin/printshop/printshop.shop")],
+-                                     stdin=lines, capture_output=True, text=True, timeout=120).stdout
+-            if got != script.with_suffix(".out").read_text(encoding="utf-8"):
+-                return False, f"error: {script.name} was answered differently:\n{got}\n{log}"
++        try:
++            scripts = transcript_files()
++        except ValueError as e:
++            return False, f"{e}\n{log}"
++        for script in scripts:
++            try:
++                with script.open("rb") as lines:
++                    got = subprocess.run([str(ROOT / workspace / "bazel-bin/printshop/printshop.shop")],
++                                         stdin=lines, capture_output=True, text=True, timeout=120)
++            except (OSError, subprocess.TimeoutExpired) as e:
++                return False, f"{script.name}: {e}\n{log}"
++            status = int(script.with_suffix(".status").read_text().strip())
++            if (got.stdout != script.with_suffix(".out").read_text(encoding="utf-8")
++                    or got.returncode != status or got.stderr):
++                return False, f"error: {script.name}: exit {got.returncode} (expected {status}), stderr={got.stderr!r}, stdout={got.stdout!r}\n{log}"
++            log += f"\nPASS transcript {script.name}: stdout, stderr and exit {status}\n"
+         return True, log
+     if expected == "refused":   # it must not compile, and for the stated reason
+         code, log = bazel(workspace, command)
+@@ -152,14 +224,17 @@ def first_errors(log, limit=30):
+ def main(argv):
+     only = argv[argv.index("--only") + 1] if "--only" in argv else ""
+     any_compiler = "--any-compiler" in argv
++    selected = [n for n in TARGETS if only in n]
++    if not selected:
++        sys.exit("No matching Rattle targets")
+     check_toolchain(any_compiler)
+     (ROOT / "build").mkdir(exist_ok=True)
+     (ROOT / "records").mkdir(exist_ok=True)
+     store = ROOT / ("build/verified-local.json" if any_compiler else "records/verified.json")
+     records = json.loads(store.read_text(encoding="utf-8")) if store.exists() else {}
+-    records = {k: v for k, v in records.items() if k in TARGETS}
++    records = {k: v for k, v in records.items() if k in TARGETS} if only else {}
+     summary, failed, previous = [], [], None
+-    for name in (n for n in TARGETS if only in n):
++    for name in selected:
+         # Each workspace has its own build cache, and keeping them all fills a CI runner's disk.
+         if previous not in (None, TARGETS[name][0]):
+             subprocess.run(["bazel", "clean", "--expunge"], cwd=ROOT / previous, capture_output=True)
+@@ -170,7 +245,11 @@ def main(argv):
+         expected = TARGETS[name][1]
+         records.pop(name, None)
+         if passed:
+-            records[name] = {"hash": crate_hash(name), "result": expected,
++            records[name] = {"schema": 2, "hash": crate_hash(name), "result": expected,
++                             "upstream": (ROOT / "RATTLE_COMMIT").read_text().strip(),
++                             "commit": os.environ.get("GITHUB_SHA", "local"),
++                             "attempt": os.environ.get("GITHUB_RUN_ATTEMPT", "local"),
++                             "log_sha256": file_hash(path),
+                              "date": datetime.date.today().isoformat(), "compiler": "local" if any_compiler else COMPILER_SHA,
+                              "run": os.environ.get("GITHUB_RUN_ID", "local")}
+         else:

@@ -1,0 +1,15 @@
+diff --git a/.github/workflows/rust.yml b/.github/workflows/rust.yml
+index a8149c8..005bd79 100644
+--- a/.github/workflows/rust.yml
++++ b/.github/workflows/rust.yml
+@@ -13,5 +13,9 @@ jobs:
+     runs-on: ubuntu-24.04
+     steps:
+       - uses: actions/checkout@v5
+-      - run: rustup toolchain install 1.100.1 --profile minimal
++      - run: python3 tools/test_verify.py && python3 printshop/model/lifecycle.py
++      - run: rustup toolchain install 1.100.1 --component clippy,rustfmt
+       - run: python3 tools/check_all.py
++      - run: cargo fmt --check && cargo clippy --all-targets -- -D warnings
++        working-directory: printshop/rust-app
++      - run: rustc --edition 2024 examples/contracts/model.rs -o /tmp/model && /tmp/model
