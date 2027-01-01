@@ -17,6 +17,7 @@ pub fn checked_byte(bytes: &[u8], index: usize) -> Option<u8> {
 }
 
 /// Writes and reads through a raw pointer.
+#[total]
 pub fn write_then_read() -> u8 {
     let mut byte = 0u8;
     let p = &raw mut byte;
@@ -41,6 +42,7 @@ pub fn assume_small(n: u8) -> u8
 
 // == Separation logic ==
 // == Borrows ==
+#[total]
 pub fn clear(target: &mut u8)
     ensures { target.new ≡ 0 }
 {
