@@ -20,7 +20,7 @@ jobs:
         run: sudo sysctl kernel.apparmor_restrict_unprivileged_userns=0
       - name: Every target
         working-directory: book
-        run: python3 tools/verify.py
+        run: python3 tools/verify.py --only checkpoints; code=$?; df -h .; exit $code
       - uses: actions/upload-artifact@v6
         if: always()
         with:

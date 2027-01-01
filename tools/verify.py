@@ -155,6 +155,9 @@ def main(argv):
     summary, failed = [], []
     for name in (n for n in TARGETS if only in n):
         passed, log = run(name)
+        if name.startswith("printshop/checkpoints/"):
+            # Each stage has its own build cache; keeping all ten fills a CI runner's disk.
+            subprocess.run(["bazel", "clean", "--expunge"], cwd=ROOT / TARGETS[name][0], capture_output=True)
         path = ROOT / "build" / (re.sub(r"[/:]", "_", name) + ".log")
         path.write_text(log, encoding="utf-8")
         expected = TARGETS[name][1]
