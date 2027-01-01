@@ -318,6 +318,9 @@
   "examples/ch08/thread.rs": [
    "worker printed 22 pages"
   ],
+  "examples/ch08/utf8.rs": [
+   "4 bytes, 3 characters\nSome(\"Zo\")\nNone\nindexing there panics: true"
+  ],
   "examples/ch09/cheat.rs": [
    "this program type-checks a value of the empty type"
   ],
@@ -341,6 +344,9 @@
   ],
   "examples/ch09/wrong.sh": [
    "error[E0308]: mismatched types"
+  ],
+  "examples/ch10/conserve.rs": [
+   "7776 sequences, 10 pages accounted for in each"
   ],
   "examples/ch10/midway.rs": [
    "before           sum 255\n  half way         sum 310\n  after            sum 255"
@@ -408,6 +414,9 @@
   "examples/ch14/trust.rs": [
    "money      must also list: -   unproved below: -\nqueue      must also list: -   unproved below: -\ndevice     must also list: -   unproved below: [\"device::usb\"]\nprintshop  must also list: [\"lem\"]   unproved below: [\"device::usb\"]\n\nchange a contract in money      -> re-examine callers in: [\"queue\", \"printshop\"]\nchange a contract in queue      -> re-examine callers in: [\"printshop\"]\nchange a contract in device     -> re-examine callers in: [\"printshop\"]\nchange a contract in printshop  -> re-examine callers in: -"
   ],
+  "examples/ch14/workspace.sh": [
+   "Some(6)\nSome(5)\n2"
+  ],
   "examples/ch15/crash.rs": [
    "charge, then record    charges after a retry can be: [1, 2]\nrecord, then charge    charges after a retry can be: [0, 1]\none transaction        charges after a retry can be: [1]"
   ],
@@ -419,6 +428,9 @@
   ],
   "examples/ch15/repeat_pre.rs": [
    "16384 of 32640 permitted first charges cannot be retried\nsmallest example: balance 1, pages 1"
+  ],
+  "examples/ch16/bounded.rs": [
+   "4 -> ok 6\n7 -> refused 6\nfour -> refused 6\n1111111111111111 -> too long\n6 -> ok 0\nstop -> bye\nserver stopped with 0"
   ],
   "examples/ch16/late.rs": [
    "program hears: Err(Timeout)\npages in tray at that moment: 0\npages in tray a little later:  4\nthe late reply was waiting:    Ok(\"done\")"
