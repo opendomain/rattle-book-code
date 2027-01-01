@@ -21,6 +21,21 @@ from Rattle.core.specs.Unsafe.Memory use element
 use Rattle.printshop.contracts {𝓁} as contracts
 use Rattle.printshop.crate.goals {𝓁} as goals
 use Rattle.printshop.crate.src
+from Rattle.core.specs.Lemmas.Steps.ByHand {𝓁} use callee_contract, only_starred, starred_part
+from Rattle.core.specs.Lemmas.Steps.Calling {𝓁} use CanCall, by_contract, calling_at
+from Rattle.core.specs.Unsafe.Memory use room_at, value_at
+from RattleDescriptions.Function {𝓁} use callee_at
+from RattleLanguage.Value use Value, to_values
+from RattleOwnership.Meaning {𝓁} use mean, place
+from RattleOwnership.Model use listed
+from RattleOwnership.Name {𝓁} use concrete_of
+from RattleOwnership.References use scalar_model
+from RattleOwnership.Values use int_type, raw_pointer_type, unit_type
+from RattleSep.Places.Laws {𝓁} use points_room, room_place
+from RattleSep.Statements.Accesses {𝓁} use releasing, reserving, storing
+from RattleSep.Statements.Copies {𝓁} use past_copies
+from RattleSep.Statements.Effects {𝓁} use addressing
+from RattleSep.Statements.Symbolic use directly
 from RattleAssertions.Assertion {𝓁} use Resources, emp
 from RattleContracts.Steps {𝓁, 𝓁} use leaving
 from RattleDescriptions.Rows {𝓁} use calls_rows, row_for_index
@@ -131,6 +146,45 @@ mod _ ⦃R : Resources⦄ ⦃S : Setting⦄ where
         λ no_limit (a, _) τ t lasts suits. do
           let instance unlimited = no_limit
           let instance calm = entered B t suits
+          let has = use_among G B.callees goals.s09_lowlevel-write_then_read-uses uses
+          let T = unsigned_source u8
+          p ← reserving "byte" "storage" refl
+          is_place ← learn [ "byte" ] (room_place _ _)
+          storing "byte" refl itself
+          addressing refl is_place
+          past_copies refl
+          have [ "byte" ] [ "byte" ] (points_room _ _ _)
+          let seven = Value.int u8 (pos 7)
+          let write = core.ptr-accesses-impl-mut-T-write-contract
+          let to_write : CanCall B τ t (callee_at write S.declarations (record { T = T }))
+              [ (raw_pointer_type, ptr p), (int_type u8, seven) ]
+              (mean (room_at T.name p)) (λ _. mean (value_at T.name p 7)) unit_type =
+              by_contract (callee_contract B write (record { T = T }))
+                (the_callee G B write (record { T = T }) (has (calls_function write) refl) (tt, (for_ever, tt)))
+                (scalars [ ptr p, seven ]) refl
+                (⊑_static, passed_on B t _ suits, calls_down B 1)
+                (only_starred (and_scalar G _ (ptr p) (and_scalar G _ seven itself))
+                  λ _. asking_only B.wanted tt)
+                λ v _. starred_part _ _ (λ _. mean (value_at T.name p 7)) v
+          _ ← calling_at directly to_write [ "byte" ] "byte" refl itself
+          past_copies refl
+          let read = core.ptr-accesses-impl-mut-T-2-read-contract
+          let reading = callee_contract B read (record { T = T })
+          let asked : reading.Ghost = (record {
+              ghost = (λ _. [], record { lower = record { model = 7 } });
+              models = listed [ scalar_model (ptr p) ];
+              values = to_values [ ptr p ];
+            }, tt)
+          let to_read : CanCall B τ t (callee_at read S.declarations (record { T = T }))
+              [ (raw_pointer_type, ptr p) ] (place T.name 7 p)
+              (λ v. mean (reading.post asked v)) (concrete_of T.name) =
+              by_contract reading
+                (the_callee G B read (record { T = T }) (has (calls_function read) refl) (tt, (for_ever, tt)))
+                asked refl (⊑_static, passed_on B t _ suits, calls_down B 1)
+                (only_starred (and_scalar G _ (ptr p) itself) λ _. asking_only B.wanted tt)
+                λ _ _. itself
+          _ ← calling_at directly to_read [ "byte" ] "post" refl itself
+          past_copies refl
           ?
 
   pub s09_lowlevel-clear-by_hand : goals.s09_lowlevel-clear
