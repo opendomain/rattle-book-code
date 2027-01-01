@@ -1,0 +1,87 @@
+name: Apply reviewed audit remediation and test
+on:
+  push:
+    branches: [audit-remediation-staging-2027-01-01]
+    paths: ['.github/workflows/apply-audit-remediation.yml']
+permissions:
+  contents: read
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      revision: ${{ steps.commit.outputs.revision }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Apply the exact reviewed patch to the audited baseline
+        id: commit
+        run: |
+          set -euo pipefail
+          cp code-remediation.patch /tmp/remediation.patch
+          echo '4610a08e589d178c2d15f62822b3c8f9d5d8419b718d2bc6905418ffe80f2702  /tmp/remediation.patch' | sha256sum -c -
+          git checkout --detach fee16dd2152a70f10f95b391e58755ce2ae826d9
+          git apply --check /tmp/remediation.patch
+          git apply --index /tmp/remediation.patch
+          # Pin the companion to the resulting canonical book commit, not a local SHA.
+          git clone -q --depth 1 --branch audit-remediation-2027-01-01 https://github.com/opendomain/rattle-book.git /tmp/canonical-book
+          git -C /tmp/canonical-book rev-parse HEAD > BOOK_COMMIT
+          git add BOOK_COMMIT
+          diff -qr --exclude=outputs.txt /tmp/canonical-book/examples examples
+          diff -qr --exclude=README.md /tmp/canonical-book/printshop printshop
+          cmp /tmp/canonical-book/tools/verify.py tools/verify.py
+          python3 tools/test_verify.py
+          python3 printshop/model/lifecycle.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Implement audit remediation candidate (verification pending)'
+          git push origin HEAD:refs/heads/audit-remediation-2027-01-01
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  rust:
+    needs: apply
+    runs-on: ubuntu-24.04
+    env:
+      RUSTUP_TOOLCHAIN: 1.100.1
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.apply.outputs.revision }}
+      - run: rustup toolchain install 1.100.1 --component clippy,rustfmt
+      - run: python3 tools/check_all.py
+      - run: cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test
+        working-directory: printshop/rust-app
+      - run: rustc --edition 2024 examples/contracts/model.rs -o /tmp/model && /tmp/model
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Build and exercise .NET client on Rust shop
+        run: |
+          cargo build --manifest-path printshop/rust-app/Cargo.toml --bin shop
+          dotnet build printshop/dotnet-client
+          dotnet run --no-build --project printshop/dotnet-client -- "$PWD/printshop/rust-app/target/debug/shop" < printshop/transcripts/lifecycle.txt > /tmp/actual.out
+          diff -u printshop/transcripts/lifecycle.out /tmp/actual.out
+  proof:
+    needs: apply
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.apply.outputs.revision }}
+          path: book
+      - run: sh book/tools/ci_setup.sh
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL && df -h /
+      - run: sudo sysctl kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Full pinned Rattle verification
+        working-directory: book
+        run: env GITHUB_SHA="$(git rev-parse HEAD)" python3 tools/verify.py
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: rattle-results
+          path: |
+            book/records/verified.json
+            book/build/*.log
+            book/build/summary.txt
