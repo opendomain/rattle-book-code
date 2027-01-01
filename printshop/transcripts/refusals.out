@@ -1,0 +1,13 @@
+opened available=5 reserved=0
+refused available=5 reserved=0
+refused available=5 reserved=0
+refused available=5 reserved=0
+accepted available=2 reserved=3
+conflict available=2 reserved=3
+conflict available=2 reserved=3
+not-sent available=2 reserved=3
+not-cancelled available=2 reserved=3
+unchanged available=2 reserved=3
+unknown available=2 reserved=3
+unknown available=2 reserved=3
+final available=2 reserved=3 pending=3

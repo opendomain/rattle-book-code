@@ -1,0 +1,15 @@
+# A refusal gives pages back, a timeout keeps them, and a finished id stays finished.
+open 12
+submit 1 4
+submit 2 4
+submit 3 4
+print 1 refused
+status 1
+submit 1 4
+print 2 timeout
+print 2 timeout
+cancel 2
+print 2 done
+reconcile 3 printed
+cancel 3
+print 3 refused

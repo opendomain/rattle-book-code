@@ -15,4 +15,4 @@ echo "f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  /tmp/rat
 mkdir -p ../rattle/rattle/build
 cp -r /tmp/rattle-3237c14-linux-x86_64/rattle/build/. ../rattle/rattle/build/
 echo "$commit" > ../rattle/rattle/build/commit
-ln -sfn "$(cd ../rattle && pwd)" printshop/rattle
+[ ! -d printshop ] || ln -sfn "$(cd ../rattle && pwd)" printshop/rattle

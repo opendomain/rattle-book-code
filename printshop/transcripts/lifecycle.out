@@ -1,0 +1,18 @@
+opened available=20 reserved=0
+accepted available=16 reserved=4
+accepted available=16 reserved=4
+accepted available=10 reserved=10
+accepted available=5 reserved=15
+pending 4 available=5 reserved=15
+printed available=5 reserved=11
+not-sent available=5 reserved=11
+settled available=5 reserved=11
+cancelled available=11 reserved=5
+not-cancelled available=11 reserved=5
+cancelled available=11 reserved=5
+no-reply available=11 reserved=5
+pending 5 available=11 reserved=5
+released available=16 reserved=0
+unchanged available=16 reserved=0
+released available=16 reserved=0
+final available=16 reserved=0 pending=0

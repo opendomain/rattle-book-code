@@ -1,0 +1,5 @@
+# A line that is not a command stops the run.
+open 10
+submit 1 4
+submit 2 many
+submit 3 1

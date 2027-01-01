@@ -1,0 +1,13 @@
+# Everything that must take no pages: bad sizes, short credit, reused ids, unknown jobs.
+open 5
+submit 1 0
+submit 2 200
+submit 3 6
+submit 4 3
+submit 4 2
+submit 3 1
+print 9 done
+cancel 9
+reconcile 9 printed
+status 9
+status 1

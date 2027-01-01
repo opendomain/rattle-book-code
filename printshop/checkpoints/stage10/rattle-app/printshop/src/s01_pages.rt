@@ -5,6 +5,7 @@
 pub fn midpoint(low: u32, high: u32) -> u32
     requires { low ≤ high }
     ensures { (low ≤ result) × (result ≤ high) }
+    ensures exact { result ≡ low + (high - low) / 2 }
 {
     low + (high - low) / 2
 }
@@ -67,11 +68,6 @@ pub fn try_debit_with_fee(available: u8, pages: u8) -> Option<u8>
     } else {
         None
     }
-}
-
-/// Version 1 of the midpoint. Under `#[total]` this would be rejected: the sum can overflow.
-pub fn midpoint_v1(low: u32, high: u32) -> u32 {
-    (low + high) / 2
 }
 
 /// The receipt as a run-time check, computed too wide to overflow.

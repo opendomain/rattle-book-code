@@ -11,9 +11,11 @@ The same program in two languages, built in ten stages. Read and run it in order
 | 5 reasoning | claims, loops, closures | 1, 2, 4 |
 | 6 requests | retries charge once | 4: `Ledger` |
 | 7 printer | refusals and unknown outcomes | 4 |
-| 8 concurrency | threads, locks, async | 6 (Rust only) |
+| 8 concurrency | threads, locks, async | 6 |
 | 9 low level | raw pointers, C, speed | 1: `midpoint` |
 | 10 shipping | macros, review, scripts | 1 |
+
+Both applications have code for stage 8. The Rattle form has no recorded proof result yet.
 
 A `== Title ==` comment marks where each of the book's 92 subjects appears.
 
@@ -24,12 +26,10 @@ A `== Title ==` comment marks where each of the book's 92 subjects appears.
 
 ## Rattle (`rattle-app/`)
 
-**Never compiled or verified.** Expect errors on the first build.
-
 1. In `rattle-app/`, run `scripts/setup.sh`. It clones the Rattle repository next to `rattle-app/`, as `../rattle`, at the pinned commit.
-2. In your own copy set `proved = False` in `printshop/BUILD.bazel`, run `bazel build //printshop:printshop`, and fix what the compiler rejects. Then set it back to `True`.
-3. Proofs are on by default. Only `max` has a hand proof, so expect unproved goals. Work through them stage by stage.
-4. `scripts/check.sh` also requires the three packages under `broken/` to compile and then fail their proofs.
+2. Proofs are on by default: `bazel build //printshop:printshop`. The loop invariants are in `printshop/proofs/Invariants.antt`.
+3. The three functions that use raw pointers are proved by hand, in `printshop/proofs/ByHand.antt` and `ByHandClear.antt`. Both are adapted from Rattle's own `tests/programs/by_hand` (Apache-2.0).
+4. `scripts/check.sh` also requires the four packages under `broken/` to compile and then fail their proofs.
 
 Separate packages hold code that cannot live in the main program: `dialect/`, `ffi/` and `broken/`.
 SIMD is left out because its library path was not confirmed.

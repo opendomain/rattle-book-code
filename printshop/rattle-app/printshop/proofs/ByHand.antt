@@ -1,0 +1,191 @@
+-- `byte_at`, proved by hand in separation logic. Adapted from Rattle's tests/programs/by_hand/slice (Apache-2.0).
+from RattleGenerated.Prelude use ThisTarget
+mod ByHand {𝓁} ⦃this_target : ThisTarget⦄ where
+from Prim.Native.Nat use ◌<◌
+use Rattle.core.contracts {𝓁} as core
+from Rattle.core.specs.Lemmas.Steps.ByHand {𝓁} use
+    and_scalar, asking_only, calls_down, naming_latest_pointer, naming_size, nth_number,
+    rewriting_latest, scalars, the_callee
+from Rattle.core.specs.Lemmas.Steps.Entering {𝓁} use entered, passed_on
+from Rattle.core.specs.Lemmas.Steps.Invoking use invoking
+from Rattle.core.specs.Lemmas.Steps.Unlimited {𝓁} use implementing_plain
+from Rattle.core.specs.Lemmas.Steps.Wrappers {𝓁} use starred_fact, the_row, without_starred
+from Rattle.core.specs.Lemmas.Tokens {𝓁} use for_ever
+from Rattle.core.specs.Lemmas.Unsafe.Memory {𝓁} use addressable_below
+from Rattle.core.specs.Lemmas.Unsafe.Memory.Addresses {𝓁} use away_is_element
+from Rattle.core.specs.Lemmas.Unsafe.Slices {𝓁} use decoded_element, slices_used
+use Rattle.core.specs.Lemmas.Written
+from Rattle.core.specs.Lemmas.Written use asked_possible
+from Rattle.core.specs.Unsafe.Addresses use elements_away
+from Rattle.core.specs.Unsafe.Memory use element
+use Rattle.printshop.contracts {𝓁} as contracts
+use Rattle.printshop.crate.goals {𝓁} as goals
+use Rattle.printshop.crate.src
+from Rattle.core.specs.Lemmas.Steps.ByHand {𝓁} use callee_contract, only_starred, starred_part
+from Rattle.core.specs.Lemmas.Steps.Calling {𝓁} use CanCall, by_contract, calling_at
+from Rattle.core.specs.Unsafe.Memory use room_at, value_at
+from RattleDescriptions.Function {𝓁} use callee_at
+from RattleLanguage.Value use Value, to_values
+from RattleOwnership.Meaning {𝓁} use mean, place
+from RattleOwnership.Model use listed
+from RattleOwnership.Name {𝓁} use concrete_of
+from RattleOwnership.References use scalar_model
+from RattleOwnership.Values use int_type, raw_pointer_type, unit_type
+from RattleSep.Places.Laws {𝓁} use points_room, room_place
+from RattleSep.Statements.Accesses {𝓁} use releasing, reserving, storing
+from RattleSep.Statements.Copies {𝓁} use past_copies
+from RattleSep.Statements.Effects {𝓁} use addressing
+from RattleSep.Statements.Symbolic use directly
+from RattleAssertions.Assertion {𝓁} use Resources, emp, ◌∗◌
+from RattleContracts.Steps {𝓁, 𝓁} use leaving
+from RattleDescriptions.Rows {𝓁} use calls_rows, row_for_index
+from RattleDescriptions.Use {𝓁} use lower_rank
+from RattleIntegers.Integer use pos
+from RattleLanguage.Syntax use Ty, u8
+from RattleLanguage.Value use ptr
+from RattleOwnership.Lifetime use ◌⊑◌
+from RattleOwnership.Model use left_of, model_at, number_of, unlisted
+from RattleOwnership.Proofs.Lifetime use ⊑_static, ⊑_trans
+from RattleOwnership.Setting {𝓁} use
+    Setting, the_base, the_declarations, the_lifetimes, the_machine, the_notes
+from RattleOwnership.Source {𝓁} use unsigned_source
+from RattleOwnership.Values use a_usize, first_value, pointer_of, slice_start
+from RattleSep.Obtaining use learn
+from RattleSep.Statements.Accesses {𝓁} use loading
+from RattleSep.Statements.Steps {𝓁} use returning
+from RattleSpecs.Contract {𝓁} use the_logic
+from RattleSpecs.Proofs.SepAssertion {𝓁} use itself, mono, second, ◌⨾◌
+from RattleSpecs.Proofs.SepObtaining use obtain
+from RattleSpecs.Proofs.SepScript {𝓁} use have, update, ◌>>=◌, ◌>>◌
+from RattleSpecs.Proofs.SepQuantifiers use for_each, for_each_beside
+from RattleStatements.Proofs.Calls {𝓁} use known_by
+from RattleStatements.Use {𝓁} use calls_function
+from RattleTypes.Builtin.Shared {𝓁} use look_scalar, read_close, read_open
+from RattleTypes.Lifetime use meet_left
+from RattleTypes.Slice.Elements {𝓁} use one_shared
+from RattleTypes.Slice.References {𝓁} use ref_slice_out
+from RattleTyping.Givens {𝓁} use use_among
+from native.List use length, length-map
+from std.List use [], ◌∷◌
+from std.Option use none, some
+from std.Path use ap, refl, sym, ◌∙◌, ◌≡◌
+
+mod _ ⦃R : Resources⦄ ⦃S : Setting⦄ where
+  pub s09_lowlevel-byte_at-by_hand : goals.s09_lowlevel-byte_at
+  s09_lowlevel-byte_at-by_hand G B g uses met _ =
+      implementing_plain src.s09_lowlevel-byte_at [] contracts.s09_lowlevel-byte_at-contract none B g
+        (known_by G B.callees goals.s09_lowlevel-byte_at-uses uses) refl refl
+        λ no_limit (a, _) τ t lasts suits. do
+          let instance unlimited = no_limit
+          let instance calm = entered B t suits
+          let instance builtins = G.runtime.builtins
+          let instance slices = slices_used G B.callees goals.s09_lowlevel-byte_at-uses uses refl
+          let has = use_among G B.callees goals.s09_lowlevel-byte_at-uses uses
+          let byte = unsigned_source u8
+          let κ = a.ghost.0 0
+          let in_use : τ.lifetime ⊑ κ = ⊑_trans lasts (meet_left κ _)
+          let slice = first_value a.values
+          let start = pointer_of (slice_start slice)
+          let models = unlisted (left_of a.models)
+          let index = nth_number a.models 1
+          let slot = element byte.name start index
+          have [ "pre" ] [ "arguments", "requires" ] itself
+          have [ "arguments" ] [ "slice", "index" ] itself
+          asked ← learn [ "requires" ] (asked_possible _)
+          _ ← naming_size _ _ G 1 "index" refl
+          facts ← obtain "slice" (ref_slice_out _ κ byte.name (left_of a.models) slice)
+          let inside : index < length models = omega (asked.1.0, length-map models number_of)
+          -- bytes.as_ptr()
+          let as_ptr = core.slice-impl-RefSlice-a-T-as_ptr-contract
+          let rows = core.slice-impl-RefSlice-a-T-as_ptr-rows
+          _ ←
+              invoking τ t
+                (the_row G B as_ptr rows (record { lifetime-a = []; T = byte })
+                  (has (calls_rows lower_rank as_ptr rows) refl) (tt, (for_ever, (for_ever, tt)))
+                  (row_for_index tt))
+                slice [] "field" refl ⊑_static (passed_on B t _ suits) (calls_down B 1) itself
+          is_start ← obtain "field" itself
+          naming_latest_pointer refl λ is_raw. is_raw
+          rewriting_latest refl (ap (λ w. ptr (pointer_of w)) is_start)
+          -- .add(index)
+          let add = core.ptr-addresses-impl-const-T-add-contract
+          _ ←
+              invoking τ t
+                (the_callee G B add (record { T = byte }) (has (calls_function add) refl)
+                  (tt, (for_ever, tt)))
+                (scalars [ ptr start, a_usize index ]) [] "slot" refl ⊑_static
+                (passed_on B t _ suits) (calls_down B 1)
+                (and_scalar G _ (ptr start) (and_scalar G _ (a_usize index) itself)
+                  ⨾ without_starred (asking_only B.wanted tt))
+          is_away ←
+              obtain "slot"
+                (starred_fact _ _ _ λ u. pointer_of u ≡ elements_away byte.name start (pos index))
+          let in_space =
+              addressable_below byte.name start index _ (omega (inside, facts.0.1)) facts.1
+          naming_latest_pointer refl λ is_raw. is_raw
+          rewriting_latest refl (ap ptr (is_away ∙ away_is_element byte.name start index in_space))
+          -- The load, under a share of the byte that the borrow lends.
+          have [ "slice" ] [ "byte" ] (one_shared byte.name κ start models index inside)
+          update [ "byte", "alive" ] [ "byte", "alive" ]
+              (look_scalar _ τ (model_at models index) slot in_use)
+          found ← obtain "byte" itself
+          update [ "byte", "alive" ] [ "byte" ] (read_open emp τ _ slot found.0 in_use)
+          share ← obtain "byte" itself
+          have [ "byte" ] [ "opened", "byte" ] itself
+          loading share found.0 "byte" refl itself
+          update [ "opened", "byte" ] [ "alive" ] (read_close emp κ τ _)
+          returning refl
+          leaving [] refl (
+              Written.plain_result G (Ty.int u8) _ found.0 λ _.
+                decoded_element number_of models index inside
+                ∙ ap (λ m. some (number_of m)) (sym found.1))
+
+  pub s09_lowlevel-write_then_read-by_hand : goals.s09_lowlevel-write_then_read
+  s09_lowlevel-write_then_read-by_hand G B g uses _ _ =
+      implementing_plain src.s09_lowlevel-write_then_read [] contracts.s09_lowlevel-write_then_read-contract none B g
+        (known_by G B.callees goals.s09_lowlevel-write_then_read-uses uses) refl refl
+        λ no_limit (a, _) τ t lasts suits. do
+          let instance unlimited = no_limit
+          let instance calm = entered B t suits
+          let has = use_among G B.callees goals.s09_lowlevel-write_then_read-uses uses
+          let T = unsigned_source u8
+          p ← reserving "byte" "storage" refl
+          is_place ← learn [ "byte" ] (room_place _ _)
+          storing "byte" refl itself
+          addressing refl is_place
+          past_copies refl
+          have [ "byte" ] [ "byte" ] (points_room _ _ _)
+          let seven = Value.int u8 (pos 7)
+          let write = core.ptr-accesses-impl-mut-T-write-contract
+          let to_write : CanCall B τ t (callee_at write S.declarations (record { T = T }))
+              [ (raw_pointer_type, ptr p), (int_type u8, seven) ]
+              (mean (room_at T.name p)) (λ _. mean (value_at T.name p (scalar_model seven))) unit_type =
+              by_contract (callee_contract B write (record { T = T }))
+                (the_callee G B write (record { T = T }) (has (calls_function write) refl) (tt, (for_ever, tt)))
+                (scalars [ ptr p, seven ]) refl
+                (⊑_static, passed_on B t _ suits, calls_down B 1)
+                (only_starred (and_scalar G _ (ptr p) (and_scalar G _ seven itself))
+                  λ _. asking_only B.wanted tt)
+                λ v _. starred_part _ _ (λ _. mean (value_at T.name p (scalar_model seven))) v
+          _ ← calling_at directly to_write [ "byte" ] "byte" refl itself
+          past_copies refl
+          let read = core.ptr-accesses-impl-mut-T-2-read-contract
+          let reading = callee_contract B read (record { T = T })
+          let asked : reading.Ghost = (record {
+              ghost = (λ _. [], record { lower = record { model = scalar_model seven } });
+              models = listed [ scalar_model (ptr p) ];
+              values = to_values [ ptr p ];
+            }, tt)
+          let to_read : CanCall B τ t (callee_at read S.declarations (record { T = T }))
+              [ (raw_pointer_type, ptr p) ] (place T.name (scalar_model seven) p)
+              (λ _. mean (room_at T.name p)) (concrete_of T.name) =
+              by_contract reading
+                (the_callee G B read (record { T = T }) (has (calls_function read) refl) (tt, (for_ever, tt)))
+                asked refl (⊑_static, passed_on B t _ suits, calls_down B 1)
+                (only_starred (and_scalar G _ (ptr p) itself) λ _. asking_only B.wanted tt)
+                λ _ _. for_each λ _. for_each_beside _ _ λ _. second _ ⨾ second _ ⨾ second _
+          _ ← calling_at directly to_read [ "byte" ] "post" refl itself
+          past_copies refl
+          releasing "post" "storage" refl itself
+          returning refl
+          leaving [] refl (Written.plain_result G (Ty.int u8) _ _ λ _. tt)

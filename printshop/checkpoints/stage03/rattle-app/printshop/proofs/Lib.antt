@@ -1,0 +1,7 @@
+-- == Goals and scripts ==
+-- The default tactic tries each goal first. `max` is written out as a first example; ByHand holds the raw-pointer proofs.
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+
+

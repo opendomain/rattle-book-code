@@ -54,7 +54,7 @@ pub fn dialect_like(xs: &[u32], i: usize, n: u32) -> u8
     requires { i < length xs.now }
 {
     let x = xs[i].wrapping_add(1);
-    x.wrapping_add(n) as u8 // truncates
+    (x.wrapping_add(n) % 256) as u8 // keeps the low byte
 }
 
 pub fn run() {

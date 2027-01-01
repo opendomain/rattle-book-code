@@ -64,6 +64,7 @@ pub fn run(app: &Path, before: bool) -> io::Result<()> {
             "cases_s04.rs",
             "cases_s06.rs",
             "cases_s07.rs",
+            "transcripts.rs",
         ]
     } else {
         &["target"]
@@ -75,6 +76,7 @@ pub fn run(app: &Path, before: bool) -> io::Result<()> {
         }
         copy(app, &work, skip)?;
         copy(&app.join("../cases"), &tmp.join("cases"), &[])?; // shared with Rattle
+        copy(&app.join("../transcripts"), &tmp.join("transcripts"), &[])?; // shared with Blood
         if !name.is_empty() {
             let path = work.join("src").join(name);
             let text = fs::read_to_string(&path)?;

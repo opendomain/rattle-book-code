@@ -33,8 +33,8 @@ def _targets():
     add(f"{APP}/printshop:o3", APP, "proved", ["build", "//printshop:printshop.o3"])
     add(f"{APP}/dialect", APP, "proved", ["build", "//dialect:dialect"])
     add(f"{APP}/ffi", APP, "unproved", ["build", "//ffi:ffi"])
-    # The expected texts of the three controls still need comparing with real output.
-    for control, text in (("debit", "available - pages"), ("shortcut", "receipt"), ("lazy", "accepted")):
+    for control, text in (("debit", "args.pages ≤ args.available"), ("shortcut", "receipt"),
+                          ("lazy", "accepted"), ("midpoint", "args.low + args.high")):
         add(f"{APP}/broken/{control}", APP, "rejected", ["build", f"//broken/{control}:{control}"], text)
     for stage in sorted((ROOT / "printshop/checkpoints").glob("stage*/rattle-app")):
         workspace = stage.relative_to(ROOT).as_posix()

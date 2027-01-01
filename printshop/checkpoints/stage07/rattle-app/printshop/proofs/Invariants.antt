@@ -1,0 +1,20 @@
+-- The loop invariants and measures.
+from RattleGenerated.Prelude use ThisTarget
+mod invariants ⦃this_target : ThisTarget⦄ where
+
+from Rattle.printshop.crate.given use
+    s05_reasoning-count_above-given, s05_reasoning-count_up-given
+from Rattle.printshop.specs use above
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌≤◌
+from native.List use length
+from std.Path use ◌≡◌
+
+abbrev pub s05_reasoning-count_above {𝓁} : s05_reasoning-count_above-given {𝓁, _}
+s05_reasoning-count_above = record {
+  loop-x = λ now. (now.count + above now.limit now.x-iterator ≡ above now.limit now.readings.now)
+    × (now.count + length now.x-iterator ≤ length now.readings.now) }
+
+abbrev pub s05_reasoning-count_up {𝓁} : s05_reasoning-count_up-given {𝓁, _}
+s05_reasoning-count_up = record {
+  loop-i = λ now. now.i ≤ now.max;
+  loop-i-measure = λ now. now.max - now.i }

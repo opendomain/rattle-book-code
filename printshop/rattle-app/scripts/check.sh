@@ -18,10 +18,11 @@ expect_rejected() {   # target, text that the failure must mention
     if ! grep -qF -- "$2" "$log"; then cat "$log"; echo "STOP: $1 failed, but not on '$2'"; exit 1; fi
     rm -f "$log"
 }
-# The expected texts have not been seen in real compiler output yet. Adjust them after the first run.
-expect_rejected //broken/debit:debit "available - pages"
+# Each expected text is what the compiler prints for that failure.
+expect_rejected //broken/debit:debit "args.pages ≤ args.available"
 expect_rejected //broken/shortcut:shortcut receipt
 expect_rejected //broken/lazy:lazy accepted
+expect_rejected //broken/midpoint:midpoint "args.low + args.high"
 bazel test //printshop:printshop_test
 bazel run //printshop:printshop
 # == Reading the result ==   rattle expand printshop/src/main.rt --crate-name printshop --output expanded.rt

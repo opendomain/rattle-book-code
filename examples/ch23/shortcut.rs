@@ -39,7 +39,7 @@ fn main() -> io::Result<()> {
     edit(&theirs, "printshop/specs/Lib.antt", "ltb limit x", "ltb limit (x + 1)")?;
     edit(&theirs, "broken/shortcut/src/lib.rt", "ensures receipt { result + pages ≡ available }",
          "ensures receipt { result ≤ available }")?;
-    edit(&theirs, "printshop/proofs/Lib.antt", "-- Not finished", "-- Still not finished")?;
+    edit(&theirs, "printshop/proofs/Lib.antt", "-- The default tactic", "-- Our default tactic")?;
 
     for (kind, message) in guard::review(&app, &theirs)? {
         println!("{kind:8} {message}");

@@ -1,0 +1,15 @@
+opened available=12 reserved=0
+accepted available=8 reserved=4
+accepted available=4 reserved=8
+accepted available=0 reserved=12
+printer-refused available=4 reserved=8
+released available=4 reserved=8
+accepted available=4 reserved=8
+no-reply available=4 reserved=8
+no-reply available=4 reserved=8
+cancelled available=8 reserved=4
+not-sent available=8 reserved=4
+settled available=8 reserved=0
+not-cancelled available=8 reserved=0
+not-sent available=8 reserved=0
+final available=8 reserved=0 pending=0

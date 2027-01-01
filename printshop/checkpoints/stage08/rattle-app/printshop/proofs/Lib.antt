@@ -1,8 +1,9 @@
 -- == Goals and scripts ==
--- Not finished: only `max` has a proof. Leave the rest to the prover, then write what it asks for.
+-- The default tactic tries each goal first. `max` is written out as a first example; ByHand holds the raw-pointer proofs.
 from RattleGenerated.Prelude use ThisTarget
 mod proofs ⦃this_target : ThisTarget⦄ where
 pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+
 
 use Rattle.printshop.crate.needs as needs
 from std.Logic use inl, inr
