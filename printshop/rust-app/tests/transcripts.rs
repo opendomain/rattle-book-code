@@ -34,7 +34,11 @@ fn every_transcript_matches() {
             .trim()
             .parse()
             .expect("integer exit status");
-        assert!(done.stderr.is_empty(), "unexpected stderr: {}", input.display());
+        assert!(
+            done.stderr.is_empty(),
+            "unexpected stderr: {}",
+            input.display()
+        );
         assert_eq!(done.status.code(), Some(status), "{}", input.display());
         seen += 1;
     }
