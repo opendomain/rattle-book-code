@@ -54,7 +54,7 @@ from RattleSep.Obtaining use learn
 from RattleSep.Statements.Accesses {𝓁} use loading
 from RattleSep.Statements.Steps {𝓁} use returning
 from RattleSpecs.Contract {𝓁} use the_logic
-from RattleSpecs.Proofs.SepAssertion {𝓁} use itself, ◌⨾◌
+from RattleSpecs.Proofs.SepAssertion {𝓁} use itself, mono, second, ◌⨾◌
 from RattleSpecs.Proofs.SepObtaining use obtain
 from RattleSpecs.Proofs.SepScript {𝓁} use have, update, ◌>>=◌, ◌>>◌
 from RattleStatements.Proofs.Calls {𝓁} use known_by
@@ -177,15 +177,18 @@ mod _ ⦃R : Resources⦄ ⦃S : Setting⦄ where
             }, tt)
           let to_read : CanCall B τ t (callee_at read S.declarations (record { T = T }))
               [ (raw_pointer_type, ptr p) ] (place T.name (scalar_model seven) p)
-              (λ _. mean (room_at T.name p)) (concrete_of T.name) =
+              (λ v. mean (reading.post asked v)) (concrete_of T.name) =
               by_contract reading
                 (the_callee G B read (record { T = T }) (has (calls_function read) refl) (tt, (for_ever, tt)))
                 asked refl (⊑_static, passed_on B t _ suits, calls_down B 1)
                 (only_starred (and_scalar G _ (ptr p) itself) λ _. asking_only B.wanted tt)
-                λ v _. starred_part _ _ (λ _. mean (room_at T.name p)) v
+                λ _ _. itself
           _ ← calling_at directly to_read [ "byte" ] "post" refl itself
           past_copies refl
-          releasing "byte" "storage" refl itself
+          got ← obtain "post" itself
+          have [ "post" ] [ "answer", "observed" ] itself
+          same ← obtain "answer" itself
+          releasing "answer" "storage" refl (mono (second _) itself)
           ?
 
   pub s09_lowlevel-clear-by_hand : goals.s09_lowlevel-clear
