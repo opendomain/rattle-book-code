@@ -187,6 +187,7 @@ mod _ ⦃R : Resources⦄ ⦃S : Setting⦄ where
           past_copies refl
           got ← obtain "post" itself
           have [ "post" ] [ "answer", "observed" ] itself
+          same ← obtain "answer" itself
           have [ "answer" ] [ "is_seven", "byte" ] itself
           releasing "byte" "storage" refl itself
           ?
