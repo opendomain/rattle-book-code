@@ -35,6 +35,7 @@ def _targets():
                        ("ch13/recurse_broken", "goal print_all-smaller")):
         name = f"examples/{path}"
         add(name, ".", "rejected", ["build", f"//{name}:{path.split('/')[1]}"], text)
+    add("examples/ch04/hole", ".", "refused", ["build", "//examples/ch04/hole:hole"], "this hole needs")
     add("examples/ch08/ticket_broken", ".", "refused",
         ["build", "//examples/ch08/ticket_broken:ticket_broken"], "a value that can't be dropped is lost here")
     add("examples/ch07/bounds_broken", ".", "rejected",
@@ -155,6 +156,9 @@ def main(argv):
     summary, failed = [], []
     for name in (n for n in TARGETS if only in n):
         passed, log = run(name)
+        if name.startswith("printshop/checkpoints/"):
+            # Each stage has its own build cache; keeping all ten fills a CI runner's disk.
+            subprocess.run(["bazel", "clean", "--expunge"], cwd=ROOT / TARGETS[name][0], capture_output=True)
         path = ROOT / "build" / (re.sub(r"[/:]", "_", name) + ".log")
         path.write_text(log, encoding="utf-8")
         expected = TARGETS[name][1]

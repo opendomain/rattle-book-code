@@ -89,6 +89,7 @@ Print shop starting point: `cd printshop/checkpoints/stage01/rust && cargo test 
 | `examples/ch04/vacuous.rs` | `rustc --edition 2024 examples/ch04/vacuous.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 | `examples/ch04/quote.rs` | `rustc --edition 2024 examples/ch04/quote.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 | `examples/ch04/sampling.rs` | `rustc --edition 2024 examples/ch04/sampling.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
+| `examples/ch04/hole` | `bazel build //examples/ch04/hole:hole` | rejected by the compiler |
 | `examples/ch04/drill.rs` | `rustc --edition 2024 examples/ch04/drill.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 
 ## Chapter 5: The Rust you need

@@ -1,0 +1,9 @@
+-- One goal answered by hand, with the proof still missing. The default tactic takes the others.
+from RattleGenerated.Prelude use ThisTarget
+mod proofs ⦃this_target : ThisTarget⦄ where
+
+pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+from Rattle.hole.crate.needs use debit_both-returns-goal
+
+pub debit_both-returns {𝓁} : debit_both-returns-goal {𝓁}
+debit_both-returns known = ?
