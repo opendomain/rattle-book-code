@@ -4,3 +4,4 @@ MODULE.bazel.lock
 /printshop/rattle
 **/target/
 __pycache__/
+printshop/checkpoints/*/rust/Cargo.lock
