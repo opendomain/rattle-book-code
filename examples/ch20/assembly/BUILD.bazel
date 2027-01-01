@@ -4,6 +4,6 @@
 load("@rattle//bazel:rules.bzl", "rattle_binary")
 
 rattle_binary(
-    name = "kernel",
+    name = "assembly",
     deps = ["@rattle//library/std"],
 )

@@ -22,8 +22,8 @@ jobs:
         working-directory: book
         run: |
           status=0
-          for p in ch17/channel ch20/kernel; do
+          for p in ch20/assembly; do
             bazel build //examples/$p:$(basename $p) || status=1
           done
-          bazel run //examples/ch20/kernel:kernel || status=1
+          bazel run //examples/ch20/assembly:assembly || status=1
           exit $status
