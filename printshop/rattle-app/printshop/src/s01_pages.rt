@@ -5,6 +5,7 @@
 pub fn midpoint(low: u32, high: u32) -> u32
     requires { low ≤ high }
     ensures { (low ≤ result) × (result ≤ high) }
+    ensures exact { result ≡ low + (high - low) / 2 }
 {
     low + (high - low) / 2
 }

@@ -2,6 +2,7 @@
 use crate::s01_pages::debit;
 use crate::s02_jobs::{Job, admit};
 use crate::s04_ledger::Ledger;
+use std::marker::Unconditional;
 
 ghost { from Rattle.printshop.specs use above };
 
@@ -45,6 +46,7 @@ pub fn take_everything(b: u8, p: u8) -> u8
 /// Version with `<`: no caller may spend the last page.
 pub fn debit_strict(b: u8, p: u8) -> u8
     requires { p < b }
+    ensures receipt { result + p ≡ b }
 {
     debit(b, p)
 }
@@ -143,7 +145,7 @@ pub fn reserve_with_retries(ledger: &mut Ledger, pages: u8, tries: u8) -> bool {
     false
 }
 
-pub fn pages_where<F: Fn(&Job) -> bool + Drop>(jobs: &[Job], keep: F) -> u32 {
+pub fn pages_where<F: Fn(&Job) -> bool + Unconditional + Drop>(jobs: &[Job], keep: F) -> u32 {
     let mut sum = 0u32;
     for job in jobs {
         if keep(job) {
