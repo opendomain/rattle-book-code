@@ -21,7 +21,7 @@ jobs:
       - name: The new controls only
         working-directory: book
         run: |
-          for p in ch02/caller ch02/caller_weak ch08/ticket ch08/ticket_broken ch12/hostile ch13/recurse ch13/recurse_broken; do
+          for p in ch20/lanes ch07/fallible ch17/cancel ch02/caller ch02/caller_weak ch08/ticket ch08/ticket_broken ch12/hostile ch13/recurse ch13/recurse_broken; do
             echo "=== $p"
             bazel build //examples/$p:$(basename $p) 2>&1 | grep -vE "^(Loading|Analyzing|Computing)" | head -45 || true
           done
