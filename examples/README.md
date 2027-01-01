@@ -329,6 +329,7 @@ Print shop starting point: `cd printshop/checkpoints/stage07/rust && cargo test 
 | `examples/ch17/halfway.rs` | `rustc --edition 2024 examples/ch17/halfway.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 | `examples/ch17/nested` | `bazel build //examples/ch17/nested:nested` | builds with its proofs |
 | `examples/ch17/cancel` | `bazel build //examples/ch17/cancel:cancel` | builds with its proofs |
+| `examples/ch17/channel` | `bazel build //examples/ch17/channel:channel` | builds with its proofs |
 | `examples/ch17/transfer.rs` | `rustc --edition 2024 examples/ch17/transfer.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 | `examples/ch17/move_pages` | `bazel build //examples/ch17/move_pages:move_pages` | builds with its proofs |
 
@@ -364,6 +365,7 @@ Print shop starting point: `cd printshop/checkpoints/stage09/rust && cargo test 
 | `examples/ch20/cost.sh` | `(cd "$(mktemp -d)" && sh "$OLDPWD/examples/ch20/cost.sh")` | runs |
 | `examples/ch20/depth.rs` | `rustc --edition 2024 examples/ch20/depth.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 | `examples/ch20/lanes` | `bazel build //examples/ch20/lanes:lanes` | builds with its proofs |
+| `examples/ch20/assembly` | `bazel build //examples/ch20/assembly:assembly` | builds with its proofs |
 | `examples/ch20/running.rs` | `rustc --edition 2024 examples/ch20/running.rs -o /tmp/x && /tmp/x` | prints what the chapter shows |
 | `examples/ch20/running` | `bazel build //examples/ch20/running:running` | builds with its proofs |
 

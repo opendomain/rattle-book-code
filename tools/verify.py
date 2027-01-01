@@ -28,7 +28,8 @@ def _targets():
                  "ch14/mixed", "ch16/frugal", "ch17/nested", "ch18/block"):
         name = f"examples/{path}"
         add(name, ".", "proved", ["build", f"//{name}:{path.split('/')[1]}"])
-    for path in ("ch02/caller", "ch07/fallible", "ch08/ticket", "ch13/recurse", "ch17/cancel", "ch20/lanes"):
+    for path in ("ch02/caller", "ch07/fallible", "ch08/ticket", "ch13/recurse", "ch17/cancel", "ch20/lanes",
+                 "ch17/channel", "ch20/assembly"):
         name = f"examples/{path}"
         add(name, ".", "proved", ["build", f"//{name}:{path.split('/')[1]}"])
     for path, text in (("ch02/caller_weak", "goal debit-requires"), ("ch12/hostile", "goal returns"),
