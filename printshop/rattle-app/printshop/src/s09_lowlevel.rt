@@ -18,7 +18,9 @@ pub fn checked_byte(bytes: &[u8], index: usize) -> Option<u8> {
 
 /// Writes and reads through a raw pointer.
 #[total]
-pub fn write_then_read() -> u8 {
+pub fn write_then_read() -> u8
+    ensures { ⊤ }
+{
     let mut byte = 0u8;
     let p = &raw mut byte;
     // SAFETY: `p` points to a live local that nothing else is using.

@@ -187,4 +187,4 @@ mod _ ⦃R : Resources⦄ ⦃S : Setting⦄ where
           past_copies refl
           releasing "post" "storage" refl itself
           returning refl
-          leaving [] refl (Written.plain_result G (Ty.int u8) (λ _ _. Unit) _ λ _. tt)
+          leaving [] refl (Written.plain_result G (Ty.int u8) _ _ λ _. tt)
