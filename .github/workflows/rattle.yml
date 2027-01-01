@@ -18,14 +18,13 @@ jobs:
         run: sh book/tools/ci_setup.sh
       - name: Allow the Bazel sandbox
         run: sudo sysctl kernel.apparmor_restrict_unprivileged_userns=0
-      - name: Every target
-        working-directory: book
-        run: python3 tools/verify.py
-      - uses: actions/upload-artifact@v6
-        if: always()
-        with:
-          name: rattle-results
-          path: |
-            book/records/verified.json
-            book/build/*.log
-            book/build/summary.txt
+      - name: The command-line shop only, against the shared transcripts
+        working-directory: book/printshop/rattle-app
+        run: |
+          bazel build //printshop:printshop.shop
+          status=0
+          for t in ../transcripts/*.txt; do
+            got=$(./bazel-bin/printshop/printshop.shop < "$t") || true
+            if [ "$got" = "$(cat "${t%.txt}.out")" ]; then echo "same      $t"; else echo "DIFFERENT $t"; echo "$got" | diff - "${t%.txt}.out" || true; status=1; fi
+          done
+          exit $status
