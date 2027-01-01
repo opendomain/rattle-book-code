@@ -186,6 +186,7 @@ fn s06_submit_1() {
     assert!(matches!(shop.submit(RequestId(1), 4), Outcome::Accepted));
     assert!(matches!(shop.submit(RequestId(1), 4), Outcome::Accepted));
     assert!(shop.ledger.available == 16);
+    assert!(shop.ledger.reserved == 4);
 }
 
 #[test]
@@ -194,6 +195,7 @@ fn s06_submit_2() {
     assert!(matches!(shop.submit(RequestId(1), 4), Outcome::Accepted));
     assert!(matches!(shop.submit(RequestId(1), 5), Outcome::Conflict));
     assert!(shop.ledger.available == 16);
+    assert!(shop.ledger.reserved == 4);
 }
 
 #[test]
@@ -203,6 +205,7 @@ fn s06_submit_3() {
     assert!(matches!(shop.submit(RequestId(1), 9), Outcome::Refused));
     assert!(matches!(shop.submit(RequestId(1), 2), Outcome::Conflict));
     assert!(shop.ledger.available == 5);
+    assert!(shop.ledger.reserved == 0);
 }
 
 #[test]
@@ -212,4 +215,5 @@ fn s06_submit_4() {
     assert!(matches!(shop.submit(RequestId(2), 101), Outcome::Refused));
     assert!(matches!(shop.submit(RequestId(3), 100), Outcome::Accepted));
     assert!(shop.ledger.available == 100);
+    assert!(shop.ledger.reserved == 100);
 }

@@ -15,7 +15,7 @@ fn shared_cases() {
         let words: Vec<&str> = line.split_whitespace().collect();
         match words.as_slice() {
             [] | ["#", ..] => continue,
-            ["submit", credit, requests, outcomes, available] => {
+            ["submit", credit, requests, outcomes, available, reserved] => {
                 let mut shop = Shop::new(n(credit));
                 let got: Vec<String> = requests
                     .split(',')
@@ -25,7 +25,7 @@ fn shared_cases() {
                     })
                     .collect();
                 assert_eq!(got.join(","), *outcomes, "{line}");
-                assert_eq!(shop.ledger.model().0, n::<u8>(available), "{line}")
+                assert_eq!(shop.ledger.model(), (n(available), n(reserved)), "{line}")
             }
             _ => panic!("unknown case: {line}"),
         }
